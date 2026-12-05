@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.FbImageView android:layout_width="24.0dp" android:layout_height="30.0dp" android:layout_marginLeft="23.0dp" android:layout_marginRight="23.0dp" android:src="@invalid1D/msgr_montage_list_compose_icon" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0f01" android:text="@null" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b10dd" android:text="@null" android:maxLines="3" style="@null" />
+    </LinearLayout>
+</merge>

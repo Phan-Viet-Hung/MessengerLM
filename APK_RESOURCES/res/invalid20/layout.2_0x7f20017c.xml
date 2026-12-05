@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" style="@null">
+        <com.facebook.resources.ui.FbEditText android:ellipsize="end" android:id="@id/id_0x7f0b0d87" android:background="@invalid1C/code_text_field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@null" android:maxLines="1" android:inputType="textPersonName|textCapSentences|textNoSuggestions" android:contentDescription="@null" style="@null" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" style="@null">
+        <com.facebook.resources.ui.FbEditText android:ellipsize="end" android:id="@id/id_0x7f0b0d88" android:background="@invalid1C/code_text_field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@null" android:maxLines="1" android:inputType="textPersonName|textCapSentences|textNoSuggestions" android:contentDescription="@null" style="@null" />
+    </com.google.android.material.textfield.TextInputLayout>
+</com.facebook.widget.CustomLinearLayout>

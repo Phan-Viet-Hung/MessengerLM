@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0a38" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null">
+        <com.facebook.messaging.ui.text.MultilineEllipsizeTextView android:id="@id/id_0x7f0b0a39" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b100a" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null">
+        <com.facebook.messaging.ui.text.MultilineEllipsizeTextView android:id="@id/id_0x7f0b100b" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</merge>

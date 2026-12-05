@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:background="@invalid19/color.2_0x7f19012b" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.montage.composer.crop.CanvasOverlayCropDraweeView android:id="@id/id_0x7f0b12d5" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0037" />
+    <com.facebook.messaging.montage.composer.crop.CanvasOverlayCropOverlayView android:id="@id/id_0x7f0b12d6" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.widget.FbImageView android:layout_gravity="start|bottom" android:id="@id/id_0x7f0b0f7e" android:visibility="gone" android:tint="@invalid19/color.2_0x7f190068" android:contentDescription="@null" style="@null" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="end|bottom" android:orientation="horizontal" android:id="@id/id_0x7f0b1032" android:background="?attr_0x7f040bc4" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:foreground="@invalid1C/msgr_camera_keyboard_focus_state_list" android:contentDescription="@null">
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b1033" android:background="@null" android:focusable="false" android:foreground="@null" android:tint="@invalid19/color.2_0x7f190068" android:importantForAccessibility="no" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0073" android:textColor="@invalid19/color.2_0x7f190068" android:id="@id/id_0x7f0b1034" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:shadowColor="@invalid19/color.2_0x7f190286" android:shadowDy="2.0" android:shadowRadius="6.0" android:importantForAccessibility="no" android:paddingEnd="@invalid1A/dimen.2_0x7f1a000e" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="start|top" android:id="@id/id_0x7f0b0fd7" android:visibility="gone" android:text="@null" style="@null" />
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="end|top" android:id="@id/id_0x7f0b0625" android:text="@null" style="@null" />
+</com.facebook.widget.CustomFrameLayout>

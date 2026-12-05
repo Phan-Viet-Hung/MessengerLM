@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b1027" android:fitsSystemWindows="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b1496" android:layout_width="match_parent" android:layout_height="match_parent" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b005f" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.messaging.messengerprefs.advancedcrypto.improvedsecurityalerts.ExpandableViewLoginsBottomSheetContainer android:id="@id/id_0x7f0b028f" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" />
+</androidx.constraintlayout.widget.ConstraintLayout>

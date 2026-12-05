@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b1117" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" style="@null" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0a73" android:visibility="invisible" style="@null" />
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b1118" android:visibility="gone" style="@null" />
+</com.facebook.resources.ui.FbFrameLayout>

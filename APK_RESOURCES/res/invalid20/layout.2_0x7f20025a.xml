@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.payments.transactionhub.views.HubBrandingPromiseInfoSectionRowView android:id="@id/id_0x7f0b103b" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040820="@id/id_0x7f0b103c" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.payments.transactionhub.views.HubBrandingPromiseInfoSectionRowView android:id="@id/id_0x7f0b103c" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" app:attr_0x7f040820="@id/id_0x7f0b103d" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b103b" />
+    <com.facebook.payments.transactionhub.views.HubBrandingPromiseInfoSectionRowView android:id="@id/id_0x7f0b103d" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b103c" />
+</androidx.constraintlayout.widget.ConstraintLayout>

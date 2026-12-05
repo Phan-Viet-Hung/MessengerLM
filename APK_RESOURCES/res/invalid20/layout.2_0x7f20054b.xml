@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0f08" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" android:layout_marginTop="5.0dp" android:layout_marginBottom="5.0dp" />
+    <com.facebook.payments.p2p.messenger.core.prefs.transactions.SimpleMessengerPayHistoryItemView android:id="@id/id_0x7f0b116e" android:layout_width="match_parent" android:layout_height="match_parent" />
+</LinearLayout>

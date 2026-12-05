@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b03f7" android:background="?attr_0x7f040b66" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/id_0x7f0b0374" android:background="?attr_0x7f040b66" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="?attr_0x7f040b6a" app:attr_0x7f040824="H,3:4" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <FrameLayout android:id="@id/id_0x7f0b038e" android:layout_width="0.0dp" android:layout_height="0.0dp" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <FrameLayout android:id="@id/id_0x7f0b05d8" android:layout_width="0.0dp" android:layout_height="0.0dp" app:attr_0x7f04081f="@id/id_0x7f0b0374" app:attr_0x7f040825="@id/id_0x7f0b0374" app:attr_0x7f040839="@id/id_0x7f0b0374" app:attr_0x7f04083d="@id/id_0x7f0b0374" />
+</androidx.constraintlayout.widget.ConstraintLayout>

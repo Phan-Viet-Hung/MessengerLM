@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b149e" android:layout_width="40.0dp" android:layout_height="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginTop="8.0dp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:layout_marginBottom="2.0dp">
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="18.0sp" android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b13dc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f14019f" android:fontFamily="?attr_0x7f040b77" android:layout_marginHorizontal="48.0dp" />
+        <com.facebook.smartcapture.ui.SCImageView android:id="@id/id_0x7f0b09d0" android:padding="12.0dp" android:visibility="invisible" android:layout_width="48.0dp" android:layout_height="48.0dp" />
+    </FrameLayout>
+    <View android:background="?attr_0x7f040be7" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginHorizontal="@invalid1A/dimen.2_0x7f1a000e" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0a5f" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="17.0sp" android:id="@id/id_0x7f0b13db" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="?attr_0x7f040be5" android:text="@string/string_0x7f14019e" android:layout_marginHorizontal="16.0dp" />
+            <include android:id="@id/id_0x7f0b08d7" layout="@invalid20/layout.2_0x7f2006bf" />
+            <View android:background="?attr_0x7f040b71" android:visibility="?attr_0x7f040be0" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginLeft="?attr_0x7f040be6" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="?attr_0x7f040be6" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" />
+            <include android:id="@id/id_0x7f0b08d8" layout="@invalid20/layout.2_0x7f2006bf" />
+            <Space android:layout_width="match_parent" android:layout_height="20.0dp" />
+        </LinearLayout>
+    </ScrollView>
+</merge>

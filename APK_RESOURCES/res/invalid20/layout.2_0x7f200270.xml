@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/id_0x7f0b134c" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.CustomRelativeLayout android:id="@id/id_0x7f0b134d" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f040dbc="ThreadListFragmentContainer">
+        <com.facebook.widget.CustomFrameLayout android:layout_gravity="center|top" android:id="@id/id_0x7f0b0977" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/id_0x7f0b0f39">
+            <com.facebook.widget.FbSwipeRefreshLayout android:id="@id/id_0x7f0b134b" android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.facebook.messaging.inbox.fragment.gesture.VerticalSwipeGestureHandlingLayout android:id="@id/id_0x7f0b134e" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <com.facebook.widget.recyclerview.BetterRecyclerView android:id="@id/id_0x7f0b1331" android:background="@invalid1C/thread_list_no_highlight_hack" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+                </com.facebook.messaging.inbox.fragment.gesture.VerticalSwipeGestureHandlingLayout>
+            </com.facebook.widget.FbSwipeRefreshLayout>
+        </com.facebook.widget.CustomFrameLayout>
+        <ViewStub android:id="@id/id_0x7f0b0f39" android:layout="@invalid20/layout.2_0x7f200553" android:inflatedId="@id/id_0x7f0b0f39" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0481" android:layout="@invalid20/layout.2_0x7f200110" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+        <ViewStub android:id="@id/id_0x7f0b1518" android:layout="@invalid20/layout.2_0x7f2000e6" android:inflatedId="@id/id_0x7f0b1517" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" />
+        <com.facebook.widget.listview.EmptyListViewItem android:id="@id/id_0x7f0b1330" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" />
+        <ViewStub android:id="@id/id_0x7f0b0701" android:layout="@invalid20/layout.2_0x7f200142" android:inflatedId="@id/id_0x7f0b0701" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0510" android:layout="@invalid20/layout.2_0x7f200134" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.facebook.widget.CustomRelativeLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

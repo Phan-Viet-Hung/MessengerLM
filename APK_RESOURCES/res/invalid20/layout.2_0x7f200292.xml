@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <View android:background="?android:dividerVertical" android:layout_width="match_parent" android:layout_height="0.30000007dp" />
+    <com.facebook.payments.p2p.ui.P2pPaymentMemoView android:gravity="center" android:orientation="horizontal" android:id="@id/id_0x7f0b0e25" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <View android:background="?android:dividerVertical" android:layout_width="match_parent" android:layout_height="0.30000007dp" />
+</LinearLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.rtc.incall.impl.actionbar.InCallActionBar android:id="@id/id_0x7f0b005d" android:layout_toLeftOf="@id/id_0x7f0b13b3" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:layout_toStartOf="@id/id_0x7f0b13b3" android:layout_alignParentStart="true" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.rtc.incall.impl.actionbar.LeaveCallScreenButton android:id="@id/id_0x7f0b0a31" style="@null" />
+    <ViewStub android:id="@id/id_0x7f0b08a2" android:layout="@invalid20/layout.2_0x7f200246" android:inflatedId="@id/id_0x7f0b08a1" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+    <android.widget.Space android:id="@id/id_0x7f0b0061" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" />
+    <ViewStub android:id="@id/id_0x7f0b08a0" android:layout="@invalid20/layout.2_0x7f200245" android:inflatedId="@id/id_0x7f0b089f" style="@null" />
+    <ViewStub android:id="@id/id_0x7f0b1469" android:layout="@invalid20/layout.2_0x7f200697" android:inflatedId="@id/id_0x7f0b1468" android:layout_width="@invalid1A/dimen.2_0x7f1a001c" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" style="@null" />
+</com.facebook.messaging.rtc.incall.impl.actionbar.InCallActionBar>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@invalid1B/aura_msg_chill_webp_icon_chill_ic_background" />
+    <foreground android:drawable="@invalid1B/aura_msg_chill_webp_icon_chill_ic_foreground" />
+</adaptive-icon>

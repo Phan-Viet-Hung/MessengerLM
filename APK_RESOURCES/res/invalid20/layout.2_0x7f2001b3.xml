@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="center" android:id="@id/id_0x7f0b09c8" android:padding="24.0dp" android:layout_width="128.0dp" android:layout_height="128.0dp" android:scaleType="fitXY" app:attr_0x7f040c55="@invalid1C/sc_ic_selfie_circle" />
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="center" android:id="@id/id_0x7f0b09ce" android:layout_width="80.0dp" android:layout_height="80.0dp" android:scaleType="fitXY" app:attr_0x7f040c55="@invalid1C/sc_ic_selfie_face" />
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="center" android:id="@id/id_0x7f0b09cf" android:layout_width="80.0dp" android:layout_height="80.0dp" android:scaleType="fitXY" app:attr_0x7f040c55="@invalid1C/sc_ic_selfie_nose" />
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="center" android:id="@id/id_0x7f0b09cd" android:layout_width="40.0dp" android:layout_height="40.0dp" android:scaleType="fitXY" app:attr_0x7f040c55="@invalid1C/sc_face_check" />
+    <com.facebook.smartcapture.ui.SCImageView android:id="@id/id_0x7f0b09c5" android:layout_width="22.0dp" android:layout_height="22.0dp" android:scaleType="fitXY" android:contentDescription="@string/string_0x7f1401a9" app:attr_0x7f040c55="@invalid1C/sc_arrow_bold" />
+</merge>

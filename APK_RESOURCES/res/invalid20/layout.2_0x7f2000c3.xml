@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.browser.lite.chrome.widgets.menu.MenuItemNavigationView android:orientation="vertical" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageButton android:id="@id/id_0x7f0b085b" android:background="@invalid1C/clickable_item_bg" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@invalid1C/navigation_back" android:scaleType="center" android:layout_weight="1.0" />
+        <View android:layout_gravity="center_vertical" android:background="#ffe5e5e5" android:layout_width="1.0dp" android:layout_height="24.0dp" />
+        <ImageButton android:id="@id/id_0x7f0b085c" android:background="@invalid1C/clickable_item_bg" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@invalid1C/navigation_forward" android:scaleType="center" android:layout_weight="1.0" />
+    </LinearLayout>
+    <View android:id="@id/id_0x7f0b0b44" style="@null" />
+</com.facebook.browser.lite.chrome.widgets.menu.MenuItemNavigationView>

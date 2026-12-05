@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginBottom="9.0dp">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b01c2" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" android:layout_marginLeft="8.0dp" android:layout_marginTop="10.0dp" android:src="@invalid1B/fb_ic_arrow_left_filled_24" android:layout_alignParentLeft="true" android:layout_marginStart="8.0dp" android:layout_alignParentStart="true" fb:attr_0x7f040726="?attr_0x7f0404b4" />
+        <com.facebook.resources.ui.FbTextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:layout_centerInParent="true" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16.0dp">
+        <com.facebook.resources.ui.FbTextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b1457" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" />
+        <com.facebook.resources.ui.FbTextView android:textSize="13.0sp" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b1458" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@null" />
+        <com.facebook.resources.ui.FbTextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b0112" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@null" />
+        <com.facebook.resources.ui.FbTextView android:textSize="13.0sp" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b0113" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@null" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <ImageView android:layout_width="wrap_content" android:layout_height="12.0dp" android:layout_marginTop="8.0dp" android:layout_marginBottom="20.0dp" android:src="@invalid1B/meta_gray_endorsement" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+</com.facebook.resources.ui.FbLinearLayout>

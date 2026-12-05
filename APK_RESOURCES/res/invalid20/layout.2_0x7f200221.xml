@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b1129" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b112b" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ScrollView android:orientation="vertical" android:id="@id/id_0x7f0b112e" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b112d" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b112a" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.facebook.resources.ui.FbButton android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b112c" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginBottom="10.0dp" android:textAlignment="center" />
+        </com.facebook.resources.ui.FbLinearLayout>
+    </ScrollView>
+</com.facebook.resources.ui.FbLinearLayout>

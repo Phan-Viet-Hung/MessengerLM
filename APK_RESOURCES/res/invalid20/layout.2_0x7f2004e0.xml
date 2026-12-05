@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center_vertical" android:background="@invalid1C/payment_preference_divider" android:layout_width="match_parent" android:layout_height="64.0dp" uib:attr_0x7f040d6a="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:uib="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0147" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="6.0dp" android:layout_marginStart="6.0dp" uib:attr_0x7f04085e="true" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0073" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b0e1a" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a001d" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b0e1b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" />
+</com.facebook.fbui.widget.layout.ImageBlockLayout>

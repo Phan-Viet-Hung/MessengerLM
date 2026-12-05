@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0339" android:duplicateParentState="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbTextView android:ellipsize="end" android:gravity="center" android:id="@id/id_0x7f0b033a" android:background="@null" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0000" android:maxLines="2" />
+</merge>

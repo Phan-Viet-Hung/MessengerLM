@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.payments.ui.PaymentsSecurityInfoView android:paddingLeft="?attr_0x7f040770" android:paddingTop="@invalid1A/dimen.2_0x7f1a001b" android:paddingRight="?attr_0x7f040770" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

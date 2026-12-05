@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:background="@invalid19/color.2_0x7f19012b" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:id="@id/id_0x7f0b0e8b" android:layout_width="match_parent" android:layout_height="match_parent" app:attr_0x7f04004a="id_0x7f0b0799" />
+    <com.facebook.messaging.widget.toolbar.ThemeCompatToolbar android:id="@id/id_0x7f0b0805" android:background="@invalid19/color.2_0x7f19004b" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040d9a="@null" />
+</com.facebook.resources.ui.FbFrameLayout>

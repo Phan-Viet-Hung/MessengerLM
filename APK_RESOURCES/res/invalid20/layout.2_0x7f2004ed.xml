@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.payments.receipt.components.RedeemableVoucherReceiptComponentView android:orientation="vertical" android:background="?attr_0x7f0404f2" android:padding="15.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

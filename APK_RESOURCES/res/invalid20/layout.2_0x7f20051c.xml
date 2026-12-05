@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b06b2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.widget.text.BetterTextView android:textSize="16.0sp" android:gravity="center|top" android:id="@id/id_0x7f0b06b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="25.0dp" android:layout_marginTop="25.0dp" android:layout_marginRight="25.0dp" android:layout_marginBottom="25.0dp" android:layout_marginStart="25.0dp" android:layout_marginEnd="25.0dp" />
+</LinearLayout>

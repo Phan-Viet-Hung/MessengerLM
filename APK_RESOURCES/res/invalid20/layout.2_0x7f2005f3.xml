@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarView android:visibility="gone" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b01a6" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b00fc" android:layout_width="@invalid1A/dimen.2_0x7f1a003d" android:layout_height="@invalid1A/dimen.2_0x7f1a003d" app:attr_0x7f04081f="@id/id_0x7f0b00fb" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" />
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b00fb" android:layout_width="@invalid1A/dimen.2_0x7f1a003e" android:layout_height="@invalid1A/dimen.2_0x7f1a003e" android:scaleX="-1.0" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+        <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b01a5" android:clipChildren="false" app:attr_0x7f040804="@null" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" style="@null" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b01ba" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b01b9" android:contentDescription="@null" app:attr_0x7f040804="@null" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" style="@null" />
+        <com.facebook.resources.ui.FbProgressBar android:id="@id/id_0x7f0b01bb" android:padding="0.0dp" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" android:progress="0" android:indeterminateOnly="false" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b068a" android:contentDescription="@null" style="@null" />
+    <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b0783" android:contentDescription="@null" app:attr_0x7f040804="@null" style="@null" />
+    <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b13bd" app:attr_0x7f040804="@null" style="@null" />
+    <com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarButton android:id="@id/id_0x7f0b01a4" android:contentDescription="@null" app:attr_0x7f040804="@null" style="@null" />
+</com.facebook.messaging.rtc.incall.impl.expression.sidebar.SidebarView>

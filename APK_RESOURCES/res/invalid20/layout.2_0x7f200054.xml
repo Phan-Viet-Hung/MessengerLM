@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/id_0x7f0b00a0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e">
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:id="@id/id_0x7f0b009a" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="@invalid1A/dimen.2_0x7f1a001a" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:contentDescription="@null" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" app:attr_0x7f040b47="true" app:attr_0x7f040b5a="@invalid19/color.2_0x7f190033" app:attr_0x7f040b5c="0.5dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:ellipsize="end" android:id="@id/id_0x7f0b009d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:maxLines="1" />
+            <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:ellipsize="end" android:id="@id/id_0x7f0b009b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:ellipsize="end" android:id="@id/id_0x7f0b009c" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" />
+    <com.facebook.widget.hscrollrecyclerview.HScrollRecyclerView android:orientation="horizontal" android:id="@id/id_0x7f0b0096" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" />
+</merge>

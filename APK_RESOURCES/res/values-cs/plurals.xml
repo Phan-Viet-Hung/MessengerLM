@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Zadejte aspoň %1$d znak.</item>
+        <item quantity="few">Zadejte aspoň %1$d znaky.</item>
+        <item quantity="other">Zadejte aspoň %1$d znaků.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d konverzace</item>
+        <item quantity="other">Konverzace (%1$d)</item>
+    </plurals>
+</resources>

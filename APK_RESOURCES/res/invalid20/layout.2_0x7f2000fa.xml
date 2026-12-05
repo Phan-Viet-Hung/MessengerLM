@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/id_0x7f0b093c" android:layout="@invalid20/layout.2_0x7f2000f9" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b013a" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/id_0x7f0b0139" android:layout_width="@invalid1A/dimen.2_0x7f1a003c" android:layout_height="@invalid1A/dimen.2_0x7f1a003c" />
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b013b" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a003c" android:layout_height="@invalid1A/dimen.2_0x7f1a003c" app:attr_0x7f040b47="true" />
+        <com.facebook.widget.FacebookProgressCircleViewAnimated android:id="@id/id_0x7f0b063b" android:layout_width="@invalid1A/dimen.2_0x7f1a003c" android:layout_height="@invalid1A/dimen.2_0x7f1a003c" app:attr_0x7f040af4="0" app:attr_0x7f040af9="2.0dp" app:attr_0x7f040afa="@invalid1A/dimen.2_0x7f1a003c" />
+        <com.facebook.widget.FbImageView android:layout_gravity="right|top" android:id="@id/id_0x7f0b0cd8" android:visibility="gone" android:layout_width="12.0dp" android:layout_height="12.0dp" android:layout_marginTop="1.0dp" android:layout_marginRight="1.0dp" android:src="@invalid1C/new_effect_badge_dot" android:layout_marginEnd="1.0dp" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</merge>

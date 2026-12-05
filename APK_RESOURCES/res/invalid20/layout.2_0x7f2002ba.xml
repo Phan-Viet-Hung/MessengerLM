@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/id_0x7f0b0a87" android:layout_width="match_parent" android:layout_height="match_parent" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001b" android:minHeight="@invalid1A/dimen.2_0x7f1a0037">
+            <ImageView android:layout_gravity="start|center" android:id="@id/id_0x7f0b092c" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" android:src="@drawable/lls_pin" android:scaleType="fitXY" />
+            <LinearLayout android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.resources.ui.FbTextView android:textStyle="bold" android:ellipsize="end" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+                <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b1255" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" />
+                <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b0bb1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+        <include layout="@invalid20/layout.2_0x7f2002bb" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

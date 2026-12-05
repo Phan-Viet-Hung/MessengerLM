@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.fbui.widget.layout.SegmentedLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f0402de="@invalid19/color.2_0x7f190000" fb:attr_0x7f0402e4="1.0px" fb:attr_0x7f040c1f="id_0x7f0b0bba"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0047" android:paddingTop="35.0dp" android:paddingRight="@invalid1A/dimen.2_0x7f1a0047" android:paddingBottom="78.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0059" android:textColor="@invalid19/color.2_0x7f19002e" android:gravity="center" android:id="@id/id_0x7f0b1366" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0fb3" />
+            <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textColor="@invalid19/color.2_0x7f1900a0" android:gravity="center" android:id="@id/id_0x7f0b1255" android:paddingBottom="30.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0a40" />
+            <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0796" style="@null" />
+            <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b10d6" style="@null" />
+            <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b132d" style="@null" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0047" android:paddingRight="@invalid1A/dimen.2_0x7f1a0047" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0046">
+        <ViewStub android:id="@id/id_0x7f0b07d0" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <com.facebook.widget.text.BetterButton android:id="@id/id_0x7f0b0065" style="@null" />
+    </LinearLayout>
+</com.facebook.fbui.widget.layout.SegmentedLinearLayout>

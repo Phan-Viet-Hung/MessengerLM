@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:padding="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:textSize="18.0sp" android:textStyle="bold" android:id="@id/id_0x7f0b0984" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040820="@id/id_0x7f0b0f19" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f04083f="id_0x7f0b0db4" />
+    <com.facebook.resources.ui.FbProgressBar android:id="@id/id_0x7f0b0f19" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" app:attr_0x7f040820="@id/id_0x7f0b11e2" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b0984" style="?android:progressBarStyleHorizontal" />
+    <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b11e2" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b0f19" />
+</androidx.constraintlayout.widget.ConstraintLayout>

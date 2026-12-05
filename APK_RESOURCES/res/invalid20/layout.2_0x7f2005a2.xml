@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.core.widget.NestedScrollView android:id="@id/id_0x7f0b0d03" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b03d9" android:paddingLeft="12.0dp" android:paddingRight="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@id/id_0x7f0b03dc" android:background="?attr_0x7f04044b" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginBottom="12.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textColor="@invalid19/color.2_0x7f1900f5" android:id="@id/id_0x7f0b03da" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" style="@null" />
+            <com.facebook.resources.ui.FbCheckBox android:id="@id/id_0x7f0b03d7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginStart="12.0dp" />
+        </LinearLayout>
+        <View android:id="@id/id_0x7f0b03d8" android:background="?attr_0x7f04044b" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginTop="12.0dp" />
+    </LinearLayout>
+</merge>

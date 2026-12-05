@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:focusable="false" android:focusableInTouchMode="false" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0b70" android:focusable="true" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0b72" android:focusable="true" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/id_0x7f0b0b71" android:focusable="true" android:focusableInTouchMode="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.widget.CustomLinearLayout>

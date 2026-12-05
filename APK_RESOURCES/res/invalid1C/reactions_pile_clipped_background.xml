@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/id_0x7f0b0e8e">
+        <shape android:shape="rectangle">
+            <padding android:top="@invalid1A/dimen.2_0x7f1a0008" />
+            <corners android:radius="@invalid1A/dimen.2_0x7f1a000e" />
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+    <item android:id="@id/id_0x7f0b0e8d" android:drawable="@invalid1C/reactions_pile_background_layer" />
+</layer-list>

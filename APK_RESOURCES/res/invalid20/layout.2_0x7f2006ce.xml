@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b151b" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b151a" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="1.0dp" android:paddingStart="20.0dp" android:paddingEnd="22.0dp">
+        <com.facebook.resources.ui.FbLinearLayout android:gravity="start" android:orientation="horizontal" android:id="@id/id_0x7f0b0184" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:id="@id/id_0x7f0b0186" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dp" android:text="@null" android:fontFamily="Roboto-Medium" android:layout_marginEnd="4.0dp" />
+            <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/id_0x7f0b0185" android:layout_width="12.0dp" android:layout_height="12.0dp" android:src="@invalid1C/icon" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textStyle="bold" android:gravity="end" android:id="@id/id_0x7f0b0183" android:layout_width="wrap_content" android:layout_height="16.0dp" android:text="@null" android:layout_weight="1.0" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.resources.ui.FbView android:id="@id/id_0x7f0b01e8" android:layout_width="match_parent" android:layout_height="0.25dp" />
+</com.facebook.resources.ui.FbLinearLayout>

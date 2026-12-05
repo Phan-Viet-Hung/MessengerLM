@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:color="?attr_0x7f04021e" android:alpha="@invalid1A/dimen.2_0x7f1a0122" />
+    <item android:state_focused="true" android:color="?attr_0x7f04021e" android:alpha="@invalid1A/dimen.2_0x7f1a0123" android:state_hovered="true" />
+    <item android:state_focused="true" android:color="?attr_0x7f04021e" android:alpha="@invalid1A/dimen.2_0x7f1a0123" />
+    <item android:color="?attr_0x7f04021e" android:alpha="@invalid1A/dimen.2_0x7f1a0123" android:state_hovered="true" />
+    <item android:color="?attr_0x7f04021e" android:alpha="@invalid1A/dimen.2_0x7f1a0122" />
+</selector>

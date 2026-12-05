@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingTop="@invalid1A/dimen.2_0x7f1a0009" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.messaging.users.displayname.EditDisplayNameEditText android:orientation="vertical" android:id="@id/id_0x7f0b0667" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.widget.text.BetterTextView android:enabled="false" android:id="@id/id_0x7f0b03c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" android:text="@null" android:contentDescription="@null" style="@null" />
+        <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="?android:textColorSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0009" android:text="@null" />
+        <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="?android:textColorSecondary" android:id="@id/id_0x7f0b03c3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" android:text="@null" />
+    </LinearLayout>
+</ScrollView>

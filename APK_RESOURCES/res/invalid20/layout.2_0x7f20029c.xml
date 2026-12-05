@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.rtc.views.omnigrid.OmniGridRecyclerView android:id="@id/id_0x7f0b0d32" android:layout_width="match_parent" android:layout_height="match_parent" android:keepScreenOn="true" android:overScrollMode="never" />
+    <com.facebook.common.draggableview.DraggableViewContainer android:id="@id/id_0x7f0b07b9" android:layout_width="match_parent" android:layout_height="match_parent" />
+</merge>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.fbui.widget.glyph.GlyphButton android:gravity="center" android:id="@id/id_0x7f0b0262" android:layout_width="@invalid1A/dimen.2_0x7f1a000e" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_star_outline_20" android:importantForAccessibility="no" fb:attr_0x7f040726="@invalid19/color.2_0x7f190049" />
+    <com.facebook.fbui.widget.glyph.GlyphButton android:gravity="center" android:id="@id/id_0x7f0b0263" android:layout_width="@invalid1A/dimen.2_0x7f1a000e" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_star_half_filled_20" android:importantForAccessibility="no" fb:attr_0x7f040726="@invalid19/color.2_0x7f19004a" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

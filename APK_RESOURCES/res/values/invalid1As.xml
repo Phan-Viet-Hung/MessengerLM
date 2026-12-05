@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="invalid1A" name="dimen.2_0x7f1a0000" format="dimension">4.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0001" format="dimension">-3.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0002" format="dimension">48.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0003">@invalid1A/dimen.2_0x7f1a0000</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0004" format="dimension">6.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0005" format="dimension">8.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0006">@invalid1A/dimen.2_0x7f1a0000</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0007" format="dimension">720.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0008" format="dimension">2.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0009" format="dimension">24.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000a" format="dimension">18.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000b" format="dimension">32.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000c" format="dimension">7.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000d" format="dimension">10.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000e" format="dimension">16.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a000f" format="dimension">80.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0010" format="dimension">64.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0011">@dimen/dimen_0x7f070000</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0012" format="dimension">296.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0013" format="dimension">320.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0014" format="dimension">20.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0015" format="dimension">36.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0016" format="dimension">0.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0017" format="dimension">14.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0018" format="dimension">66.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0019" format="dimension">0.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001a" format="dimension">40.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001b" format="dimension">12.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001c" format="dimension">112.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001d" format="dimension">13.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001e" format="dimension">1.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a001f" format="dimension">5.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0020" format="dimension">28.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0021" format="dimension">360.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0022" format="dimension">340.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0023" format="dimension">240.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0024" format="dimension">227.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0025" format="dimension">120.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0026" format="dimension">178.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0027" format="dimension">60.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0028" format="dimension">90.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0029" format="dimension">72.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002a" format="dimension">65.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002b" format="dimension">14.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002c" format="dimension">180.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002d" format="dimension">220.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002e" format="dimension">1.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a002f" format="dimension">12.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0030" format="dimension">16.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0031" format="dimension">108.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0032" format="dimension">11.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0033" format="dimension">89.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0034" format="dimension">37.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0035" format="dimension">11.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0036" format="dimension">8.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0037" format="dimension">56.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0038" format="dimension">45.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0039" format="dimension">44.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003a" format="dimension">15.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003b" format="dimension">140.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003c" format="dimension">52.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003d" format="dimension">30.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003e" format="dimension">49.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a003f" format="dimension">22.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0040" format="dimension">35.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0041" format="dimension">13.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0042" format="dimension">88.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0043" format="dimension">76.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0044" format="dimension">32.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0046" format="dimension">68.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0047" format="dimension">17.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0048" format="dimension">70.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0049" format="dimension">3.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a004a">@invalid1A/dimen.2_0x7f1a005c</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a004b">@invalid1A/dimen.2_0x7f1a006d</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a004c" format="dimension">0.30000007dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a004d" format="dimension">155.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a004e" format="dimension">248.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a004f" format="dimension">277.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0050" format="dimension">337.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0051" format="dimension">241.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0052" format="dimension">54.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0053" format="dimension">9.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0054" format="dimension">2.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0055" format="dimension">-5.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0056" format="dimension">44.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0057" format="dimension">134.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0058" format="dimension">35.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0059" format="dimension">24.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005a" format="dimension">43.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005b" format="dimension">34.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005c" format="dimension">20.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005d" format="dimension">46.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005e" format="dimension">282.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a005f" format="dimension">-4.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0060" format="dimension">27.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0061" format="dimension">100.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0062">@invalid1A/dimen.2_0x7f1a0056</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a0063">@invalid1A/dimen.2_0x7f1a000e</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0064" format="dimension">61.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0065" format="dimension">150.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0066" format="dimension">200.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0067" format="dimension">21.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0068" format="dimension">500.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0069" format="dimension">39.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006a" format="float">0.0444</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006b" format="float">0.9555</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006c" format="float">0.0667</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006d" format="dimension">17.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006e" format="dimension">15.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a006f" format="float">0.1667</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0070" format="float">0.8333</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0071" format="float">0.1555</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0072" format="float">0.9083</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0073" format="dimension">18.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0074" format="dimension">2.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0075" format="dimension">96.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0076" format="dimension">62.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0077" format="dimension">102.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0078" format="dimension">93.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0079" format="dimension">19.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007a" format="dimension">228.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007b" format="dimension">23.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007c" format="dimension">130.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007d" format="dimension">25.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007e" format="dimension">85.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a007f" format="dimension">78.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0080" format="dimension">300.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0081" format="dimension">1000.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0082" format="dimension">-1500.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0083" format="dimension">-78.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0084" format="dimension">73.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0085" format="dimension">400.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0086" format="dimension">312.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0087" format="dimension">124.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0088" format="dimension">232.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0089" format="dimension">116.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008a" format="dimension">84.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008b" format="dimension">42.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008c" format="dimension">50.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008d" format="dimension">136.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008e" format="dimension">28.599976dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a008f" format="dimension">-11.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0090" format="dimension">26.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0091" format="dimension">160.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0092" format="dimension">-16.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0093" format="dimension">27.0mm</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0094" format="dimension">168.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0095" format="dimension">118.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0096" format="dimension">270.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0097" format="dimension">272.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0098" format="dimension">-40.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0099" format="dimension">55.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009a" format="dimension">82.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009b" format="dimension">184.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009c" format="dimension">86.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009d" format="dimension">95.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009e" format="dimension">74.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a009f" format="dimension">29.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a0" format="dimension">19.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a1" format="dimension">39.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a2" format="dimension">0.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a3" format="float">1.0</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a4" format="dimension">264.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00a5">@invalid1A/dimen.2_0x7f1a002f</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a6" format="dimension">280.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00a7" format="dimension">92.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00a8">@invalid1A/dimen.2_0x7f1a0017</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00a9">@invalid1A/dimen.2_0x7f1a0073</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00aa" format="dimension">98.32999dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ab" format="dimension">126.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ac" format="dimension">215.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ad" format="dimension">38.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ae" format="dimension">250.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00af" format="dimension">36.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b0" format="dimension">10.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b1" format="float">1.5</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b2" format="dimension">77.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b3" format="fraction">65.0%</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b4" format="fraction">95.00001%</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b5" format="dimension">-10.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b6" format="float">0.0</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b7" format="float">0.28</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b8" format="float">0.85</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00b9" format="fraction">90.0%</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ba" format="fraction">50.0%</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00bb" format="fraction">10.000002%</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00bc" format="float">0.8</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00bd" format="dimension">16.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00be" format="dimension">9.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00bf" format="dimension">22.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c0" format="dimension">26.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c1" format="dimension">28.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c2" format="dimension">30.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c3" format="dimension">288.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00c4">@invalid1A/dimen.2_0x7f1a000a</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c5" format="dimension">67.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c6" format="dimension">350.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00c7" format="dimension">21.0sp</item>
+    <invalid1A name="dimen.2_0x7f1a00c8">@invalid1A/dimen.2_0x7f1a0030</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00c9">@invalid1A/dimen.2_0x7f1a0017</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ca" format="dimension">122.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00cb" format="float">32.0</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00cc" format="float">-32.0</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00cd" format="dimension">158.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ce" format="dimension">200.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00cf" format="dimension">132.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00d0">@dimen/dimen_0x7f07007a</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d1" format="dimension">110.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d2" format="dimension">-0.8000001sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d3" format="float">0.26</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d4" format="float">0.5</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d5" format="float">0.38</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d6" format="float">0.7</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d7" format="float">0.54</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d8" format="dimension">25.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00d9" format="dimension">251.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00da" format="dimension">144.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00db" format="dimension">-1.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00dc" format="dimension">260.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00dd" format="dimension">-8.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00de">@invalid1A/dimen.2_0x7f1a000e</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00df">@invalid1A/dimen.2_0x7f1a0014</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00e0">@invalid1A/dimen.2_0x7f1a0008</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e1" format="dimension">48.0sp</item>
+    <invalid1A name="dimen.2_0x7f1a00e2">@invalid1A/dimen.2_0x7f1a002f</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e3" format="dimension">-48.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e4" format="dimension">6.0mm</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e5" format="dimension">0.024999976dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e6" format="dimension">1.2999878dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e7" format="dimension">0.28999996dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e8" format="dimension">0.9dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00e9" format="dimension">0.100000024dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ea" format="dimension">75.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00eb" format="dimension">0.6dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ec" format="dimension">225.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ed" format="dimension">640.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ee" format="dimension">256.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ef" format="dimension">-6.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f0" format="dimension">-12.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f1" format="float">0.87</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f2" format="float">0.6</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f3" format="dimension">488.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f4" format="float">0.003</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f5" format="float">500.0</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f6" format="float">0.006</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f7" format="float">0.03</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f8" format="dimension">0.75dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a00f9" format="dimension">245.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a00fa">@invalid1A/dimen.2_0x7f1a00bd</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00fb">@invalid1A/dimen.2_0x7f1a003a</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00fc">@invalid1A/dimen.2_0x7f1a005b</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00fd">@invalid1A/dimen.2_0x7f1a0100</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a00fe">@invalid1A/dimen.2_0x7f1a0101</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a00ff" format="dimension">-18.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0100" format="dimension">97.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0101" format="dimension">154.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0102">@invalid1A/dimen.2_0x7f1a001b</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0103" format="dimension">94.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0104" format="dimension">58.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0105" format="dimension">128.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0106" format="dimension">133.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0107" format="dimension">105.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0108" format="dimension">375.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0109" format="dimension">99.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010a" format="dimension">214.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010b" format="dimension">0.39999998dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010c" format="dimension">2.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010d" format="dimension">5.919983dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010e" format="dimension">1.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a010f" format="dimension">86.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0110" format="dimension">57.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0111" format="dimension">146.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0112" format="dimension">125.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0113" format="dimension">173.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0114" format="dimension">53.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0115">@invalid1A/dimen.2_0x7f1a000e</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0116" format="dimension">83.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0117" format="dimension">160.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0118" format="dimension">230.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0119" format="dimension">-180.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a011a" format="dimension">-320.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a011b" format="dimension">600.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a011c">@invalid1A/dimen.2_0x7f1a011e</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a011d">@invalid1A/dimen.2_0x7f1a011f</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a011e" format="dimension">-120.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a011f" format="dimension">-280.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0120" format="dimension">-30.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0121" format="dimension">-50.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0122" format="float">0.24</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0123" format="float">0.4</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0124" format="float">0.12</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0125" format="float">0.2</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0126" format="dimension">31.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0127" format="dimension">5.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0128" format="dimension">4.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0129" format="dimension">6.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a012a" format="dimension">235.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a012c" format="dimension">-1.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a012d" format="dimension">3.2999878dp</item>
+    <invalid1A name="dimen.2_0x7f1a012e">@invalid1A/dimen.2_0x7f1a0044</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a012f" format="dimension">224.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0130" format="dimension">74.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0131" format="dimension">500.0px</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0132" format="dimension">480.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0133" format="dimension">-15.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a0134">@invalid1A/dimen.2_0x7f1a0059</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a0135">@invalid1A/dimen.2_0x7f1a0036</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0136" format="dimension">63.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0137" format="dimension">135.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0138" format="dimension">60.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0139" format="dimension">40.0sp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a013c" format="dimension">33.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a013d" format="dimension">203.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a013f" format="float">0.75</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0140" format="float">0.9</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0141" format="dimension">29.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0142" format="dimension">210.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0143" format="dimension">161.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0144" format="dimension">368.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0145" format="dimension">359.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0146" format="dimension">176.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0147" format="dimension">197.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0148" format="dimension">77.5dp</item>
+    <invalid1A name="dimen.2_0x7f1a0149">@invalid1A/dimen.2_0x7f1a001c</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a014a" format="dimension">195.0dp</item>
+    <invalid1A name="dimen.2_0x7f1a014b">@invalid1A/dimen.2_0x7f1a000e</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a014c" format="dimension">448.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a014d" format="dimension">51.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a014e" format="dimension">59.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a014f" format="dimension">27.0sp</item>
+    <invalid1A name="dimen.2_0x7f1a0150">@invalid1A/dimen.2_0x7f1a0002</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a0151">@invalid1A/dimen.2_0x7f1a000e</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a0152" format="dimension">32.5dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0153" format="dimension">41.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0154" format="dimension">1.25dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0155" format="dimension">-20.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0156" format="dimension">-2.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0157" format="dimension">-7.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0158" format="dimension">180.06dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a0159" format="dimension">328.0dp</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a015a" format="dimension">5.5dp</item>
+    <invalid1A name="dimen.2_0x7f1a015b">@invalid1A/dimen.2_0x7f1a0002</invalid1A>
+    <item type="invalid1A" name="dimen.2_0x7f1a015d" format="float">0.9573</item>
+    <item type="invalid1A" name="dimen.2_0x7f1a015e" format="float">0.0427</item>
+    <invalid1A name="dimen.2_0x7f1a015f">@invalid1A/dimen.2_0x7f1a00af</invalid1A>
+    <invalid1A name="dimen.2_0x7f1a0160">@invalid1A/dimen.2_0x7f1a0000</invalid1A>
+</resources>

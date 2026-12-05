@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbView android:layout_gravity="center" android:id="@id/id_0x7f0b0388" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b1322" android:layout="@invalid20/layout.2_0x7f20041e" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b064a" android:layout="@invalid20/layout.2_0x7f20041c" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b14ab" android:layout="@invalid20/layout.2_0x7f20041f" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b09a8" android:layout="@invalid20/layout.2_0x7f200366" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b1003" android:layout="@invalid20/layout.2_0x7f20041d" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.widget.FbImageView android:layout_gravity="center" android:id="@id/id_0x7f0b1484" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0cac" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b0452" android:layout="@invalid20/layout.2_0x7f20041b" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <include android:layout_width="wrap_content" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2003a1" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b0565" android:visibility="gone" android:layout="@invalid20/layout.2_0x7f200144" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</merge>

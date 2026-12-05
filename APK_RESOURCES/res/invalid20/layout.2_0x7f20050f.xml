@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:gravity="end" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:gravity="end" android:id="@id/id_0x7f0b0bb3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="120.0dp" android:textAlignment="textEnd" android:paddingEnd="8.0dp" />
+    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0bb4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="120.0dp" android:paddingStart="8.0dp" />
+</merge>

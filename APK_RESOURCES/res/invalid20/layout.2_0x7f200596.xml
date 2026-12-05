@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.fresco.vito.view.ImageViewWithAspectRatio android:id="@id/id_0x7f0b0fae" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0fad" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

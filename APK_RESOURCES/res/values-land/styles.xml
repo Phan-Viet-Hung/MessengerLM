@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="style_0x7f150008">
+        <item name="attr_0x7f040cdd">id_0x7f0b03b1</item>
+        <item name="attr_0x7f040ceb">id_0x7f0b079f</item>
+    </style>
+    <style name="style_0x7f150009">
+        <item name="android:textAppearance">?attr_0x7f040d0f</item>
+        <item name="android:textColor">?attr_0x7f04021c</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">@integer/integer_0x7f0c0024</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+.superpack_files 1
+.superpack_extension spo
+.id longtail
+.requires dex
+.locator_id 9
+classes.dex 52e08d7d37c0637f5eee46a186d90094a068078b store5ccc.dex01.Canary

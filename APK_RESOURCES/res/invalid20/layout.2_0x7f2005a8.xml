@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.payments.ui.PaymentsFormHeaderView android:id="@id/id_0x7f0b08ca" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0000" android:paddingRight="@invalid1A/dimen.2_0x7f1a0000" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b099c" android:background="@invalid1C/payment_text_field" android:addStatesFromChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000d">
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a00fa" android:textColor="@invalid19/color.2_0x7f1902ce" android:id="@id/id_0x7f0b11da" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.facebook.resources.ui.FbEditText android:textSize="@invalid1A/dimen.2_0x7f1a00fa" android:textColor="@invalid19/color.2_0x7f1900f5" android:id="@id/id_0x7f0b0a1b" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:cursorVisible="true" android:singleLine="true" android:maxLength="4" android:digits="0123456789" android:inputType="phone" android:imeOptions="actionDone|flagNoExtractUi" android:textCursorDrawable="@null" />
+    </LinearLayout>
+</LinearLayout>

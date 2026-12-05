@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.view.menu.ListMenuItemView android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:minWidth="196.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/id_0x7f0b0881" android:background="@invalid1C/abc_list_divider_material" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" />
+    <LinearLayout android:id="@id/id_0x7f0b04cc" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="?attr_0x7f040301" style="@null">
+        <TextView android:textAppearance="?attr_0x7f040d10" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b1366" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" style="@null" />
+        <Space android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+        <TextView android:textAppearance="?attr_0x7f040d19" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b1157" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" style="@null" />
+        <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b1250" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="center" style="@null" />
+    </LinearLayout>
+</androidx.appcompat.view.menu.ListMenuItemView>

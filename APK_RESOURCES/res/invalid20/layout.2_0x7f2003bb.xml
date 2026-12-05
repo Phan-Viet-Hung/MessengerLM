@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center_vertical" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbView android:layout_gravity="center" android:id="@id/id_0x7f0b1352" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.messaging.montage.widget.tile.MontageTileView android:id="@id/id_0x7f0b1357" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.resources.ui.FbLinearLayout android:gravity="center|bottom" android:layout_gravity="center|bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0053">
+            <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b06ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_eye_filled_16" android:scaleType="center" android:paddingEnd="@invalid1A/dimen.2_0x7f1a0004" app:attr_0x7f040726="@invalid19/color.2_0x7f190068" />
+            <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f190068" android:id="@id/id_0x7f0b14a8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="@invalid19/color.2_0x7f19012e" android:shadowDx="0.0" android:shadowDy="2.0" android:shadowRadius="8.0" app:attr_0x7f04038b="id_0x7f0b1022" app:attr_0x7f04038c="id_0x7f0b0b32" />
+        </com.facebook.resources.ui.FbLinearLayout>
+    </com.facebook.resources.ui.FbFrameLayout>
+</com.facebook.resources.ui.FbFrameLayout>

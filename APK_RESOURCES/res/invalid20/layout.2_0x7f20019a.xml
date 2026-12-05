@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0a5d" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0acd" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ImageView android:layout_gravity="center|top" android:id="@id/id_0x7f0b0a88" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/lls_drop_pin" />
+        <include layout="@invalid20/layout.2_0x7f200619" />
+        <com.facebook.resources.ui.FbLinearLayout android:layout_gravity="center|bottom" android:orientation="vertical" android:id="@id/id_0x7f0b1161" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include layout="@invalid20/layout.2_0x7f2002d8" />
+            <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center|bottom" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <include layout="@invalid20/layout.2_0x7f2005e5" />
+                <include layout="@invalid20/layout.2_0x7f200618" />
+                <include layout="@invalid20/layout.2_0x7f200628" />
+            </com.facebook.resources.ui.FbFrameLayout>
+        </com.facebook.resources.ui.FbLinearLayout>
+        <include android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2002ba" style="@null" />
+        <include layout="@invalid20/layout.2_0x7f2005c8" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</com.facebook.resources.ui.FbLinearLayout>

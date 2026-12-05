@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0abf" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingVertical="48.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.rtc.incall.impl.widgets.CallStatusView android:id="@id/id_0x7f0b035a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" />
+    <com.facebook.messaging.rtc.incall.impl.widgets.EndedCallButtonsView android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b06ce" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a006e" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0056" android:importantForAccessibility="yes" />
+</com.facebook.widget.CustomFrameLayout>

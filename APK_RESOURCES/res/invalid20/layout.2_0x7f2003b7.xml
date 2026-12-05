@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.text.BetterTextView android:textSize="18.0sp" android:typeface="normal" android:textColor="?attr_0x7f0404b7" android:gravity="center|top" android:layout_gravity="center" android:id="@id/id_0x7f0b0ce2" android:paddingTop="32.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" app:attr_0x7f04038b="id_0x7f0b1022" app:attr_0x7f04038c="id_0x7f0b025a" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

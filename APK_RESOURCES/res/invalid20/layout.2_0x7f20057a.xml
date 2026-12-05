@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b0f58" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/id_0x7f0b11cb" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_centerInParent="true" />
+    <ViewStub android:id="@id/id_0x7f0b0821" android:layout="@invalid20/layout.2_0x7f200227" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0822" android:layout="@invalid20/layout.2_0x7f20022b" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b082b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0d3a" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b1369" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b012f" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" android:layout_marginHorizontal="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginVertical="@invalid1A/dimen.2_0x7f1a0005" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b11cc" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

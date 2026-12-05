@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="5.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0002" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0002"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/id_0x7f0b0677" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="8.0dp" android:layout_marginTop="16.0dp" android:layout_marginRight="8.0dp" android:layout_marginBottom="16.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" />
+    <com.facebook.resources.ui.FbTextView android:textColor="?android:textColorPrimary" android:gravity="center_horizontal" android:id="@id/id_0x7f0b0b45" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" style="?android:textAppearanceMedium" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="ifContentScrolls">
+        <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b08ec" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </ScrollView>
+</LinearLayout>

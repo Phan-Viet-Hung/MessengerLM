@@ -1,0 +1,9 @@
+namespace com.facebook.messaging.montage.omnistore.prefs.flatbuffer;
+
+table MontageParticipantData {
+  is_custom_participant: bool;
+  is_blocked_participant: bool;
+  is_muted_participant: bool;
+}
+
+root_type MontageParticipantData;

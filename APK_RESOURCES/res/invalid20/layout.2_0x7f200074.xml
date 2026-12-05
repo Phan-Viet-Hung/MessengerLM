@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b0ac2" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0e78" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0e72" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b0e78" />
+</androidx.constraintlayout.widget.ConstraintLayout>

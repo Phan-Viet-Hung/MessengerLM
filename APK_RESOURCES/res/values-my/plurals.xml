@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">အနည်းဆုံး စာလုံးရေ %1$d လုံး ရိုက်ထည့်ပေးပါ။</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">စကားပြောခန်း %1$d ခု</item>
+    </plurals>
+</resources>

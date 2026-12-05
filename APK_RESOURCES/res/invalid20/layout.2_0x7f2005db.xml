@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b107d" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginTop="8.0dp" android:paddingVertical="@invalid1A/dimen.2_0x7f1a002b" />
+    <android.widget.LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="@invalid1A/dimen.2_0x7f1a002b">
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textStyle="bold" android:textColor="?attr_0x7f040b94" android:gravity="center_vertical" android:id="@id/id_0x7f0b107f" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" />
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textColor="?attr_0x7f040b9c" android:gravity="center_vertical" android:id="@id/id_0x7f0b107e" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" />
+    </android.widget.LinearLayout>
+    <View android:background="?attr_0x7f040b71" android:layout_width="match_parent" android:layout_height="0.5dp" android:paddingVertical="@invalid1A/dimen.2_0x7f1a002b" />
+    <android.widget.LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textColor="@invalid19/color.2_0x7f1902f9" android:id="@id/id_0x7f0b107c" android:background="@invalid1C/sc_elevated_background_action" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" android:paddingVertical="@invalid1A/dimen.2_0x7f1a002b" />
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textColor="?attr_0x7f040b94" android:id="@id/id_0x7f0b107a" android:background="@invalid1C/sc_elevated_background_action" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" android:paddingVertical="@invalid1A/dimen.2_0x7f1a002b" />
+    </android.widget.LinearLayout>
+</merge>

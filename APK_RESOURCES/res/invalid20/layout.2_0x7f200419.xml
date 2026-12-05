@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0ca3" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b0ca4" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0020" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@invalid1A/dimen.2_0x7f1a000b" android:paddingEnd="@invalid1A/dimen.2_0x7f1a000b" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" />
+</androidx.constraintlayout.widget.ConstraintLayout>

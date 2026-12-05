@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Escribe %1$d carácter como mínimo.</item>
+        <item quantity="other">Escribe %1$d caracteres como mínimo.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d conversación</item>
+        <item quantity="other">%1$d conversaciones</item>
+    </plurals>
+</resources>

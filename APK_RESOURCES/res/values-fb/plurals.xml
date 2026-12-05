@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">[Please type at least %1$d character.#7400c7cfcbdf5aa7419aa7899e10cf8d:1]</item>
+        <item quantity="other">[Please type at least %1$d characters.#120074aef68f959a4b0254e94aa78fd3:1]</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">[%1$d conversation#053fad8af776554549eefe4a9cfb5fb2:1]</item>
+        <item quantity="other">[%1$d conversations#631ddf09eab1832c5626f2dbbd41f512:1]</item>
+    </plurals>
+</resources>

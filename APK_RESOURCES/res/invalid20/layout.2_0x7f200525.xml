@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:background="@invalid1C/pill_background_white_selector" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0e91" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawableLeft="@invalid1B/pill_up_arrow_grey" android:drawableStart="@invalid1B/pill_up_arrow_grey" style="@null" />
+</com.facebook.widget.CustomFrameLayout>

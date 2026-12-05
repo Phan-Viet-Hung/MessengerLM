@@ -1,0 +1,2005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120000">
+        <item quantity="one">friend online</item>
+        <item quantity="other">friends online</item>
+    </plurals>
+    <plurals name="plurals_0x7f120001">
+        <item quantity="one">recent story</item>
+        <item quantity="other">recent stories</item>
+    </plurals>
+    <plurals name="plurals_0x7f120002">
+        <item quantity="one">You have %1$d unread conversation.</item>
+        <item quantity="other">You have %1$d unread conversations.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120003">
+        <item quantity="one">unread message</item>
+        <item quantity="other">unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120004">
+        <item quantity="one">new message</item>
+        <item quantity="other">new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120005">
+        <item quantity="one">1 account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <plurals name="plurals_0x7f120006">
+        <item quantity="one">%1$s, %2$s, and 1 other are active</item>
+        <item quantity="other">%1$s, %2$s, and %3$d others are active</item>
+    </plurals>
+    <plurals name="plurals_0x7f120007">
+        <item quantity="one">1 person is here</item>
+        <item quantity="other">%d people are here</item>
+    </plurals>
+    <plurals name="plurals_0x7f120008">
+        <item quantity="one">%s and 1 other are here</item>
+        <item quantity="other">%1$s and %2$d others are here</item>
+    </plurals>
+    <plurals name="plurals_0x7f120009">
+        <item quantity="one">%1$s, %2$s and 1 other are here</item>
+        <item quantity="other">%1$s, %2$s and %3$d others are here</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000a">
+        <item quantity="one">+1 item</item>
+        <item quantity="other">+%d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000b">
+        <item quantity="one">1 more option</item>
+        <item quantity="other">%1$d more options</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000c">
+        <item quantity="one">%dd ago</item>
+        <item quantity="other">%dd ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000d">
+        <item quantity="one">%dh ago</item>
+        <item quantity="other">%dh ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000e">
+        <item quantity="one">%dm ago</item>
+        <item quantity="other">%dm ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12000f">
+        <item quantity="one">%d missed call</item>
+        <item quantity="other">%d missed calls</item>
+    </plurals>
+    <plurals name="plurals_0x7f120010">
+        <item quantity="one">%1$s, %2$s, and %3$d other sent you instants</item>
+        <item quantity="other">%1$s, %2$s, and %3$d others sent you instants</item>
+    </plurals>
+    <plurals name="plurals_0x7f120011">
+        <item quantity="one">%1$s and %2$d other</item>
+        <item quantity="other">%1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f120012">
+        <item quantity="one">Delete %d reminder?</item>
+        <item quantity="other">Delete %d reminders?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120013">
+        <item quantity="one">Delete %d update?</item>
+        <item quantity="other">Delete %d updates?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120014">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f120015">
+        <item quantity="one">One new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120016">
+        <item quantity="one">%1$d item • created %2$s</item>
+        <item quantity="other">%1$d items • created %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120017">
+        <item quantity="one">%1$d item • updated %2$s</item>
+        <item quantity="other">%1$d items • updated %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120018">
+        <item quantity="one">%1$s unread chat</item>
+        <item quantity="other">%1$s unread chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f120019">
+        <item quantity="one">Approve %1$d join request?</item>
+        <item quantity="other">Approve %1$d join requests?</item>
+    </plurals>
+    <plurals name="plurals_0x7f12001a">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f12001c">
+        <item quantity="one">Ends in %1$d day</item>
+        <item quantity="other">Ends in %1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f12001d">
+        <item quantity="one">Ends in %1$d hour</item>
+        <item quantity="other">Ends in %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12001e">
+        <item quantity="one">%1$d more option</item>
+        <item quantity="other">%1$d more options</item>
+    </plurals>
+    <plurals name="plurals_0x7f12001f">
+        <item quantity="one">%1$d predicted</item>
+        <item quantity="other">%1$d predicted</item>
+    </plurals>
+    <plurals name="plurals_0x7f120020">
+        <item quantity="one">%1$s odds · %2$s cred available</item>
+        <item quantity="other">%1$s odds · %2$s cred available</item>
+    </plurals>
+    <plurals name="plurals_0x7f120021">
+        <item quantity="one">Earn +%1$s cred if you’re right</item>
+        <item quantity="other">Earn +%1$s cred if you’re right</item>
+    </plurals>
+    <plurals name="plurals_0x7f120022">
+        <item quantity="one">%1$s cred</item>
+        <item quantity="other">%1$s cred</item>
+    </plurals>
+    <plurals name="plurals_0x7f120023">
+        <item quantity="one">1 second.</item>
+        <item quantity="other">%d seconds.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120024">
+        <item quantity="one">A profile you blocked is in this chat</item>
+        <item quantity="other">%1$d profiles you blocked are in this chat</item>
+    </plurals>
+    <plurals name="plurals_0x7f120025">
+        <item quantity="one">1 result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Please type at least %d character.</item>
+        <item quantity="other">Please type at least %d characters.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120027">
+        <item quantity="one">%d chat archived</item>
+        <item quantity="other">%d chats archived</item>
+    </plurals>
+    <plurals name="plurals_0x7f120028">
+        <item quantity="one">Delete 1 message?</item>
+        <item quantity="other">Delete %d messages?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120029">
+        <item quantity="one">Delete %d chat?</item>
+        <item quantity="other">Delete %d chats?</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002a">
+        <item quantity="one">%1$d message deleted for everyone</item>
+        <item quantity="other">%1$d messages deleted for everyone</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002b">
+        <item quantity="one">%1$d message deleted for you</item>
+        <item quantity="other">%1$d messages deleted for you</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002c">
+        <item quantity="one">You can favorite up to %1$d person</item>
+        <item quantity="other">You can favorite up to %1$d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002d">
+        <item quantity="one">%d hr</item>
+        <item quantity="other">%d hrs</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002e">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+    <plurals name="plurals_0x7f12002f">
+        <item quantity="one">%d sec</item>
+        <item quantity="other">%d secs</item>
+    </plurals>
+    <plurals name="plurals_0x7f120030">
+        <item quantity="one">%1$d recent unread chat</item>
+        <item quantity="other">%1$d recent unread chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f120031">
+        <item quantity="one">1 chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f120032">
+        <item quantity="one">%d reply</item>
+        <item quantity="other">%d replies</item>
+    </plurals>
+    <plurals name="plurals_0x7f120033">
+        <item quantity="one">%dd</item>
+        <item quantity="other">%dd</item>
+    </plurals>
+    <plurals name="plurals_0x7f120034">
+        <item quantity="one">%dh</item>
+        <item quantity="other">%dh</item>
+    </plurals>
+    <plurals name="plurals_0x7f120035">
+        <item quantity="one">%dm</item>
+        <item quantity="other">%dm</item>
+    </plurals>
+    <plurals name="plurals_0x7f120036">
+        <item quantity="one">%dw</item>
+        <item quantity="other">%dw</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%d conversation</item>
+        <item quantity="other">%d conversations</item>
+    </plurals>
+    <plurals name="plurals_0x7f120038">
+        <item quantity="one">%d notification</item>
+        <item quantity="other">%d notifications</item>
+    </plurals>
+    <plurals name="plurals_0x7f120039">
+        <item quantity="one">%d Person</item>
+        <item quantity="other">%d People</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003a">
+        <item quantity="one">From %1$s and %2$d other</item>
+        <item quantity="other">From %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003b">
+        <item quantity="one">%d new from your Close Friends</item>
+        <item quantity="other">%d new from your Close Friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003c">
+        <item quantity="one">and %d more…</item>
+        <item quantity="other">and %d more…</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003d">
+        <item quantity="one">Comment %d</item>
+        <item quantity="other">Comments %d</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003e">
+        <item quantity="one">%d update from Close Friends</item>
+        <item quantity="other">%d updates from Close Friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f12003f">
+        <item quantity="one">%d update</item>
+        <item quantity="other">%d updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f120040">
+        <item quantity="one">%d new update</item>
+        <item quantity="other">%d new updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f120041">
+        <item quantity="one">You’ll see %d friend less often.</item>
+        <item quantity="other">You’ll see %d friends less often.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120042">
+        <item quantity="one">Friends with %1$s and %2$d other</item>
+        <item quantity="other">Friends with %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f120043">
+        <item quantity="one">Instant by %1$s</item>
+        <item quantity="other">%2$d instants by %1$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120044">
+        <item quantity="one">Reaction %d</item>
+        <item quantity="other">Reactions %d</item>
+    </plurals>
+    <plurals name="plurals_0x7f120045">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120046">
+        <item quantity="one">%d other</item>
+        <item quantity="other">%d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f120047">
+        <item quantity="one">View %d reply</item>
+        <item quantity="other">View %d replies</item>
+    </plurals>
+    <plurals name="plurals_0x7f120048">
+        <item quantity="one">Share (%d)</item>
+        <item quantity="other">Share (%d)</item>
+    </plurals>
+    <plurals name="plurals_0x7f120049">
+        <item quantity="one">1 community</item>
+        <item quantity="other">%d communities</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004a">
+        <item quantity="one">1 mutual group</item>
+        <item quantity="other">%d mutual groups</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004b">
+        <item quantity="one">1 group chat</item>
+        <item quantity="other">%d group chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004c">
+        <item quantity="one">%1$s · %2$s chat</item>
+        <item quantity="other">%1$s · %2$s chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004d">
+        <item quantity="one">"You're friends with 1 person in this group"</item>
+        <item quantity="other">"You're friends with %1$d people in this group"</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004e">
+        <item quantity="one">There is 1 person in this group</item>
+        <item quantity="other">There are %1$d people in this group</item>
+    </plurals>
+    <plurals name="plurals_0x7f12004f">
+        <item quantity="one">1 seller rating</item>
+        <item quantity="other">%d seller ratings</item>
+    </plurals>
+    <plurals name="plurals_0x7f120050">
+        <item quantity="one">%1$s member</item>
+        <item quantity="other">%1$s members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120051">
+        <item quantity="one">1 member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120052">
+        <item quantity="one">one reaction</item>
+        <item quantity="other">%1$s reactions</item>
+    </plurals>
+    <plurals name="plurals_0x7f120053">
+        <item quantity="one">1 star rating</item>
+        <item quantity="other">%d stars rating</item>
+    </plurals>
+    <plurals name="plurals_0x7f120054">
+        <item quantity="one">Ends in 1 hour</item>
+        <item quantity="other">Ends in %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120055">
+        <item quantity="one">1 played</item>
+        <item quantity="other">%1$d played</item>
+    </plurals>
+    <plurals name="plurals_0x7f120056">
+        <item quantity="one">You have %s more minute on Messenger today</item>
+        <item quantity="other">You have %s more minutes on Messenger today</item>
+    </plurals>
+    <plurals name="plurals_0x7f120057">
+        <item quantity="one">Decline %1$d join request?</item>
+        <item quantity="other">Decline %1$d join requests?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120058">
+        <item quantity="one">%1$d browser task</item>
+        <item quantity="other">%1$d browser tasks</item>
+    </plurals>
+    <plurals name="plurals_0x7f120059">
+        <item quantity="one">Tap to view image</item>
+        <item quantity="other">Tap to view images</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005a">
+        <item quantity="one">Send %1$d attachment</item>
+        <item quantity="other">Send %1$d attachments</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005b">
+        <item quantity="one">%1$s new message</item>
+        <item quantity="other">%1$s new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005c">
+        <item quantity="one">You added %1$s and %2$d other to the group.</item>
+        <item quantity="other">You added %1$s and %2$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005d">
+        <item quantity="one">You removed %1$s and %2$d other from the group.</item>
+        <item quantity="other">You removed %1$s and %2$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005e">
+        <item quantity="one">%1$d word effect from %2$s were added %3$s</item>
+        <item quantity="other">%1$d word effects from %2$s were added %3$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f12005f">
+        <item quantity="one">You changed %d word effect.</item>
+        <item quantity="other">You changed %d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120060">
+        <item quantity="one">%1$s changed %2$d word effect.</item>
+        <item quantity="other">%1$s changed %2$d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120061">
+        <item quantity="one">You set %1$d word effect %2$s</item>
+        <item quantity="other">You set %1$d word effects %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120062">
+        <item quantity="one">%1$s set %2$d word effect %3$s</item>
+        <item quantity="other">%1$s set %2$d word effects %3$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120063">
+        <item quantity="one">You removed %d word effect.</item>
+        <item quantity="other">You removed %d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120064">
+        <item quantity="one">%1$s removed %2$d word effect.</item>
+        <item quantity="other">%1$s removed %2$d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120065">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120066">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120067">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120068">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f120069">
+        <item quantity="one">%1$s added you and %2$d other to the group.</item>
+        <item quantity="other">%1$s added you and %2$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006a">
+        <item quantity="one">%1$s added %2$s and %3$d other to the group.</item>
+        <item quantity="other">%1$s added %2$s and %3$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006b">
+        <item quantity="one">%1$s removed you and %2$d other from the group.</item>
+        <item quantity="other">%1$s removed you and %2$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006c">
+        <item quantity="one">%1$s removed %2$s and %3$d other from the group.</item>
+        <item quantity="other">%1$s removed %2$s and %3$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006d">
+        <item quantity="one">You added %1$d item to %2$s.</item>
+        <item quantity="other">You added %1$d items to %2$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006e">
+        <item quantity="one">%1$s added %2$d item to %3$s.</item>
+        <item quantity="other">%1$s added %2$d items to %3$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12006f">
+        <item quantity="one">You and %d other were added to the group.</item>
+        <item quantity="other">You and %d others were added to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120070">
+        <item quantity="one">%1$s and %2$d other were added to the group.</item>
+        <item quantity="other">%1$s and %2$d others were added to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120071">
+        <item quantity="one">You and %d other were removed from the group.</item>
+        <item quantity="other">You and %d others were removed from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120072">
+        <item quantity="one">%1$s and %2$d other were removed from the group.</item>
+        <item quantity="other">%1$s and %2$d others were removed from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120073">
+        <item quantity="one">%1$d of %2$d character used</item>
+        <item quantity="other">%1$d of %2$d characters used</item>
+    </plurals>
+    <plurals name="plurals_0x7f120074">
+        <item quantity="one">%1$d hit</item>
+        <item quantity="other">%1$d hits</item>
+    </plurals>
+    <plurals name="plurals_0x7f120075">
+        <item quantity="one">%d going •</item>
+        <item quantity="other">%d going •</item>
+    </plurals>
+    <plurals name="plurals_0x7f120076">
+        <item quantity="one">%2d interested</item>
+        <item quantity="other">%2d interested</item>
+    </plurals>
+    <plurals name="plurals_0x7f120077">
+        <item quantity="one">%d went</item>
+        <item quantity="other">%d went</item>
+    </plurals>
+    <plurals name="plurals_0x7f120078">
+        <item quantity="zero">0</item>
+        <item quantity="one">1</item>
+        <item quantity="two">2</item>
+        <item quantity="few">3</item>
+        <item quantity="many">4</item>
+        <item quantity="other">5</item>
+    </plurals>
+    <plurals name="plurals_0x7f120079">
+        <item quantity="one">%1$d result for \"%2$s\"</item>
+        <item quantity="other">%1$d results for \"%2$s\"</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007a">
+        <item quantity="one">%1$d day left to respond</item>
+        <item quantity="other">%1$d days left to respond</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007b">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007c">
+        <item quantity="one">Requests over 1 year old will expire in %1$d day.</item>
+        <item quantity="other">Requests over 1 year old will expire in %1$d days.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007d">
+        <item quantity="one">%1$d hour left to respond</item>
+        <item quantity="other">%1$d hours left to respond</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007e">
+        <item quantity="one">1 year ago</item>
+        <item quantity="other">%d years ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12007f">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
+    <plurals name="plurals_0x7f120080">
+        <item quantity="one">Unlocks at %d-day streak</item>
+        <item quantity="other">Unlocks at %d-day streak</item>
+    </plurals>
+    <plurals name="plurals_0x7f120081">
+        <item quantity="one">%d action</item>
+        <item quantity="other">%d actions</item>
+    </plurals>
+    <plurals name="plurals_0x7f120082">
+        <item quantity="one">%d hour left</item>
+        <item quantity="other">%d hours left</item>
+    </plurals>
+    <plurals name="plurals_0x7f120083">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120084">
+        <item quantity="one">%d streak point</item>
+        <item quantity="other">%d streak points</item>
+    </plurals>
+    <plurals name="plurals_0x7f120085">
+        <item quantity="one">This week: %d active day</item>
+        <item quantity="other">This week: %d active days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120086">
+        <item quantity="one">1 member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120087">
+        <item quantity="one">Channel · 1 member</item>
+        <item quantity="other">Channel · %1$d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120088">
+        <item quantity="one">Social channel · 1 member</item>
+        <item quantity="other">Social channel · %1$d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120089">
+        <item quantity="one">%d member</item>
+        <item quantity="other">%d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f12008b">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f12008d">
+        <item quantity="one">%d invited by you</item>
+        <item quantity="other">%d invited by you</item>
+    </plurals>
+    <plurals name="plurals_0x7f12008e">
+        <item quantity="one">%d requested</item>
+        <item quantity="other">%d requested</item>
+    </plurals>
+    <plurals name="plurals_0x7f12008f">
+        <item quantity="one">%d invited</item>
+        <item quantity="other">%d invited</item>
+    </plurals>
+    <plurals name="plurals_0x7f120090">
+        <item quantity="one">%1$s requested %2$s from %3$d person for %4$s.</item>
+        <item quantity="other">%1$s requested %2$s from %3$d people for %4$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120091">
+        <item quantity="one">%1$s requested %2$s from %3$d person.</item>
+        <item quantity="other">%1$s requested %2$s from %3$d people.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120092">
+        <item quantity="one">You requested %1$s from %2$d person for %3$s.</item>
+        <item quantity="other">You requested %1$s from %2$d people for %3$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120093">
+        <item quantity="one">You requested %1$s from %2$d person.</item>
+        <item quantity="other">You requested %1$s from %2$d people.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120094">
+        <item quantity="one">%1$s requested %2$s from you and %3$d other person for %4$s.</item>
+        <item quantity="other">%1$s requested %2$s from you and %3$d others for %4$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120095">
+        <item quantity="one">%1$s requested %2$s from you and %3$d other person.</item>
+        <item quantity="other">%1$s requested %2$s from you and %3$d others.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120096">
+        <item quantity="one">Manage block settings</item>
+        <item quantity="other">See blocked members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120097">
+        <item quantity="one">See 1 update</item>
+        <item quantity="other">See %1$d updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f120098">
+        <item quantity="one">Someone you blocked is in this chat</item>
+        <item quantity="other">%1$d people you blocked are in this chat</item>
+    </plurals>
+    <plurals name="plurals_0x7f120099">
+        <item quantity="one">Expires in %1$d hour</item>
+        <item quantity="other">Expires in %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009a">
+        <item quantity="one">Expires in %1$d minute</item>
+        <item quantity="other">Expires in %1$d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009b">
+        <item quantity="one">A task needs review</item>
+        <item quantity="other">%1$d tasks need review</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009c">
+        <item quantity="one">%1$d passenger</item>
+        <item quantity="other">%1$d passengers</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009d">
+        <item quantity="one">%1$d task needs review</item>
+        <item quantity="other">%1$d tasks need review</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009e">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f12009f">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a0">
+        <item quantity="one">%1$s and %2$d more</item>
+        <item quantity="other">%1$s and %2$d more</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a1">
+        <item quantity="one">%d connector</item>
+        <item quantity="other">%d connectors</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a2">
+        <item quantity="one">%1$s and %2$d other are on Muse.</item>
+        <item quantity="other">%1$s and %2$d others are on Muse.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a3">
+        <item quantity="one">%1$s, %2$s, %3$s and %4$d other are on Muse.</item>
+        <item quantity="other">%1$s, %2$s, %3$s and %4$d others are on Muse.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a4">
+        <item quantity="one">%1$s, %2$s and %3$d other are on Muse.</item>
+        <item quantity="other">%1$s, %2$s and %3$d others are on Muse.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a5">
+        <item quantity="one">%1$d carry-on bag</item>
+        <item quantity="other">%1$d carry-on bags</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a6">
+        <item quantity="one">%1$d checked bag</item>
+        <item quantity="other">%1$d checked bags</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a7">
+        <item quantity="one">%d stop</item>
+        <item quantity="other">%d stops</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a8">
+        <item quantity="one">%1$d stop</item>
+        <item quantity="other">%1$d stops</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200a9">
+        <item quantity="one">%d approval needs review</item>
+        <item quantity="other">%d approvals need review</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200aa">
+        <item quantity="one">A task needs review</item>
+        <item quantity="other">%d tasks need review</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ab">
+        <item quantity="one">Option %1$s</item>
+        <item quantity="other">Options %1$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ac">
+        <item quantity="one">Use %1$d image</item>
+        <item quantity="other">Use %1$d images</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ad">
+        <item quantity="one">Free returns for %d day</item>
+        <item quantity="other">Free returns for %d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ae">
+        <item quantity="one">%d-day returns</item>
+        <item quantity="other">%d-day returns</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200af">
+        <item quantity="one">Temporary card expires in %d hour</item>
+        <item quantity="other">Temporary card expires in %d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b0">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b1">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b2">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b3">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b4">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b5">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b6">
+        <item quantity="one">%d occurrence</item>
+        <item quantity="other">%d occurrences</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b7">
+        <item quantity="one">Every %d day</item>
+        <item quantity="other">Every %d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b8">
+        <item quantity="one">Every %d month</item>
+        <item quantity="other">Every %d months</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200b9">
+        <item quantity="one">Every %1$d month on day %2$d</item>
+        <item quantity="other">Every %1$d months on day %2$d</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ba">
+        <item quantity="one">Every %1$d month on the %2$s %3$s</item>
+        <item quantity="other">Every %1$d months on the %2$s %3$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200bb">
+        <item quantity="one">Every %d week</item>
+        <item quantity="other">Every %d weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200bc">
+        <item quantity="one">Every %1$d week on %2$s</item>
+        <item quantity="other">Every %1$d weeks on %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200bd">
+        <item quantity="one">Every %d year</item>
+        <item quantity="other">Every %d years</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200be">
+        <item quantity="one">Ended %1$d day ago</item>
+        <item quantity="other">Ended %1$d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200bf">
+        <item quantity="one">Ends in %1$d day</item>
+        <item quantity="other">Ends in %1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c0">
+        <item quantity="one">Ends in %1$d hour</item>
+        <item quantity="other">Ends in %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c1">
+        <item quantity="one">"You have %d more try to enter your PIN before it won't work anymore."</item>
+        <item quantity="other">"You have %d more tries to enter your PIN before it won't work anymore."</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c2">
+        <item quantity="one">Your PIN will no longer work after %d more incorrect entry.</item>
+        <item quantity="other">Your PIN will no longer work after %d more incorrect entries.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c3">
+        <item quantity="one">%1$s and 1 other</item>
+        <item quantity="other">%1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c4">
+        <item quantity="one">Scene with AI</item>
+        <item quantity="other">Scene with AIs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c5">
+        <item quantity="one">Friends with %1$s and %2$d other</item>
+        <item quantity="other">Friends with %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c6">
+        <item quantity="one">Active now</item>
+        <item quantity="other">%d active now</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c7">
+        <item quantity="one">New message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c8">
+        <item quantity="one">New update</item>
+        <item quantity="other">%d new updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200c9">
+        <item quantity="one">Your code may contain letters, numbers or both. You have %d more attempt left.</item>
+        <item quantity="other">Your code may contain letters, numbers or both. You have %d more attempts left.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ca">
+        <item quantity="one">The code is not the last 4-digits of your card. You have %d more attempt left.</item>
+        <item quantity="other">The code is not the last 4-digits of your card. You have %d more attempts left.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200cb">
+        <item quantity="one">%d other</item>
+        <item quantity="other">%d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200cc">
+        <item quantity="one">1 chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200cd">
+        <item quantity="one">1 event</item>
+        <item quantity="other">%d events</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ce">
+        <item quantity="one">1 mutual friend</item>
+        <item quantity="other">%1$d mutual friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200cf">
+        <item quantity="one">See 1 update</item>
+        <item quantity="other">See %1$d updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d0">
+        <item quantity="one">Leave chat?</item>
+        <item quantity="other">Leave chats?</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d1">
+        <item quantity="one">%s and one other event is coming up</item>
+        <item quantity="other">%1$s and %2$d other events are coming up</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d2">
+        <item quantity="one">Stay up to date on this event</item>
+        <item quantity="other">Stay up to date on %d events</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d3">
+        <item quantity="one">%1$s is sharing</item>
+        <item quantity="other">%1$s, %2$s and %3$d others are sharing</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d4">
+        <item quantity="one">%1$d hour remaining</item>
+        <item quantity="other">%1$d hours remaining</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d5">
+        <item quantity="one">%1$d hour %2$d min remaining</item>
+        <item quantity="other">%1$d hours %2$d min remaining</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d6">
+        <item quantity="one">%1$d minute remaining</item>
+        <item quantity="other">%1$d minutes remaining</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d7">
+        <item quantity="one">Tried to join 1 hour ago</item>
+        <item quantity="other">Tried to join %d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d8">
+        <item quantity="one">Tried to join 1 min ago</item>
+        <item quantity="other">Tried to join %d mins ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200d9">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200da">
+        <item quantity="one">%1$s (%2$s review of %3$s)</item>
+        <item quantity="other">%1$s (%2$s reviews of %3$s)</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200db">
+        <item quantity="one">%1$d pick</item>
+        <item quantity="other">%1$d picks</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200dc">
+        <item quantity="one">1 unread thread</item>
+        <item quantity="other">%1$d unread threads</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200dd">
+        <item quantity="one">1 photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200de">
+        <item quantity="one">Delete %1$d item?</item>
+        <item quantity="other">Delete %1$d items?</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200df">
+        <item quantity="one">%1$s album containing 1 item</item>
+        <item quantity="other">%1$s album containing %2$d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e0">
+        <item quantity="one">Send, %d media item attached</item>
+        <item quantity="other">Send, %d media items attached</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e1">
+        <item quantity="one">Your media is sending</item>
+        <item quantity="other">Your media are sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e2">
+        <item quantity="one">Your media was sent</item>
+        <item quantity="other">Your media were sent</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e3">
+        <item quantity="one">Your media hasn’t finished sending</item>
+        <item quantity="other">Your media haven’t finished sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e4">
+        <item quantity="one">Your photo is sending</item>
+        <item quantity="other">Your photos are sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e5">
+        <item quantity="one">Your photo couldn’t be sent</item>
+        <item quantity="other">Your photos couldn’t be sent</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e6">
+        <item quantity="one">Your photo was sent</item>
+        <item quantity="other">Your photos were sent</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e7">
+        <item quantity="one">Your photo hasn’t finished sending</item>
+        <item quantity="other">Your photos haven’t finished sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e8">
+        <item quantity="one">Your video is sending</item>
+        <item quantity="other">Your videos are sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200e9">
+        <item quantity="one">Your video couldn’t be sent</item>
+        <item quantity="other">Your videos couldn’t be sent</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ea">
+        <item quantity="one">Your video was sent</item>
+        <item quantity="other">Your videos were sent</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200eb">
+        <item quantity="one">Your video hasn’t finished sending</item>
+        <item quantity="other">Your videos haven’t finished sending</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ec">
+        <item quantity="one">%1$s sent 1 photo</item>
+        <item quantity="other">%1$s sent %2$d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ed">
+        <item quantity="one">1 photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ee">
+        <item quantity="one">View photo</item>
+        <item quantity="other">View photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200ef">
+        <item quantity="one">Delete</item>
+        <item quantity="other">Delete</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f0">
+        <item quantity="one">%s sent a GIF</item>
+        <item quantity="other">%s sent GIFs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f1">
+        <item quantity="one">You received a GIF</item>
+        <item quantity="other">You received GIFs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f2">
+        <item quantity="one">You sent a GIF</item>
+        <item quantity="other">You sent GIFs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f3">
+        <item quantity="one">%s sent a photo</item>
+        <item quantity="other">%s sent photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f4">
+        <item quantity="one">You received a photo</item>
+        <item quantity="other">You received photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f5">
+        <item quantity="one">You sent a photo</item>
+        <item quantity="other">You sent photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f6">
+        <item quantity="one">one reaction</item>
+        <item quantity="other">%1$s reactions</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f7">
+        <item quantity="one">%1$d %2$s reaction</item>
+        <item quantity="other">%1$d %2$s reactions</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f8">
+        <item quantity="one">Image</item>
+        <item quantity="other">Images</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200f9">
+        <item quantity="one">Delete message request?</item>
+        <item quantity="other">Delete %d message requests?</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200fa">
+        <item quantity="one">%d matched message</item>
+        <item quantity="other">%d matched messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200fb">
+        <item quantity="one">%d+ matched messages</item>
+        <item quantity="other">%d+ matched messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200fc">
+        <item quantity="one">You can’t send messages in community chats and channels for %s day</item>
+        <item quantity="other">You can’t send messages in community chats and channels for %s days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200fd">
+        <item quantity="one">You can’t send messages in community chats and channels for %s hour</item>
+        <item quantity="other">You can’t send messages in community chats and channels for %s hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1200fe">
+        <item quantity="one">"Couldn't download 1 item · retry"</item>
+        <item quantity="other">"Couldn't download %1$d items · retry"</item>
+    </plurals>
+    <plurals name="plurals_0x7f120100">
+        <item quantity="one">%d line hidden</item>
+        <item quantity="other">%d lines hidden</item>
+    </plurals>
+    <plurals name="plurals_0x7f120101">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120102">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f120103">
+        <item quantity="one">%1$d like</item>
+        <item quantity="other">%1$d likes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120104">
+        <item quantity="one">%d source</item>
+        <item quantity="other">%d sources</item>
+    </plurals>
+    <plurals name="plurals_0x7f120105">
+        <item quantity="one">Summarize 1 unread message</item>
+        <item quantity="other">Summarize %d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120106">
+        <item quantity="one">%1$d image failed</item>
+        <item quantity="other">%1$d images failed</item>
+    </plurals>
+    <plurals name="plurals_0x7f120107">
+        <item quantity="one">+%1$d more</item>
+        <item quantity="other">+%1$d more</item>
+    </plurals>
+    <plurals name="plurals_0x7f120108">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120109">
+        <item quantity="one">1 hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010a">
+        <item quantity="one">1 minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010b">
+        <item quantity="one">1 second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010c">
+        <item quantity="one">%1$d person previewed your story anonymously.</item>
+        <item quantity="other">%1$d people previewed your story anonymously.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010d">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010e">
+        <item quantity="one">Vote for %1$s</item>
+        <item quantity="other">Votes for %1$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f12010f">
+        <item quantity="one">See %1$d more viewer from Instagram.</item>
+        <item quantity="other">See %1$d more viewers from Instagram.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120110">
+        <item quantity="one">%1$s hour</item>
+        <item quantity="other">%1$s hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120111">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120112">
+        <item quantity="one">%1$d rewatch</item>
+        <item quantity="other">%1$d rewatches</item>
+    </plurals>
+    <plurals name="plurals_0x7f120113">
+        <item quantity="one">"Videos can't be shared. Sharing %1$d photo."</item>
+        <item quantity="other">"Videos can't be shared. Sharing %1$d photos."</item>
+    </plurals>
+    <plurals name="plurals_0x7f120114">
+        <item quantity="one">video, %d second</item>
+        <item quantity="other">video, %d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f120115">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="plurals_0x7f120116">
+        <item quantity="one">%dh ago</item>
+        <item quantity="other">%dh ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120117">
+        <item quantity="one">%dmin ago</item>
+        <item quantity="other">%dmins ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120118">
+        <item quantity="one">Sharing with %d friend</item>
+        <item quantity="other">Sharing separately with %d friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120119">
+        <item quantity="one">Share (%d)</item>
+        <item quantity="other">Share (%d)</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011a">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011b">
+        <item quantity="one">About %d hour left to transfer</item>
+        <item quantity="other">About %d hours left to transfer</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011c">
+        <item quantity="one">About %d minute left to transfer</item>
+        <item quantity="other">About %d minutes left to transfer</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011d">
+        <item quantity="one">Undo</item>
+        <item quantity="other">Undo (%1$d)</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011e">
+        <item quantity="one">Sharing %d instant…</item>
+        <item quantity="other">Sharing %d instants…</item>
+    </plurals>
+    <plurals name="plurals_0x7f12011f">
+        <item quantity="one">Unshared</item>
+        <item quantity="other">Unshared (%1$d)</item>
+    </plurals>
+    <plurals name="plurals_0x7f120120">
+        <item quantity="one">%1$d Facebook follower</item>
+        <item quantity="other">%1$d Facebook followers</item>
+    </plurals>
+    <plurals name="plurals_0x7f120121">
+        <item quantity="one">%1$d person can see your story</item>
+        <item quantity="other">%1$d people can see your story</item>
+    </plurals>
+    <plurals name="plurals_0x7f120122">
+        <item quantity="one">Only one person can see your story</item>
+        <item quantity="other">Only %1$d people can see your story</item>
+    </plurals>
+    <plurals name="plurals_0x7f120123">
+        <item quantity="one">%d mutual friend</item>
+        <item quantity="other">%d mutual friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120124">
+        <item quantity="one">%d new friend</item>
+        <item quantity="other">%d new friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120125">
+        <item quantity="one">%s sent a photo.</item>
+        <item quantity="other">%1$s sent %2$d photos.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120126">
+        <item quantity="one">Report chat with %1$s, %2$s and %3$d other?</item>
+        <item quantity="other">Report chat with %1$s, %2$s and %3$d others?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120127">
+        <item quantity="one">in %d day</item>
+        <item quantity="other">in %d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120128">
+        <item quantity="one">in %d hour</item>
+        <item quantity="other">in %d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120129">
+        <item quantity="one">You are not connected to %d member</item>
+        <item quantity="other">You are not connected to %d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012a">
+        <item quantity="one">%1$s created a Homebase for this chat. The next %2$d message will be shared with AI to create events and tasks.</item>
+        <item quantity="other">%1$s created a Homebase for this chat. The next %2$d messages will be shared with AI to create events and tasks.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012b">
+        <item quantity="one">%1$s resumed Homebase AI message sharing for the next %2$d message in this chat.</item>
+        <item quantity="other">%1$s resumed Homebase AI message sharing for the next %2$d messages in this chat.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012c">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012d">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012e">
+        <item quantity="one">You created a Homebase for this chat. The next %d message will be shared with AI to create events and tasks.</item>
+        <item quantity="other">You created a Homebase for this chat. The next %d messages will be shared with AI to create events and tasks.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12012f">
+        <item quantity="one">You resumed Homebase AI message sharing for the next %d message in this chat.</item>
+        <item quantity="other">You resumed Homebase AI message sharing for the next %d messages in this chat.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120130">
+        <item quantity="one">You have a new message request</item>
+        <item quantity="other">You have %d new message requests</item>
+    </plurals>
+    <plurals name="plurals_0x7f120131">
+        <item quantity="one">You added %1$s and %2$d other to the group.</item>
+        <item quantity="other">You added %1$s and %2$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120132">
+        <item quantity="one">You removed %1$s and %2$d other from the group.</item>
+        <item quantity="other">You removed %1$s and %2$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120133">
+        <item quantity="one">%d raised hand</item>
+        <item quantity="other">%d raised hands</item>
+    </plurals>
+    <plurals name="plurals_0x7f120134">
+        <item quantity="one">%d person waiting to join</item>
+        <item quantity="other">%d people waiting to join</item>
+    </plurals>
+    <plurals name="plurals_0x7f120135">
+        <item quantity="one">%1$d word effect from %2$s were added %3$s</item>
+        <item quantity="other">%1$d word effects from %2$s were added %3$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120136">
+        <item quantity="one">You changed %d word effect.</item>
+        <item quantity="other">You changed %d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120137">
+        <item quantity="one">%1$s changed %2$d word effect.</item>
+        <item quantity="other">%1$s changed %2$d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120138">
+        <item quantity="one">You set %1$d word effect %2$s</item>
+        <item quantity="other">You set %1$d word effects %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f120139">
+        <item quantity="one">%1$s set %2$d word effect %3$s</item>
+        <item quantity="other">%1$s set %2$d word effects %3$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013a">
+        <item quantity="one">You removed %d word effect.</item>
+        <item quantity="other">You removed %d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013b">
+        <item quantity="one">%1$s removed %2$d word effect.</item>
+        <item quantity="other">%1$s removed %2$d word effects.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013c">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013d">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013e">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f12013f">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f120140">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120141">
+        <item quantity="one">%d hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120142">
+        <item quantity="one">%d minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120143">
+        <item quantity="one">%d second ago</item>
+        <item quantity="other">%d seconds ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120144">
+        <item quantity="one">%1$s added you and %2$d other to the group.</item>
+        <item quantity="other">%1$s added you and %2$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120145">
+        <item quantity="one">%1$s added %2$s and %3$d other to the group.</item>
+        <item quantity="other">%1$s added %2$s and %3$d others to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120146">
+        <item quantity="one">%1$s removed you and %2$d other from the group.</item>
+        <item quantity="other">%1$s removed you and %2$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120147">
+        <item quantity="one">%1$s removed %2$s and %3$d other from the group.</item>
+        <item quantity="other">%1$s removed %2$s and %3$d others from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120148">
+        <item quantity="one">This person will be able to see the chat history</item>
+        <item quantity="other">These people will be able to see the chat history</item>
+    </plurals>
+    <plurals name="plurals_0x7f120149">
+        <item quantity="one">%d prompt</item>
+        <item quantity="other">%d prompts</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014a">
+        <item quantity="one">%d response</item>
+        <item quantity="other">%d responses</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014b">
+        <item quantity="one">You added %1$d item to %2$s.</item>
+        <item quantity="other">You added %1$d items to %2$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014c">
+        <item quantity="one">You removed %1$d item from %2$s.</item>
+        <item quantity="other">You removed %1$d items from %2$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014d">
+        <item quantity="one">%1$s added %2$d item to %3$s.</item>
+        <item quantity="other">%1$s added %2$d items to %3$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014e">
+        <item quantity="one">%1$s removed %2$d item from %3$s.</item>
+        <item quantity="other">%1$s removed %2$d items from %3$s.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12014f">
+        <item quantity="one">You and %d other were added to the group.</item>
+        <item quantity="other">You and %d others were added to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120150">
+        <item quantity="one">%1$s and %2$d other were added to the group.</item>
+        <item quantity="other">%1$s and %2$d others were added to the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120151">
+        <item quantity="one">You and %d other were removed from the group.</item>
+        <item quantity="other">You and %d others were removed from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120152">
+        <item quantity="one">%1$s and %2$d other were removed from the group.</item>
+        <item quantity="other">%1$s and %2$d others were removed from the group.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120153">
+        <item quantity="one">You added %d person</item>
+        <item quantity="other">You added %d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f120154">
+        <item quantity="one">You added %1$s, %2$s and another person</item>
+        <item quantity="other">You added %1$s, %2$s and %3$d more people</item>
+    </plurals>
+    <plurals name="plurals_0x7f120155">
+        <item quantity="one">You sent a photo.</item>
+        <item quantity="other">You sent %d photos.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120156">
+        <item quantity="one">Delete %d chat?</item>
+        <item quantity="other">Delete %d chats?</item>
+    </plurals>
+    <plurals name="plurals_0x7f120157">
+        <item quantity="one">%d Muse agent active</item>
+        <item quantity="other">%d Muse agents active</item>
+    </plurals>
+    <plurals name="plurals_0x7f120158">
+        <item quantity="one">1 mutual friend</item>
+        <item quantity="other">%d mutual friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120159">
+        <item quantity="one">%1$d person requested to join.</item>
+        <item quantity="other">%1$d people requested to join.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12015a">
+        <item quantity="one">%d answer</item>
+        <item quantity="other">%d answers</item>
+    </plurals>
+    <plurals name="plurals_0x7f12015b">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f12015c">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12015d">
+        <item quantity="one">%d hour (Meta Internal)</item>
+        <item quantity="other">%d hours (Meta Internal)</item>
+    </plurals>
+    <plurals name="plurals_0x7f120161">
+        <item quantity="other">%1$d attachments</item>
+    </plurals>
+    <plurals name="plurals_0x7f120162">
+        <item quantity="one">1 photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f120163">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%1$d videos</item>
+    </plurals>
+    <plurals name="plurals_0x7f120164">
+        <item quantity="one">You can try again in %d minute</item>
+        <item quantity="other">You can try again in %d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120165">
+        <item quantity="one">%d more message</item>
+        <item quantity="other">%d more messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120166">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120167">
+        <item quantity="one">New messages from %1$s and 1 other</item>
+        <item quantity="other">New messages from %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f120168">
+        <item quantity="one">New message from 1 person</item>
+        <item quantity="other">New message from %1$d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f120169">
+        <item quantity="one">Last signed in 1 day ago</item>
+        <item quantity="other">Last signed in %1$d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016a">
+        <item quantity="one">Last signed in 1 hour ago</item>
+        <item quantity="other">Last signed in %1$d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016b">
+        <item quantity="one">Last signed in 1 minute ago</item>
+        <item quantity="other">Last signed in %1$d minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016c">
+        <item quantity="one">Your Page has 1 unread conversation</item>
+        <item quantity="other">Your Page has %1$d unread chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016d">
+        <item quantity="one">%1$s sent a GIF.</item>
+        <item quantity="other">%1$s sent %2$d GIFs.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016e">
+        <item quantity="one">%1$s sent a photo.</item>
+        <item quantity="other">%1$s sent %2$d photos.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12016f">
+        <item quantity="one">%1$s hour</item>
+        <item quantity="other">%1$s hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120170">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120171">
+        <item quantity="one">%d action to complete</item>
+        <item quantity="other">%d actions to complete</item>
+    </plurals>
+    <plurals name="plurals_0x7f120172">
+        <item quantity="one">For 1 day</item>
+        <item quantity="other">For %1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120173">
+        <item quantity="one">For 1 hour</item>
+        <item quantity="other">For %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120174">
+        <item quantity="one">For 1 minute</item>
+        <item quantity="other">For %1$d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120175">
+        <item quantity="one">For 1 week</item>
+        <item quantity="other">For %1$d weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f120176">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120177">
+        <item quantity="one">%s mutual friend</item>
+        <item quantity="other">%s mutual friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120178">
+        <item quantity="one">Add %1$s friend</item>
+        <item quantity="other">Add %1$s friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120179">
+        <item quantity="other">Add %1$d friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017a">
+        <item quantity="one">Your PIN will no longer work after %d more incorrect entry. Tap Forgot PIN? to reset it.</item>
+        <item quantity="other">Your PIN will no longer work after %d more incorrect entries. Tap Forgot PIN? to reset it.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017b">
+        <item quantity="one">%1$s voted for this.</item>
+        <item quantity="other">%1$s and %2$d others voted for this.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017c">
+        <item quantity="one">1 vote for %2$s</item>
+        <item quantity="other">%1$d votes for %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017d">
+        <item quantity="one">View security alerts, %d security alert</item>
+        <item quantity="other">View security alerts, %d security alerts</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017e">
+        <item quantity="one">%1$s. Maximum is %2$d.</item>
+        <item quantity="other">%1$s. Maximum is %2$d.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12017f">
+        <item quantity="one">%1$s active · %2$s member</item>
+        <item quantity="other">%1$s active · %2$s members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120180">
+        <item quantity="one">%s member</item>
+        <item quantity="other">%s members</item>
+    </plurals>
+    <plurals name="plurals_0x7f120181">
+        <item quantity="one">1 hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120182">
+        <item quantity="one">1 minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f120183">
+        <item quantity="one">1 friend plays</item>
+        <item quantity="other">%d friends play</item>
+    </plurals>
+    <plurals name="plurals_0x7f120184">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120185">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f120186">
+        <item quantity="one">You Can’t Send Messages for %s Day</item>
+        <item quantity="other">You Can’t Send Messages for %s Days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120187">
+        <item quantity="one">You Can’t Send Messages for %s Hour</item>
+        <item quantity="other">You Can’t Send Messages for %s Hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120188">
+        <item quantity="one">You can’t send messages for %s day</item>
+        <item quantity="other">You can’t send messages for %s days</item>
+    </plurals>
+    <plurals name="plurals_0x7f120189">
+        <item quantity="one">You can’t send messages for %s hour</item>
+        <item quantity="other">You can’t send messages for %s hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018a">
+        <item quantity="one">"A profile you've restricted is in this chat"</item>
+        <item quantity="other">%1$d profiles you restricted are in this group</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018b">
+        <item quantity="one">Added %1$d day late</item>
+        <item quantity="other">Added %1$d days late</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018c">
+        <item quantity="one">Added %1$d hour late</item>
+        <item quantity="other">Added %1$d hours late</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018d">
+        <item quantity="one">Added %1$d minute late</item>
+        <item quantity="other">Added %1$d minutes late</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018e">
+        <item quantity="one">Added %1$d second late</item>
+        <item quantity="other">Added %1$d seconds late</item>
+    </plurals>
+    <plurals name="plurals_0x7f12018f">
+        <item quantity="one">%s mutual friend</item>
+        <item quantity="other">%s mutual friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f120190">
+        <item quantity="one">Your scheduled break starts in 1 minute</item>
+        <item quantity="other">Your scheduled break starts in %s minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f120191">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <plurals name="plurals_0x7f120192">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f120193">
+        <item quantity="one">"Our review team will focus on the %1$d message you've selected."</item>
+        <item quantity="other">"Our review team will focus on the %1$d messages you've selected."</item>
+    </plurals>
+    <plurals name="plurals_0x7f120194">
+        <item quantity="one">%1$s sent a file</item>
+        <item quantity="other">%1$s sent %2$d files</item>
+    </plurals>
+    <plurals name="plurals_0x7f120195">
+        <item quantity="one">%1$s sent a photo</item>
+        <item quantity="other">%1$s sent %2$d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f120196">
+        <item quantity="one">%1$s sent a video</item>
+        <item quantity="other">%1$s sent %2$d videos</item>
+    </plurals>
+    <plurals name="plurals_0x7f120197">
+        <item quantity="one">%1$s sent a voice clip</item>
+        <item quantity="other">%1$s sent %2$d voice clips</item>
+    </plurals>
+    <plurals name="plurals_0x7f120198">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f120199">
+        <item quantity="one">%1$d hour %2$d min</item>
+        <item quantity="other">%1$d hours %2$d min</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019a">
+        <item quantity="one">%s mutual group chat</item>
+        <item quantity="other">%s mutual group chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019b">
+        <item quantity="one">%1$d %2$s reaction</item>
+        <item quantity="other">%1$d reactions including %2$s</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019c">
+        <item quantity="one">Chat deleted.</item>
+        <item quantity="other">Chats deleted.</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019d">
+        <item quantity="one">Birthday %d day ago</item>
+        <item quantity="other">Birthday %d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019e">
+        <item quantity="one">Birthday in %d day</item>
+        <item quantity="other">Birthday in %d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f12019f">
+        <item quantity="one">%d new update</item>
+        <item quantity="other">%d new updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a0">
+        <item quantity="one">Hide from %d</item>
+        <item quantity="other">Hide from %d</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a1">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a2">
+        <item quantity="one">%d contact in common</item>
+        <item quantity="other">%d contacts in common</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a3">
+        <item quantity="one">%d contact in common</item>
+        <item quantity="other">%d contacts in common</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a4">
+        <item quantity="one">Every %1$d hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a5">
+        <item quantity="one">Every %1$d minute</item>
+        <item quantity="other">Every %1$d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a6">
+        <item quantity="one">Every %1$d second</item>
+        <item quantity="other">Every %1$d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a7">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a8">
+        <item quantity="one">%1$d other</item>
+        <item quantity="other">%1$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201a9">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201aa">
+        <item quantity="one">Add %1$d item</item>
+        <item quantity="other">Add %1$d items</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ab">
+        <item quantity="one">Switch to %1$s, signed in, 1 unread thread</item>
+        <item quantity="other">Switch to %1$s, signed in, %2$d unread threads</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ac">
+        <item quantity="one">Switch to %1$s, 1 unread thread</item>
+        <item quantity="other">Switch to %1$s, %2$d unread threads</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ad">
+        <item quantity="one">1 unread thread</item>
+        <item quantity="other">%1$d unread threads</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ae">
+        <item quantity="one">%1$s person active now</item>
+        <item quantity="other">%1$s people active now</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201af">
+        <item quantity="one">%1$s new update</item>
+        <item quantity="other">%1$s new updates</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b0">
+        <item quantity="one">%1$s unread message</item>
+        <item quantity="other">%1$s unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b1">
+        <item quantity="one">%1$s, 1 new</item>
+        <item quantity="other">%1$s, %2$d new</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b2">
+        <item quantity="one">%d new friend</item>
+        <item quantity="other">%d new friends</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b3">
+        <item quantity="one">%d new message</item>
+        <item quantity="other">%d new messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b4">
+        <item quantity="one">Seen by %d person</item>
+        <item quantity="other">Seen by %d people</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b5">
+        <item quantity="one">Seen by %1$s and %2$d other</item>
+        <item quantity="other">Seen by %1$s and %2$d others</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b6">
+        <item quantity="one">Delete %d chat</item>
+        <item quantity="other">Delete %d chats</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b7">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b8">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201b9">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ba">
+        <item quantity="one">1 member</item>
+        <item quantity="other">%d members</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201bb">
+        <item quantity="one">%,d person likes this</item>
+        <item quantity="other">%,d people like this</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201bc">
+        <item quantity="one">1 day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201bd">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201be">
+        <item quantity="one">1 day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201bf">
+        <item quantity="one">1 hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c0">
+        <item quantity="one">1 minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c1">
+        <item quantity="one">1 month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c2">
+        <item quantity="one">1 second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c3">
+        <item quantity="one">1 week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c4">
+        <item quantity="one">1 more day</item>
+        <item quantity="other">%1$d more days</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c5">
+        <item quantity="one">1 more hour</item>
+        <item quantity="other">%1$d more hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c6">
+        <item quantity="one">1 more minute</item>
+        <item quantity="other">%1$d more minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c7">
+        <item quantity="one">1 more month</item>
+        <item quantity="other">%1$d more months</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c8">
+        <item quantity="one">1 more second</item>
+        <item quantity="other">%1$d more seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201c9">
+        <item quantity="one">1 more week</item>
+        <item quantity="other">%1$d more weeks</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ca">
+        <item quantity="one">1 more year</item>
+        <item quantity="other">%1$d more years</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201cb">
+        <item quantity="one">1 year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201cc">
+        <item quantity="one">1 hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201cd">
+        <item quantity="one">1 hr</item>
+        <item quantity="other">%d hrs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ce">
+        <item quantity="one">1h</item>
+        <item quantity="other">%dh</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201cf">
+        <item quantity="one">1 hr</item>
+        <item quantity="other">%1$d hrs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d0">
+        <item quantity="one">1 hr ago</item>
+        <item quantity="other">%d hrs ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d1">
+        <item quantity="one">1 hour from now</item>
+        <item quantity="other">%d hours from now</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d2">
+        <item quantity="one">1 minute from now</item>
+        <item quantity="other">%d minutes from now</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d3">
+        <item quantity="one">1 min ago</item>
+        <item quantity="other">%d mins ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d4">
+        <item quantity="one">1 minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d5">
+        <item quantity="one">1 min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d6">
+        <item quantity="one">1m</item>
+        <item quantity="other">%dm</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d7">
+        <item quantity="one">1 month ago</item>
+        <item quantity="other">%1$d months ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d8">
+        <item quantity="one">1 second</item>
+        <item quantity="other">%d seconds ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201d9">
+        <item quantity="one">1 week ago</item>
+        <item quantity="other">%1$d weeks ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201da">
+        <item quantity="one">1 hr left</item>
+        <item quantity="other">%d hrs left</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201db">
+        <item quantity="one">1 min left</item>
+        <item quantity="other">%d mins left</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201dc">
+        <item quantity="one">1 year ago</item>
+        <item quantity="other">%1$d years ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201dd">
+        <item quantity="one">1 hour ago</item>
+        <item quantity="other">%1$s hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201de">
+        <item quantity="one">%1$s hour ago</item>
+        <item quantity="other">%1$s hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201df">
+        <item quantity="one">1 minute ago</item>
+        <item quantity="other">%1$s minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e0">
+        <item quantity="one">%1$s minute ago</item>
+        <item quantity="other">%1$s minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e1">
+        <item quantity="one">Jump to top of 1 unread message</item>
+        <item quantity="other">Jump to first of %d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e2">
+        <item quantity="one">Generate AI summary of 1 unread message</item>
+        <item quantity="other">Generate AI summary of %d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e3">
+        <item quantity="one">Jump to top of 1 unopened media</item>
+        <item quantity="other">Jump to first of %d unopened media</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e4">
+        <item quantity="one">1 link</item>
+        <item quantity="other">%d links</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e5">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e6">
+        <item quantity="one">1 voice message</item>
+        <item quantity="other">%d voice messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e7">
+        <item quantity="one">%d unread message</item>
+        <item quantity="other">%d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e8">
+        <item quantity="one">%d unread message</item>
+        <item quantity="other">%d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201e9">
+        <item quantity="one">1 unread message</item>
+        <item quantity="other">%d unread messages</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ea">
+        <item quantity="one">%1$s hour</item>
+        <item quantity="other">%1$s hours</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201eb">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ec">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ee">
+        <item quantity="one">You visited 1 day ago</item>
+        <item quantity="other">You visited %1$d days ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201ef">
+        <item quantity="one">You visited 1 hour ago</item>
+        <item quantity="other">You visited %d hours ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f0">
+        <item quantity="one">You visited 1 minute ago</item>
+        <item quantity="other">You visited %d minutes ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f1">
+        <item quantity="one">You visited 1 month ago</item>
+        <item quantity="other">You visited %1$d months ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f2">
+        <item quantity="one">You visited 1 week ago</item>
+        <item quantity="other">You visited %1$d weeks ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f3">
+        <item quantity="one">You visited 1 year ago</item>
+        <item quantity="other">You visited %1$d years ago</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f4">
+        <item quantity="one">%1$d hr</item>
+        <item quantity="other">%1$d hrs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f5">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d mins</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f6">
+        <item quantity="one">%1$d sec</item>
+        <item quantity="other">%1$d secs</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f7">
+        <item quantity="one">You forwarded an image</item>
+        <item quantity="other">You forwarded images</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f8">
+        <item quantity="one">%1$s forwarded an image</item>
+        <item quantity="other">%1$s forwarded images</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201f9">
+        <item quantity="one">%1$d more option</item>
+        <item quantity="other">%1$d more options</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201fa">
+        <item quantity="one">You sent a GIF.</item>
+        <item quantity="other">You sent %1$d GIFs.</item>
+    </plurals>
+    <plurals name="plurals_0x7f1201fb">
+        <item quantity="one">You sent a photo.</item>
+        <item quantity="other">You sent %1$d photos.</item>
+    </plurals>
+</resources>

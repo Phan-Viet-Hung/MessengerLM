@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<level-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/msgr_ic_menu_payments_l" android:minLevel="@integer/integer_0x7f0c001d" android:maxLevel="@integer/integer_0x7f0c001d" />
+    <item android:drawable="@invalid1B/payments_messenger_currency_icons_msgr_ic_menu_payment_php_l" android:minLevel="@integer/integer_0x7f0c0022" android:maxLevel="@integer/integer_0x7f0c0022" />
+    <item android:drawable="@invalid1B/payments_messenger_currency_icons_msgr_ic_menu_payment_eur_l" android:minLevel="@integer/integer_0x7f0c0016" android:maxLevel="@integer/integer_0x7f0c0016" />
+    <item android:drawable="@invalid1B/payments_messenger_currency_icons_msgr_ic_menu_payment_thb_l" android:minLevel="@integer/integer_0x7f0c002b" android:maxLevel="@integer/integer_0x7f0c002b" />
+    <item android:drawable="@invalid1B/payments_messenger_currency_icons_msgr_ic_menu_payment_gbp_l" android:minLevel="@integer/integer_0x7f0c0012" android:maxLevel="@integer/integer_0x7f0c0012" />
+    <item android:drawable="@invalid1D/payments_messenger_currency_icons_msgr_ic_menu_payment_pen_l" android:minLevel="@integer/integer_0x7f0c001f" android:maxLevel="@integer/integer_0x7f0c001f" />
+</level-list>

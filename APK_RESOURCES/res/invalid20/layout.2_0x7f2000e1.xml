@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b1487" android:background="@invalid1C/camera_toggle_background" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="32.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b1488" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+    <TextView android:gravity="center_vertical" android:id="@id/id_0x7f0b1489" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="4.0dp" />
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@invalid1C/options_button_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@invalid1A/dimen.2_0x7f1a0014" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a001b" android:paddingVertical="@invalid1A/dimen.2_0x7f1a0005"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0d73" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+</LinearLayout>

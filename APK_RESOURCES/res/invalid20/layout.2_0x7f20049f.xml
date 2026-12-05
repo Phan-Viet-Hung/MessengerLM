@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.fbui.widget.layout.SegmentedLinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b122b" android:layout_width="match_parent" android:layout_height="@dimen/dimen_0x7f070059" style="?attr_0x7f040c9b">
+        <com.facebook.widget.text.BetterTextView android:gravity="center" android:id="@id/id_0x7f0b0750" android:background="?attr_0x7f040c9a" android:clickable="true" android:layout_width="?attr_0x7f040c9d" android:layout_height="match_parent" android:text="@null" android:layout_weight="?attr_0x7f040c9f" style="?attr_0x7f040c9c" />
+        <com.facebook.widget.text.BetterTextView android:gravity="center" android:id="@id/id_0x7f0b019e" android:background="?attr_0x7f040c9a" android:clickable="true" android:layout_width="?attr_0x7f040c9d" android:layout_height="match_parent" android:text="@null" android:layout_weight="?attr_0x7f040c9f" style="?attr_0x7f040c9c" />
+        <com.facebook.widget.text.BetterTextView android:gravity="center" android:id="@id/id_0x7f0b0dab" android:background="?attr_0x7f040c9a" android:clickable="true" android:layout_width="?attr_0x7f040c9d" android:layout_height="match_parent" android:text="@null" android:layout_weight="?attr_0x7f040c9f" style="?attr_0x7f040c9c" />
+    </com.facebook.fbui.widget.layout.SegmentedLinearLayout>
+    <SearchView android:theme="@null" android:id="@id/id_0x7f0b1228" android:background="?attr_0x7f0404f2" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:iconifiedByDefault="false" />
+    <FrameLayout android:id="@id/id_0x7f0b1237" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.widget.CustomLinearLayout>

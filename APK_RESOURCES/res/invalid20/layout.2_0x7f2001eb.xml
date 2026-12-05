@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.PillFrameLayout android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0754" android:layout_width="@invalid1A/dimen.2_0x7f1a0023" android:layout_height="@invalid1A/dimen.2_0x7f1a0029" android:elevation="@invalid1A/dimen.2_0x7f1a000d"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@invalid20/layout.2_0x7f2001e8" />
+    <include layout="@invalid20/layout.2_0x7f2001e9" />
+</com.facebook.widget.PillFrameLayout>

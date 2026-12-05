@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="center" android:id="@id/id_0x7f0b09cd" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" app:attr_0x7f040c55="@invalid1C/sc_face_check" />
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="start|center" android:id="@id/id_0x7f0b09c5" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/string_0x7f1401a9" app:attr_0x7f040c55="@invalid1C/sc_arrow" />
+</merge>

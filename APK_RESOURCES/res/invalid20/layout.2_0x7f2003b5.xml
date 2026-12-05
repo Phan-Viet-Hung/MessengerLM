@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b1495" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b10c5" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

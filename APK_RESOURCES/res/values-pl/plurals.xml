@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Wpisz co najmniej %1$d znak.</item>
+        <item quantity="other">Wpisz co najmniej %1$d znaków.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d konwersacja</item>
+        <item quantity="few">%1$d konwersacje</item>
+        <item quantity="other">%1$d konwersacji</item>
+    </plurals>
+</resources>

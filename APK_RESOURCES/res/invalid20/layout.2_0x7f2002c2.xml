@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.rtc.incall.impl.widgets.CallStatusView android:id="@id/id_0x7f0b035a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72.0dp" />
+    <com.facebook.resources.ui.FbTextView android:textColor="@invalid19/color.2_0x7f190068" android:layout_gravity="center" android:id="@id/id_0x7f0b0361" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a000e" />
+    <com.facebook.widget.CustomRelativeLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b0082" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.messaging.rtc.incall.impl.ended.RedialFragmentButtonRowLayout android:orientation="horizontal" android:id="@id/id_0x7f0b06bf" android:paddingTop="@invalid1A/dimen.2_0x7f1a001a" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001a" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false" android:paddingStart="@invalid1A/dimen.2_0x7f1a0009" android:paddingEnd="@invalid1A/dimen.2_0x7f1a0009">
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbButton android:gravity="center" android:id="@id/id_0x7f0b0385" android:layout_width="@invalid1A/dimen.2_0x7f1a0077" android:layout_height="match_parent" android:text="@null" style="@null" />
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbButton android:gravity="center" android:id="@id/id_0x7f0b0bbb" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" style="@null" />
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbButton android:gravity="center" android:id="@id/id_0x7f0b10d2" android:layout_width="@invalid1A/dimen.2_0x7f1a0077" android:layout_height="match_parent" style="@null" />
+        </com.facebook.messaging.rtc.incall.impl.ended.RedialFragmentButtonRowLayout>
+    </com.facebook.widget.CustomRelativeLayout>
+</com.facebook.widget.CustomFrameLayout>

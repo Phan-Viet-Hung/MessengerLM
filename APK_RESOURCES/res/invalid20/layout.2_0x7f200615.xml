@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0442" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0443" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0444" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0445" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0446" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0447" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0448" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.resources.ui.DigitEditText android:id="@id/id_0x7f0b0449" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="left|top" android:id="@id/id_0x7f0b04cf" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dimen_0x7f07000a" />
+    <ImageView android:layout_gravity="left|top" android:id="@id/id_0x7f0b0b86" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a00c5" android:src="@invalid1F/orca_chat_nub" />
+</merge>

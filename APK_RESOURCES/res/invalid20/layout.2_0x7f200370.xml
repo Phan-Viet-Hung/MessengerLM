@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.widget.toolbar.ThemeCompatToolbar android:id="@id/id_0x7f0b088b" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040a2d="@null" app:attr_0x7f040a2e="?attr_0x7f04076d" app:attr_0x7f040cad="@null" app:attr_0x7f040d8a="@null" app:attr_0x7f040d9a="?attr_0x7f04001a" style="?attr_0x7f040016"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.SearchView android:id="@id/id_0x7f0b138f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:iconifiedByDefault="false" />
+</com.facebook.messaging.widget.toolbar.ThemeCompatToolbar>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.meta.metaai.aistudio.immersivethread.view.StackedImageView android:id="@id/id_0x7f0b11db" android:layout_width="match_parent" android:layout_height="match_parent" app:attr_0x7f040125="ThreadPreviewView" />
+    <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b146f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

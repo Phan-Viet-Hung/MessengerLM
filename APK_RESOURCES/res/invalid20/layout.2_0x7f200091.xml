@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b01b8" android:paddingLeft="6.0dp" android:paddingRight="6.0dp" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0a79" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+    <com.facebook.litho.LithoView android:layout_gravity="center" android:id="@id/id_0x7f0b0638" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.litho.LithoView android:layout_gravity="center" android:id="@id/id_0x7f0b0d1e" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.facebook.resources.ui.FbFrameLayout>

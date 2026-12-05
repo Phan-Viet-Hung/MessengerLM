@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/id_0x7f0b0619" layout="@invalid20/layout.2_0x7f20003b" />
+    <fragment android:name="com.facebook.messaging.users.displayname.ChangeDisplayNameSettingsFragment" android:id="@id/id_0x7f0b03c2" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.widget.CustomLinearLayout>

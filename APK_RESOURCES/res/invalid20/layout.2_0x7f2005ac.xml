@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.rtc.incall.impl.root.RootGestureLayout android:id="@id/id_0x7f0b1026" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b086c" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.messaging.rtc.incall.impl.root.WindowInsetsReportingFrameLayout android:id="@id/id_0x7f0b0337" android:fitsSystemWindows="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <View android:id="@id/id_0x7f0b0338" android:background="@invalid19/color.2_0x7f19012b" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0650" android:layout="@invalid20/layout.2_0x7f2003f6" android:inflatedId="@id/id_0x7f0b064d" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b05a0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="noHideDescendants" style="@null">
+        <ViewStub android:id="@id/id_0x7f0b14c8" android:layout="@invalid20/layout.2_0x7f200617" android:inflatedId="@id/id_0x7f0b0620" style="@null" />
+        <ViewStub android:id="@id/id_0x7f0b14c9" android:layout="@invalid20/layout.2_0x7f200617" android:inflatedId="@id/id_0x7f0b0620" style="@null" />
+        <ViewStub android:id="@id/id_0x7f0b0d20" android:layout="@invalid20/layout.2_0x7f200617" android:inflatedId="@id/id_0x7f0b0d1f" style="@null" />
+        <ViewStub android:id="@id/id_0x7f0b1055" android:layout="@invalid20/layout.2_0x7f200617" android:inflatedId="@id/id_0x7f0b1054" style="@null" />
+    </LinearLayout>
+</com.facebook.messaging.rtc.incall.impl.root.RootGestureLayout>

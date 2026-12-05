@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0ec2" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <include layout="@invalid20/layout.2_0x7f200491" />
+    <ViewStub android:id="@id/id_0x7f0b0eb9" android:layout="@invalid20/layout.2_0x7f200490" android:inflatedId="@id/id_0x7f0b0eb7" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0b5d" android:layout="@invalid20/layout.2_0x7f200310" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0133" />
+</LinearLayout>

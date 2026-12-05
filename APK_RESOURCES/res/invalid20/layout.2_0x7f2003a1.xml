@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.montage.composer.guidelines.GuidelinesOverlayView android:id="@id/id_0x7f0b089d" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center" android:id="@id/id_0x7f0b0a24" android:focusable="true" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+    <com.facebook.messaging.media.editing.MultimediaEditorScrimOverlayView android:id="@id/id_0x7f0b109d" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0613" android:layout="@invalid20/layout.2_0x7f200380" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b1313" android:layout="@invalid20/layout.2_0x7f20039f" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0451" android:layout="@invalid20/layout.2_0x7f20037f" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0b3d" android:layout="@invalid20/layout.2_0x7f200382" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b10ab" android:layout="@invalid20/layout.2_0x7f20039e" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.fbui.widget.glyph.GlyphView android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b05bd" android:background="@invalid1C/msgr_editor_icon_background" android:padding="@invalid1A/dimen.2_0x7f1a0000" android:visibility="gone" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0014" style="@null" />
+</merge>

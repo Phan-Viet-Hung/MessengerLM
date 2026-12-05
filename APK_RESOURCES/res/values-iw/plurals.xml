@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">יש להקליד לפחות תו אחד (%1$d).</item>
+        <item quantity="other">יש להקליד לפחות %1$d תווים.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d שיחה</item>
+        <item quantity="other">%1$d שיחות</item>
+    </plurals>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.livelocation.xma.LiveLocationActiveXMAView android:orientation="vertical" android:id="@id/id_0x7f0b0a5b" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:facebook="http://schemas.android.com/apk/facebook">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b04c5" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0acd" android:layout_width="match_parent" android:layout_height="match_parent" facebook:uiScrollGestures="false" />
+        <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b028e" android:background="?attr_0x7f040407" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0296" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.resources.ui.FbTextView android:textStyle="bold" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:maxLines="2" />
+                <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b1257" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" style="@null" />
+            </LinearLayout>
+            <androidx.cardview.widget.CardView android:layout_gravity="center" android:id="@id/id_0x7f0b038f" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@invalid1A/dimen.2_0x7f1a001b" app:attr_0x7f04012b="?attr_0x7f0403f0" app:attr_0x7f04012c="10.0dp" app:attr_0x7f04012d="0.0dp" app:attr_0x7f040264="@invalid1A/dimen.2_0x7f1a0005">
+                <com.facebook.resources.ui.FbTextView android:textStyle="bold" android:layout_gravity="center" android:id="@id/id_0x7f0b1259" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:maxLines="1" />
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </com.facebook.resources.ui.FbFrameLayout>
+</com.facebook.messaging.livelocation.xma.LiveLocationActiveXMAView>

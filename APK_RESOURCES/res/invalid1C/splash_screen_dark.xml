@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:opacity="opaque"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@android:color/black" />
+    </item>
+    <item android:bottom="64.0dp">
+        <bitmap android:gravity="center" android:src="@invalid1B/messenger_logo_dark" />
+    </item>
+    <item android:bottom="32.0dp">
+        <bitmap android:gravity="bottom" android:src="@invalid1B/messenger_from_meta_dark" />
+    </item>
+</layer-list>

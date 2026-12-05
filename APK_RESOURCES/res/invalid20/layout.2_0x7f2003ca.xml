@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@invalid20/layout.2_0x7f2003cb" />
+    <com.facebook.messaging.montage.composer.art.view.ArtItemView android:id="@id/id_0x7f0b013c" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

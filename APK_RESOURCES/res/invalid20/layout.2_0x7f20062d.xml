@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/id_0x7f0b0ece" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f040812="id_0x7f0b03b1" fb:attr_0x7f040813="id_0x7f0b0995" />
+</merge>

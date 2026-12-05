@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0e39" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/id_0x7f0b1390" layout="@invalid20/layout.2_0x7f20003b" />
+    <com.facebook.payments.transactionhub.views.HubSettingsRowView android:id="@id/id_0x7f0b13c1" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001f" />
+    <View android:id="@id/id_0x7f0b061a" android:background="?attr_0x7f04044b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a00a2" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001f" />
+    <com.facebook.fbui.widget.pagerindicator.TabbedViewPagerIndicator android:id="@id/id_0x7f0b0ba1" style="@null" />
+    <androidx.viewpager.widget.ViewPager android:gravity="center" android:id="@id/id_0x7f0b0ba0" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+</LinearLayout>

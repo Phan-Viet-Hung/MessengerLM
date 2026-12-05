@@ -1,0 +1,126 @@
+125
+c
+GLESv2
+OpenSLES
+log
+z
+dl
+android
+jnigraphics
+m
+EGL
+GLESv3
+stdc++
+cdsprpc
+dextricks-early 0
+c++_shared 5 0 ; 0 13 14 1 : 32 1 70 1 101 1
+QnnHtp 5 3 0 ; 0 36 : 0 1
+superpack-jni 6 5 3 0 ; 0 3 : 7 1 71 1
+third-party_pffft_pffftAndroid 8 0
+androidx.graphics.path 8 5 0
+image_processing_util_jni 8 7 6 5 3 0
+surface_util_jni 8 6 5 0
+QnnSystem 8 5 3 0 ; 0 48 : 0 1
+graphics-core 9 8 6 5 3 1 0
+breakpad_cpp_helper 11 5 0
+QnnHtpV68Stub 12 5 3 0 ; 0 21 : 0 1
+QnnHtpV69Stub 12 5 3 0 ; 0 21 : 0 1
+QnnHtpV73Stub 12 5 3 0 ; 0 21 : 0 1
+QnnHtpV75Stub 12 5 3 0 ; 0 21 : 0 1
+QnnHtpV79Stub 12 5 3 0 ; 0 21 : 0 1
+mozjpegturbo 14
+breakpad 14 3
+fbunwindstack 14 3
+ffmpegmerged 14 8 3 ; 0 4 : 23 1 88 1
+x264jni 14 8 3 ; 0 2
+xplat_cvat_library_modules_FIRAndroid 14 8
+xplat_cvat_library_modules_resampling_DownsamplerFIRAndroid 14
+xplat_cvat_library_modules_resampling_UpsamplerLerpAndroid 14
+cvatengines 17 14
+dextricks-jit 30
+appcomponentfactory-jni 30
+distract-config 30
+earlystartup 31 30 4 ; 0 18 21 4 : 66 12 176 1 247 3
+unwindstack_binary 31
+xplat_cvat_library_modules_resampling_DownsamplerIIRAndroid 37
+startup 41 29 8 7 6 ; 0 144 268 8 : 2788 8 3092 1 3131 43 7741 1 11593 1 11606 18
+graphqllivequeriessdklazy 41
+logprintlnfixie 41
+memorypurge 41
+npu_capability 41
+xplat_superpack_apps_zres_zres_packAndroid 41
+xplat_superpack_apps_zres_zres_readerAndroid 41
+msgrquicksnapfireworks 41 8
+cxx3 41
+xplat_cvat_library_modules_resampling_StreamingResamplerAndroid 43 36 35 34
+xplat_messaging_client_delivery_kit_mdcore_dgw_state_subscription_MDCoreDGWStateSubscription_pure_rustAndroid 44
+MDCoreMediaSendStateReporterMCFBridgejni 44
+XmaDataclassValidatorMCFBridgejni 44
+orca 44 37 1 ; 0 71 82 11 : 370 11 410 9 469 4 593 1 713 1 1210 8
+ctmerged 44 37 ; 0 11 : 26 4 55 1 86 1 100 2
+bloks_gpu_query 44
+pando-subscription-service 44
+hatch 44 ; 0 7 8 2 : 24 1 95 3
+xplat_messenger_homebase_sharing_MCAMailboxHomebaseSharingStatusAndroid 44
+images_cdn_cache_key_jni 44
+rustjni 44
+loommerged 44
+xplat_messenger_call_back_reminder_MessengerCallBackReminderCQLAndroid 44
+xplat_messenger_contact_ring_state_ContactRingStateCQLAndroid 44
+xplat_messenger_hatch_agent_MCAMailboxHatchAgentCQLAndroid 44
+xplat_messenger_orca_contact_list_MessengerOrcaFamilyContactIdsCQLAndroid 44
+smartcapture_yuv 44
+sodiumhpke 44
+stax-folder-native-deserializer-jni 44
+symmkeycrypto 44
+third-party_rust_vendor_weezl_0.1 44
+xplat_FBMessaging_msys_message_list_FBMessagingMessageListCQLAndroid 44
+xplat_messenger_msg-dataclass_models_XMSGSocialCueBumpedDecorationPayloadModels_XMSGSocialCueBumpedDecorationPayloadModelsAndroid 44
+xplat_messenger_well_being_sdk_on_device_detection_persistent_store_MessageFrankingGraphQLInputAndroid 44
+xplat_superpack_apps_zres_zres_reorderAndroid 50
+zres 50
+MDCoreDGWStateSubscriptionMCFBridgejni 54
+core 57 2 ; 0 60 80 11 : 339 1 372 1 394 14 429 1 450 1 1313 8
+pytlitemerged 57
+audio_sr_native 58 57 53
+fb-pando-subscription-jni 60
+homebasesharingjni 62
+mailboxcallbackreminderjni 66
+xplat_messenger_contact_ring_state_MCAMailboxContactRingStateAndroid 67
+xplat_messenger_hatch_agent_MCAMailboxHatchAgentAndroid 68
+mailboxorcafamilycontactidsjni 69
+third-party_rust_vendor_gif_0.14 74
+xplat_FBMessaging_msys_message_list_MCAMailboxFBMessagingMessageListAndroid 75
+xplat_messenger_social_inbox_SocialPromotedThreadsCQLAndroid 76
+xplat_messenger_well_being_sdk_on_device_detection_persistent_store_MCAMailboxMessageFrankingEvidenceAndroid 77
+zres_extra 78 49
+cluster 81 9 ; 0 173 208 8 : 1555 6 1570 5 1713 1 3726 2
+kaleidoscope 81 64 ; 0 16
+liteinferenceenginemodelregistryjni 81
+otc_jni 81 64
+mailboxcontactringstatejni 87
+mailboxhatchagentjni 88
+xplat_rust_libgif_rust_libgif_rustAndroid 90
+xplat_FBMessaging_msys_thread_MCAMailboxFBMessagingThreadAndroid 91
+mailboxsocialpromotedthreadsjni 92
+mailboxmessagefrankingevidencejni 93
+rtcmerged 95 ; 0 162 214 41 : 1877 6 1908 1 2128 1 3460 1 3480 27
+reactnative 95 ; 0 21 26 3 : 73 1 266 1 300 2
+smartcapture_id 95
+vesta_client_jni 98 ; 0 15
+gifimage_rust 101
+mailboxfbmessagingthreadjni 102
+_shared_heralatest_herastaging 105
+armerged 105 10 ; 0 89 113 6 : 423 6 474 2 1921 5
+liteinferenceenginemodelmanagerjni 105
+rtcliteinferenceenginefactory 105
+heralatest 111
+herastaging 111
+ardcache-basic-impl-jni 112
+ardcache-unavailable 112
+arenginemerged 112 ; 0 72 95 14 : 247 1 555 1 1071 1 , 108 87
+autogen_frameprocessor 112
+etmerged 112 ; 0 4 5 2 : 22 5 39 1 70 6 95 1
+heramerged 112 ; 0 15 18 3 : 150 7 267 2
+mediapipelinemerged 112 ; 0 8 10 3 : 64 21 111 13 207 1 247 2
+torchmerged 112 ; 0 32 40 8 : 459 42 515 3 576 1 593 28 671 1 1323 8

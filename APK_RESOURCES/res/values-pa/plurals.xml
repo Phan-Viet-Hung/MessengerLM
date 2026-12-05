@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ %1$d ਅੱਖਰ ਟਾਈਪ ਕਰੋ।</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">%1$d ਵਾਰਤਾਲਾਪ</item>
+    </plurals>
+</resources>

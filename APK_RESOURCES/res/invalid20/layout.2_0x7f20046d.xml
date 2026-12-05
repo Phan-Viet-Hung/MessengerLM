@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/id_0x7f0b06af" android:layout="@invalid20/layout.2_0x7f20046e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dp" android:layout_toLeftOf="@id/id_0x7f0b06b0" android:layout_centerInParent="true" android:layout_marginEnd="10.0dp" android:layout_toStartOf="@id/id_0x7f0b06b0" />
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textColor="@invalid19/color.2_0x7f1900a3" android:gravity="center" android:id="@id/id_0x7f0b06b0" android:padding="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" fb:attr_0x7f040a02="true" fb:attr_0x7f040a03="true" />
+</merge>

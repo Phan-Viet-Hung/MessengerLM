@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.litho.LithoView android:id="@id/id_0x7f0b0cf1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a000e"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

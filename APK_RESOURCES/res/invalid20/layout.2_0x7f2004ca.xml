@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.messaging.pagesurface.sharebubble.PageShareWidthPaddingView android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:id="@id/id_0x7f0b0dbb" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001a" fb:attr_0x7f04004a="id_0x7f0b07be" fb:attr_0x7f040e0e="1.91" />
+        <ViewStub android:id="@id/id_0x7f0b0dda" android:layout="@invalid20/layout.2_0x7f2004cb" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0025" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001a" />
+        <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center|bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005">
+            <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:id="@id/id_0x7f0b0dd3" android:layout_width="@invalid1A/dimen.2_0x7f1a000f" android:layout_height="@invalid1A/dimen.2_0x7f1a000f" fb:attr_0x7f04004a="id_0x7f0b03b2" fb:attr_0x7f040a97="@drawable/empty_page_profile_60" fb:attr_0x7f040a98="id_0x7f0b03b2" fb:attr_0x7f040b47="true" fb:attr_0x7f040b5a="@invalid19/color.2_0x7f190068" fb:attr_0x7f040b5c="1.0dp" />
+            <com.facebook.litho.LithoView android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0dd7" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </com.facebook.resources.ui.FbFrameLayout>
+    </com.facebook.resources.ui.FbFrameLayout>
+    <LinearLayout android:orientation="vertical" android:padding="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.widget.text.BetterTextView android:gravity="center_horizontal" android:id="@id/id_0x7f0b0dcf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dp" android:layout_marginEnd="4.0dp" style="@null" />
+            <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b1456" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1C/fb_ic_checkmark_circle_16" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.widget.text.BetterTextView android:textColor="@invalid19/color.2_0x7f190140" android:id="@id/id_0x7f0b0dd6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0008" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0008" style="@null" />
+            <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b0dd5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_star_filled_12" fb:attr_0x7f040726="@invalid19/color.2_0x7f190140" />
+            <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0dd4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" style="@null" />
+            <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0dba" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+        </LinearLayout>
+        <com.facebook.widget.text.BetterTextView android:gravity="center_horizontal" android:id="@id/id_0x7f0b0dce" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null" />
+    </LinearLayout>
+    <com.facebook.messaging.business.common.calltoaction.CallToActionContainerView android:orientation="vertical" android:id="@id/id_0x7f0b0dd8" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</merge>

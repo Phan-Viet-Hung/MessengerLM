@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0ba4" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000b" android:paddingRight="@invalid1A/dimen.2_0x7f1a000b" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0015" android:text="@null" style="@null" />
+    <com.facebook.resources.ui.FbTextView android:gravity="start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" android:text="@null" style="@null" />
+    <LinearLayout android:orientation="vertical" android:background="@invalid1C/code_text_field" android:addStatesFromChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b">
+        <com.facebook.resources.ui.FbEditText android:textColorHint="@invalid19/color.2_0x7f190133" android:gravity="start" android:id="@id/id_0x7f0b0cda" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@null" android:inputType="textPassword" android:imeOptions="actionGo" style="@null" />
+    </LinearLayout>
+    <com.facebook.widget.text.BetterTextView android:enabled="false" android:id="@id/id_0x7f0b04ea" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0009" android:text="@null" orca:attr_0x7f040dfb="true" style="@null" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0f19" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" style="?android:progressBarStyle" />
+</LinearLayout>

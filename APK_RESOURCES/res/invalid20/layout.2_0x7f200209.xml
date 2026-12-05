@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0c20" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b0c1b" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@invalid20/layout.2_0x7f2003d2" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <com.facebook.messaging.montage.viewer.controlsoverlay.MontageViewerControlsContainer android:id="@id/id_0x7f0b0c0b" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0390" android:background="?attr_0x7f040439" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0f23" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.messaging.montage.viewer.progressindicator.MontageProgressIndicatorView android:id="@id/id_0x7f0b0bae" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0008" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a001b" />
+            </com.facebook.resources.ui.FbLinearLayout>
+            <com.facebook.resources.ui.FbLinearLayout android:gravity="end" android:orientation="horizontal" android:id="@id/id_0x7f0b0bad" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.fbui.widget.glyph.GlyphButton android:id="@id/id_0x7f0b0408" android:layout_width="@invalid1A/dimen.2_0x7f1a0015" android:layout_height="@invalid1A/dimen.2_0x7f1a0015" android:src="@invalid1B/messenger_icons_cross_32" android:scaleType="centerCrop" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0005" app:attr_0x7f040726="@invalid19/color.2_0x7f190068" />
+            </com.facebook.resources.ui.FbLinearLayout>
+            <com.facebook.resources.ui.FbLinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:textStyle="bold" android:textColor="?attr_0x7f0404b9" android:id="@id/id_0x7f0b0bb0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:text="@null" android:textAlignment="center" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0002" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0002" />
+                <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a006d" android:textColor="?attr_0x7f0404b9" android:id="@id/id_0x7f0b0baf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0009" android:text="@null" android:textAlignment="center" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0002" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0002" />
+            </com.facebook.resources.ui.FbLinearLayout>
+            <com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.facebook.messaging.montage.viewer.swipeablemediapicker.MontageViewerSwipeableMediaPickerView android:id="@id/id_0x7f0b039a" android:layout_width="match_parent" android:layout_height="match_parent" />
+            </com.facebook.resources.ui.FbFrameLayout>
+        </com.facebook.resources.ui.FbLinearLayout>
+    </com.facebook.messaging.montage.viewer.controlsoverlay.MontageViewerControlsContainer>
+</com.facebook.widget.CustomFrameLayout>

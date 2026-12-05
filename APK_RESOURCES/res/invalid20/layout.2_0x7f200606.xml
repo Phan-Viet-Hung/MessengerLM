@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbProgressBar android:layout_gravity="center_horizontal" android:padding="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="?attr_0x7f040014" android:layout_height="?attr_0x7f040014" android:contentDescription="@null" style="?android:progressBarStyle"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

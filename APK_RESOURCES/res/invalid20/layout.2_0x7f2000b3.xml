@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center" android:background="@invalid1C/row_highlighter" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingTop="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f040d68="id_0x7f0b03b1">
+        <com.facebook.fbui.widget.glyph.GlyphView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b029f" android:duplicateParentState="true" android:layout_width="@invalid1A/dimen.2_0x7f1a0009" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" fb:attr_0x7f040726="@invalid19/color.2_0x7f190055" fb:attr_0x7f04085e="true" />
+        <com.facebook.fbui.widget.text.BadgeTextView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b02a2" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f0400ad="@null" style="?attr_0x7f0400f9" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b029e" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="false" style="?attr_0x7f0400f5" />
+    </com.facebook.fbui.widget.layout.ImageBlockLayout>
+    <HorizontalScrollView android:paddingTop="@invalid1A/dimen.2_0x7f1a000e" android:paddingBottom="@invalid1A/dimen.2_0x7f1a000e" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+        <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b02a1" android:paddingLeft="40.0dp" android:paddingRight="12.0dp" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+</LinearLayout>

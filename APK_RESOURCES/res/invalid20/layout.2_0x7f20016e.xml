@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbTextView android:textColor="?attr_0x7f0403dc" android:textColorHint="?attr_0x7f0404e3" android:id="@id/id_0x7f0b1319" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

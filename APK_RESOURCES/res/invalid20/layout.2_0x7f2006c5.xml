@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b1507" android:background="#7537b3" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/id_0x7f0b05fa" android:layout="@invalid20/layout.2_0x7f200177" android:inflatedId="@id/id_0x7f0b05f8" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#f9f9f9" android:layout_gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="E2E Zero Test Screen" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Is ZR Campaign Enabled: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Is Dialtone Enabled: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12df" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active Token Type: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12dc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Carrier ID: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12dd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Is FUP Blocked: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NetworkType @ Zero Infra: " android:tooltipText="Maybe Mocked. See getNetworkType @ ZeroNetworkAndTelephonyHelper.java" />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zero Shared Preferences: " />
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dialtone Sticky Mode: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12ea" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zero Balance Config: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12eb" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zero Headers: " />
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hearders Library in use: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Masked MSISDN For FOS: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Masked MSISDN For AA: " />
+        <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b12e2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="URL Rewrite Test: " />
+    <LinearLayout android:orientation="vertical" android:padding="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbEditText android:textColor="#f9f9f9" android:textColorHint="#f9f9f9" android:id="@id/id_0x7f0b0ff6" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Enter Url" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Was URL Zero Rated: " />
+            <com.facebook.resources.ui.FbTextView android:textColor="#f9f9f9" android:id="@id/id_0x7f0b0ffa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginStart="4.0dp" />
+        </LinearLayout>
+        <com.facebook.resources.ui.FbTextView android:textColor="#00f" android:id="@id/id_0x7f0b0ff9" android:background="@invalid19/color.2_0x7f1900b2" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbButton android:textColor="#7537b3" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12e8" android:background="#f9f9f9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:minHeight="0.0dp" android:text="Force Token Refresh" />
+    <com.facebook.resources.ui.FbButton android:textColor="#7537b3" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12e7" android:background="#f9f9f9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:minHeight="0.0dp" android:text="Refresh Headers" />
+    <com.facebook.resources.ui.FbButton android:textColor="#7537b3" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12de" android:background="#f9f9f9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:minHeight="0.0dp" android:text="Send Carrier Signal Ping" />
+    <com.facebook.resources.ui.FbButton android:textColor="#7537b3" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12e0" android:background="#f9f9f9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:minHeight="0.0dp" android:text="Exit Screen" />
+</LinearLayout>

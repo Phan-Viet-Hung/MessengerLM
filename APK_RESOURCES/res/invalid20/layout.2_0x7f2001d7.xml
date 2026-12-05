@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0de1" android:background="?attr_0x7f040051" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/id_0x7f0b139f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="centerCrop" />
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b13a0" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0009" android:paddingTop="@invalid1A/dimen.2_0x7f1a0009" android:paddingRight="@invalid1A/dimen.2_0x7f1a0009" android:paddingBottom="0.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b00df" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAlignment="viewStart" android:accessibilityHeading="true" style="?attr_0x7f04005f" />
+    </LinearLayout>
+    <FrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b04ce" android:layout_width="match_parent" android:layout_height="0.0dp" android:minHeight="48.0dp" android:layout_weight="1.0">
+        <View android:layout_gravity="top" android:id="@id/id_0x7f0b10a1" android:background="?attr_0x7f040060" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0px" />
+        <ScrollView android:id="@id/id_0x7f0b10a2" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b10a3" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b45" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0009" android:paddingTop="@invalid1A/dimen.2_0x7f1a0014" android:paddingRight="@invalid1A/dimen.2_0x7f1a0009" android:paddingBottom="0.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr_0x7f04005b" />
+                <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0611" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0009" android:paddingTop="@invalid1A/dimen.2_0x7f1a0014" android:paddingRight="@invalid1A/dimen.2_0x7f1a0009" android:paddingBottom="0.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr_0x7f040057" />
+                <View android:id="@id/id_0x7f0b12f0" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" />
+            </LinearLayout>
+        </ScrollView>
+        <View android:layout_gravity="bottom" android:id="@id/id_0x7f0b109f" android:background="@invalid1C/fbui_divider_horizontal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0px" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/id_0x7f0b0550" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:layout_weight="1.0">
+        <FrameLayout android:id="@id/id_0x7f0b054f" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0310" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.fbui.dialog.DialogButtonBar android:id="@id/id_0x7f0b030f" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr_0x7f040053">
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b030e" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040055" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b030d" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040055" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b030c" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f04005c" />
+        </com.facebook.fbui.dialog.DialogButtonBar>
+    </LinearLayout>
+</LinearLayout>

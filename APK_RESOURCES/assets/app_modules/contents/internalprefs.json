@@ -1,0 +1,11 @@
+{
+  "assets/internalprefs/arm64-v8a/downloadnative2.so": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "assets/internalprefs/arm64-v8a/libcxx4.so": "8a773bf72bdada5a7a7598c90cd5f3bf11668acab38031ec94ad304d780217ee",
+  "assets/internalprefs/arm64-v8a/liborca_internalprefs.so": "d77604273cb0d6b8cbca4a3048db75fafa2dae0291c5968cf58db1832c389a9c",
+  "assets/internalprefs/arm64-v8a/libsomenative.so": "1aadb8296cc7e37322ae1b102695398d1cc2b05e5738596ad779251a3712937d",
+  "assets/internalprefs/libs.txt": "b8bb36dce6025ec4fbd09ed77b7f4fed331d2864c938050b7e3986357d9350cd",
+  "assets/internalprefs/metadata.txt": "df6243f77869811b5af5f8f259edc259b32566039a39e2da3a4aba0694674dc9",
+  "assets/internalprefs/store-0.dex.spo": "5738c20ee6a5f6fb3bde50104b52a08124844417c54b802f44df7641be66debe",
+  "lib/arm64-v8a/downloadnative1.so": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lib/arm64-v8a/libcxx3.so": "01bf1896f5381571b751d4ab6c4a6475835c560a1f17c4e1d84b3ab30759f131"
+}

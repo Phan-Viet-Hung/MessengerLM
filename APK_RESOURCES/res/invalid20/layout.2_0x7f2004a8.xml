@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.OverlayLayout android:id="@id/id_0x7f0b01ee" android:background="?attr_0x7f040d57" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.AdvancedVerticalLinearLayout android:id="@id/id_0x7f0b140c" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f040c49="@invalid1A/dimen.2_0x7f1a00c6">
+        <View android:id="@id/id_0x7f0b052b" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="0.0px" android:layout_height="0.0px" />
+        <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0a3e" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:id="@id/id_0x7f0b01e5" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <ViewStub android:id="@id/id_0x7f0b0f54" android:layout="@invalid20/layout.2_0x7f20055c" android:inflatedId="@id/id_0x7f0b0f53" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <ViewStub android:id="@id/id_0x7f0b13a2" android:layout="@invalid20/layout.2_0x7f20065c" android:inflatedId="@id/id_0x7f0b13a1" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <FrameLayout android:id="@id/id_0x7f0b0b54" android:background="?attr_0x7f040d59" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+            <ViewStub android:id="@id/id_0x7f0b01ca" android:layout="@invalid20/layout.2_0x7f200142" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <View android:id="@id/id_0x7f0b0647" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ViewStub android:id="@id/id_0x7f0b0b55" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <com.facebook.widget.listview.EmptyListViewItem android:id="@id/id_0x7f0b1350" android:padding="12.0dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <com.facebook.widget.listview.EmptyListViewItem android:id="@id/id_0x7f0b0a71" android:padding="12.0dp" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <View android:layout_gravity="top" android:id="@id/id_0x7f0b0b84" android:background="?attr_0x7f040d5b" android:visibility="?attr_0x7f040d5c" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a002e" />
+            <View android:layout_gravity="bottom" android:id="@id/id_0x7f0b0b83" android:background="@invalid19/color.2_0x7f19006d" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a002e" />
+            <com.facebook.common.pillstub.PillViewStub android:layout_gravity="center|top" android:id="@id/id_0x7f0b0b85" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" fb:attr_0x7f040a90="@invalid20/layout.2_0x7f200525" />
+            <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0d17" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0680" android:layout="@invalid20/layout.2_0x7f200460" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0463" android:layout="@invalid20/layout.2_0x7f2002aa" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0ee1" android:layout="@invalid20/layout.2_0x7f2002aa" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </FrameLayout>
+        <ViewStub android:id="@id/id_0x7f0b0b6f" android:layout="@invalid20/layout.2_0x7f200253" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0b87" android:layout="@invalid20/layout.2_0x7f200253" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b08e8" android:layout="@invalid20/layout.2_0x7f200253" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <FrameLayout android:id="@id/id_0x7f0b0b82" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04080d="true" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d7b" android:layout="@invalid20/layout.2_0x7f20044f" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d7c" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d85" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d84" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d7a" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d81" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0465" android:layout="@invalid20/layout.2_0x7f200420" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b0d7d" android:layout="@invalid20/layout.2_0x7f20044d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b12b1" android:layout="@invalid20/layout.2_0x7f2004a5" android:inflatedId="@id/id_0x7f0b12b1" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.facebook.widget.AdvancedVerticalLinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b04c6" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04080f="id_0x7f0b001a" fb:attr_0x7f040814="@id/id_0x7f0b0b82" fb:attr_0x7f040855="true">
+        <ViewStub android:id="@id/id_0x7f0b0f4e" android:layout="@invalid20/layout.2_0x7f2002aa" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0005" />
+        <ViewStub android:id="@id/id_0x7f0b04e7" android:layout="@invalid20/layout.2_0x7f2002aa" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dp" android:layout_marginRight="20.0dp" android:layout_marginBottom="20.0dp" />
+        <ViewStub android:id="@id/id_0x7f0b0b79" android:layout="@invalid20/layout.2_0x7f200319" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0e5b" android:layout="@invalid20/layout.2_0x7f2002aa" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0e3a" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a003c" />
+        <ViewStub android:id="@id/id_0x7f0b050a" android:layout="@invalid20/layout.2_0x7f200132" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" />
+    </LinearLayout>
+    <ViewStub android:id="@id/id_0x7f0b0bb6" android:layout="@invalid20/layout.2_0x7f200346" android:inflatedId="@id/id_0x7f0b0bb7" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f04080f="id_0x7f0b00e7" fb:attr_0x7f040814="@id/id_0x7f0b0b82" fb:attr_0x7f040855="true" />
+</com.facebook.widget.OverlayLayout>

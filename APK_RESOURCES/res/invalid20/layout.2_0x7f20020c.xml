@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:background="?attr_0x7f0403e2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.payments.ui.titlebar.PaymentsTitleBarViewStub android:id="@id/id_0x7f0b137d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.widget.loadingindicator.LoadingIndicatorView android:id="@id/id_0x7f0b0a74" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ListView android:id="@android:id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0.0dp" fb:attr_0x7f04079e="id_0x7f0b0a1a" />
+    </FrameLayout>
+</com.facebook.widget.CustomLinearLayout>

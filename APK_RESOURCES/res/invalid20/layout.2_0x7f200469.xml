@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a00a8" android:textColor="@invalid19/color.2_0x7f190275" android:background="@invalid1C/orca_platform_search_cta_button" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingTop="@invalid1A/dimen.2_0x7f1a001f" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001f" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

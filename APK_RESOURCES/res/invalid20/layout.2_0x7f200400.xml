@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b13a0" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/id_0x7f0b1374" style="?attr_0x7f0409ae">
+        <ImageView android:id="@android:id/icon" style="?attr_0x7f0409ad" />
+        <androidx.appcompat.widget.DialogTitle android:id="@id/id_0x7f0b00df" style="?attr_0x7f0409af" />
+    </LinearLayout>
+    <android.widget.Space android:id="@id/id_0x7f0b1367" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0005" />
+</LinearLayout>

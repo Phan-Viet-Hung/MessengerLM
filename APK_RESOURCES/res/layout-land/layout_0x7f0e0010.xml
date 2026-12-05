@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/id_0x7f0b04d5" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b036e" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ViewStub android:id="@id/id_0x7f0b0380" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <View android:layout_gravity="center" android:id="@id/id_0x7f0b0379" android:background="@invalid1C/orca_circular_camera_mask" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <View android:layout_gravity="left" android:id="@id/id_0x7f0b037b" android:background="@android:color/white" android:layout_width="1.0dp" android:layout_height="match_parent" />
+        <View android:layout_gravity="right" android:id="@id/id_0x7f0b037a" android:background="@android:color/white" android:layout_width="1.0dp" android:layout_height="match_parent" />
+        <View android:id="@id/id_0x7f0b0373" android:background="@android:color/white" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <LinearLayout android:layout_gravity="right|center" android:orientation="vertical" android:id="@id/id_0x7f0b0370" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12.0dp">
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0816" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1D/orca_reg_gallery_icon" android:contentDescription="@null" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12ce" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginBottom="24.0dp" android:src="@invalid1D/orca_reg_camera_trigger" android:contentDescription="@null" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b07b2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1D/orca_reg_flip_camera" android:contentDescription="@null" />
+    </LinearLayout>
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b00cc" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

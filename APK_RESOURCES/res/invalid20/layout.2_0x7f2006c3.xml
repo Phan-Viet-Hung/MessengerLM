@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbButton android:textSize="20.0sp" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b030b" android:background="#ff66b2" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dp" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <HorizontalScrollView android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:background="?attr_0x7f0404f2" android:padding="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <com.facebook.resources.ui.FbTextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Http Logs" />
+                <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:id="@id/id_0x7f0b0ff7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </ScrollView>
+</LinearLayout>

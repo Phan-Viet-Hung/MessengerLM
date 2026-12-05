@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/id_0x7f0b0336" android:layout="@invalid20/layout.2_0x7f2000d8" android:inflatedId="@id/id_0x7f0b0335" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0863" android:layout="@invalid20/layout.2_0x7f20023e" android:inflatedId="@id/id_0x7f0b0862" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ViewStub android:id="@id/id_0x7f0b1058" android:layout="@invalid20/layout.2_0x7f20043d" android:inflatedId="@id/id_0x7f0b1057" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <ViewStub android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0621" android:layout="@invalid20/layout.2_0x7f200180" android:inflatedId="@id/id_0x7f0b0622" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0061" />
+    <ViewStub android:id="@id/id_0x7f0b0b01" android:layout="@invalid20/layout.2_0x7f2002ec" android:inflatedId="@id/id_0x7f0b0529" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b0688" android:layout="@invalid20/layout.2_0x7f20018b" android:inflatedId="@id/id_0x7f0b0687" android:layout_width="match_parent" android:layout_height="match_parent" />
+</merge>

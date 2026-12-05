@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center" android:background="@invalid1C/row_highlighter" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@invalid1A/dimen.2_0x7f1a0002" fb:attr_0x7f040d68="id_0x7f0b03b1"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.fbui.widget.glyph.GlyphView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b029f" android:duplicateParentState="true" android:layout_width="@invalid1A/dimen.2_0x7f1a0009" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a001b" fb:attr_0x7f04085e="true" />
+    <com.facebook.fbui.widget.text.BadgeTextView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b02a2" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f0400ad="@null" style="?attr_0x7f0400f9" />
+    <com.facebook.fig.bottomsheet.FigAuxiliaryView android:id="@id/id_0x7f0b0298" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f04085d="true" />
+</com.facebook.fbui.widget.layout.ImageBlockLayout>

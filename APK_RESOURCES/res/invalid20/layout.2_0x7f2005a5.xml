@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0fdf" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.widget.CustomFrameLayout android:layout_gravity="top" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.widget.CustomFrameLayout android:layout_gravity="top" android:id="@id/id_0x7f0b13af" android:background="@invalid1C/layout_top_gradient" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0023" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0fde" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.widget.CustomFrameLayout>
+</com.facebook.resources.ui.FbLinearLayout>

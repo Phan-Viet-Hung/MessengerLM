@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.messaging.rtc.incall.impl.widgets.CallStatusView android:id="@id/id_0x7f0b035a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72.0dp" />
+    <com.facebook.resources.ui.FbTextView android:textColor="@invalid19/color.2_0x7f190068" android:layout_gravity="center" android:id="@id/id_0x7f0b0361" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a000e" />
+    <com.facebook.widget.CustomRelativeLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b0082" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:id="@id/id_0x7f0b06bf" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0010">
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbButton android:id="@id/id_0x7f0b0385" android:background="@android:color/transparent" android:text="@null" android:contentDescription="@null" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040826="@id/id_0x7f0b10d2" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040842="id_0x7f0b0e53" app:attr_0x7f040845="0.5" style="@null" />
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbButton android:id="@id/id_0x7f0b10d2" android:background="@android:color/transparent" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040838="@id/id_0x7f0b0385" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040842="id_0x7f0b0e53" app:attr_0x7f040845="0.5" style="@null" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.facebook.widget.CustomRelativeLayout>
+</com.facebook.widget.CustomFrameLayout>

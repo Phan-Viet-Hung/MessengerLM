@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a0009">
+        <com.facebook.payments.ui.DollarIconEditText android:textSize="@invalid1A/dimen.2_0x7f1a0139" android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b0e14" android:background="@invalid19/color.2_0x7f190127" android:focusable="false" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+        <com.facebook.widget.text.BetterTextView android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0e38" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+        <com.facebook.widget.CustomLinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/id_0x7f0b0e2b" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0000" android:layout_centerInParent="true" />
+        <com.facebook.widget.text.BetterTextView android:ellipsize="end" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0e2f" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0005" android:maxLines="1" />
+    </com.facebook.widget.CustomLinearLayout>
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.SquareFrameLayout android:id="@id/id_0x7f0b0e71" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0e75" android:padding="3.0dp" android:layout_width="120.0dp" android:layout_height="120.0dp" />
+    <ViewStub android:id="@id/id_0x7f0b10ff" android:layout="@invalid20/layout.2_0x7f20026a" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.widget.SquareFrameLayout>

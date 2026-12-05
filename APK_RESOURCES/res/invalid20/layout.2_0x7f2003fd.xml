@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="horizontal" android:paddingTop="@invalid1A/dimen.2_0x7f1a001b" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0000" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b040c" android:layout_width="@invalid1A/dimen.2_0x7f1a007d" android:layout_height="@invalid1A/dimen.2_0x7f1a007d" android:layout_weight="1.0" android:contentDescription="@null" />
+        <com.facebook.resources.ui.FbLinearLayout android:gravity="center" android:orientation="vertical" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="3.0">
+            <com.facebook.widget.text.BetterTextView android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b061f" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <ImageView android:layout_gravity="end" android:id="@id/id_0x7f0b0c2b" android:layout_width="@invalid1A/dimen.2_0x7f1a007d" android:layout_height="@invalid1A/dimen.2_0x7f1a007d" android:layout_weight="1.0" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.resources.ui.FbView android:id="@id/id_0x7f0b061e" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a002e" />
+    <com.facebook.secure.securewebview.SecureWebView android:id="@id/id_0x7f0b10e1" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0a73" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</com.facebook.resources.ui.FbLinearLayout>

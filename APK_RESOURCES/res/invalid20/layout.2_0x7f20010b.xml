@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.messaging.composer.edittext.ComposerEditText android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textColor="@invalid19/color.2_0x7f190039" android:textColorHint="@invalid19/color.2_0x7f190031" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b10c3" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="@invalid1A/dimen.2_0x7f1a0015" android:hint="@null" android:maxLines="1" android:layout_weight="1.0" android:inputType="text" android:imeOptions="actionDone|flagNoEnterAction" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0fb3" style="?attr_0x7f0409e2" />
+    <com.facebook.messaging.composer.ComposerActionButton android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0484" android:visibility="gone" android:src="@invalid1D/msgr_ic_clear" android:contentDescription="@null" style="@null" />
+</merge>

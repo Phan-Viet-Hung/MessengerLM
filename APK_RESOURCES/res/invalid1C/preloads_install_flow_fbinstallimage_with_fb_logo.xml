@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@invalid1D/preloads_install_flow_fbinstallimage" />
+    <item android:gravity="left|top" android:height="22.0dp" android:width="22.0dp" android:drawable="@invalid1B/messenger_icons_app_facebook_color_32" android:left="92.0dp" android:top="264.0dp" />
+</layer-list>

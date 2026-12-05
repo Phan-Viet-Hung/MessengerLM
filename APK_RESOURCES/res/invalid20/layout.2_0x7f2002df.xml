@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b0ade" android:background="?attr_0x7f040228" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:baselineAligned="false" android:layoutDirection="ltr" app:attr_0x7f040833="id_0x7f0b0de0" app:attr_0x7f040837="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/id_0x7f0b0ae5" layout="@invalid20/layout.2_0x7f2002e5" />
+    <include layout="@invalid20/layout.2_0x7f2002e0" />
+    <include android:id="@id/id_0x7f0b0ae8" layout="@invalid20/layout.2_0x7f2002e5" />
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/id_0x7f0b0aeb" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/id_0x7f0b0ade" layout="@invalid20/layout.2_0x7f2002df" />
+    <include android:id="@id/id_0x7f0b0ae3" layout="@invalid20/layout.2_0x7f2002e1" />
+    <com.google.android.material.timepicker.ClockFaceView android:layout_gravity="center" android:id="@id/id_0x7f0b0adf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36.0dp" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b0ade" />
+</merge>

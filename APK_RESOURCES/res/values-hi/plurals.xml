@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">कृपया कम से कम %1$d कैरेक्टर लिखें.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">%1$d वार्तालाप</item>
+    </plurals>
+</resources>

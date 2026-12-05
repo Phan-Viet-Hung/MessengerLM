@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="start|top" android:layout_gravity="center" android:orientation="horizontal" android:background="@invalid19/color.2_0x7f190127" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.user.tiles.UserTileView android:id="@id/id_0x7f0b0f17" android:visibility="gone" android:layout_width="34.0dp" android:layout_height="34.0dp" android:layout_marginRight="12.0dp" android:layout_marginEnd="12.0dp" app:attr_0x7f04007c="true" app:attr_0x7f040d76="34.0dp" />
+    <com.facebook.widget.text.BetterTextView android:gravity="center_vertical" android:id="@id/id_0x7f0b0f16" android:visibility="gone" android:layout_width="match_parent" android:layout_height="34.0dp" style="@null" />
+</LinearLayout>

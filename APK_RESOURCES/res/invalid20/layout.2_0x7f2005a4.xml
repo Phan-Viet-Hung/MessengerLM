@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b0fdb" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0fdc" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbLinearLayout android:layout_gravity="bottom" android:id="@id/id_0x7f0b0fdd" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0037" />
+</com.facebook.widget.CustomFrameLayout>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_0x7f140027">Kopisha ilinki</string>
+    <string name="string_0x7f140061">Vala ibhrawuza</string>
+    <string name="string_0x7f14006b">I-%1$s ifuna ukusebenzisa ikhamera yedivayisi yakho nemakrofoni.</string>
+    <string name="string_0x7f14006c">I-%1$s ifuna ukusebenzisa ikhamera yedivayisi yakho.</string>
+    <string name="string_0x7f14006d">I-%1$s ifuna ukusebenzisa indawo yedivayisi yakho.</string>
+    <string name="string_0x7f14006f">I-%1$s ifuna ukusebenzisa imakhrofoni yedivayisi yakho.</string>
+    <string name="string_0x7f140070">Sicela uvumele yonke imidiya ukusebenzisa isikhethi sefayela</string>
+    <string name="string_0x7f140071">Vumela</string>
+    <string name="string_0x7f140072">Vimbela</string>
+    <string name="string_0x7f140073">Emuva</string>
+    <string name="string_0x7f140074">Dlulisa</string>
+    <string name="string_0x7f140079">Kunezinkinga ngesitifiketi sokuvikeleka kwale sayithi</string>
+    <string name="string_0x7f14007a">Buyela emuva</string>
+    <string name="string_0x7f14007b">Iphutha lokuvikeleka</string>
+    <string name="string_0x7f14007c">Unhlokweni</string>
+    <string name="string_0x7f1400b2">Susa</string>
+    <string name="string_0x7f1400b5">Iwebhusayithi oyibukayo izama ukuvula i-app yangaphandle. Ungathanda ukuqhubeka?</string>
+    <string name="string_0x7f1400b6">Buyela emuva</string>
+    <string name="string_0x7f1400b7">Qhubeka</string>
+    <string name="string_0x7f1400b8">Qhubeka noma kunjalo</string>
+    <string name="string_0x7f1400b9">Ushiya i-app yethu</string>
+    <string name="string_0x7f1400ba">Lokhu kungaba ngenxa yephutha lezobuchwepheshe esizama ukulilungisa. Zama ukulayisha kabusha leli khasi.</string>
+    <string name="string_0x7f1400bb">Vuselela</string>
+    <string name="string_0x7f1400bc">Ikhasi alitholakali njengamanje</string>
+    <string name="string_0x7f1400be">Ikhasi alikwazi ukulayishwa</string>
+    <string name="string_0x7f1400bf">Kopisha ilinki</string>
+    <string name="string_0x7f1400c3">Vula ngokuthi …</string>
+    <string name="string_0x7f1400c5">Vula ku-%1$s</string>
+    <string name="string_0x7f1400c7">Okunye ongakhetha kukho</string>
+    <string name="string_0x7f1400cc">Manje usubuka isikrini esigcwele. Swayipha uye ngakwesokunxele noma thepha inkinobho yokuthi emuva ukuze uphume.</string>
+    <string name="string_0x7f1400f5">Khansela</string>
+    <string name="string_0x7f1400f8">Indaba yakho</string>
+    <string name="string_0x7f1401d2">Le webhusayithi ayisebenzisi ukuxhuma okuvikelekile.</string>
+    <string name="string_0x7f1401d3">Le webhusayithi ayisebenzisi ukuxhuma okuvikelekile.</string>
+    <string name="string_0x7f1401d6">Isteyithasi</string>
+    <string name="string_0x7f1401d7">Izingxoxo</string>
+    <string name="string_0x7f1401f9">Qhubekela kuwebhusayithi</string>
+    <string name="string_0x7f1401fa">Buyela emuva</string>
+    <string name="string_0x7f1401fb">Kunenkinga ngesitifiketi sokuvikeleka esisetshenziswa yi-%1$s. Imininingwane yakho yomuntu siqu, njengamaphasiwedi noma izinombolo zamakhadi ekhredithi, kungenzeka zingavikeleki lapho kwabelwana ngazo nale webhusayithi.</string>
+    <string name="string_0x7f1401fc">Le webhusayithi ayisebenzisi ukuxhuma okuvikelekile.</string>
+    <string name="string_0x7f140292">Sula inkinga</string>
+</resources>

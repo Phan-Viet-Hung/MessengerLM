@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include android:id="@id/id_0x7f0b1390" android:layout_width="match_parent" android:layout_height="?attr_0x7f040014" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" layout="@invalid20/layout.2_0x7f200039" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0acd" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0" />
+    <com.facebook.messaging.livelocation.static_map.LocationMapCardView android:id="@id/id_0x7f0b11ee" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0de7" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.tiles.BlurThreadTileView android:id="@id/id_0x7f0b01c3" android:layout_width="match_parent" android:layout_height="match_parent" orca:attr_0x7f0400d8="false" orca:attr_0x7f040d79="@invalid19/color.2_0x7f190026" />
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b0df3" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b0df5" android:layout_width="@invalid1A/dimen.2_0x7f1a0075" android:layout_height="@invalid1A/dimen.2_0x7f1a0075">
+            <com.facebook.widget.tiles.ThreadTileView android:id="@id/id_0x7f0b0df4" android:layout_width="wrap_content" android:layout_height="wrap_content" orca:attr_0x7f04007c="true" orca:attr_0x7f040839="id_0x7f0b0de0" orca:attr_0x7f04083d="id_0x7f0b0de0" orca:attr_0x7f040d51="@invalid1A/dimen.2_0x7f1a0075" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0df6" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.messaging.rtc.incall.impl.widgets.MaskedProfileTileFrameLayout android:id="@id/id_0x7f0b0ad1" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <com.facebook.widget.tiles.ThreadTileView android:id="@id/id_0x7f0b0df7" android:layout_width="wrap_content" android:layout_height="wrap_content" orca:attr_0x7f04007c="true" orca:attr_0x7f040839="id_0x7f0b0de0" orca:attr_0x7f04083d="id_0x7f0b0de0" orca:attr_0x7f040d51="@invalid1A/dimen.2_0x7f1a0075" />
+            </com.facebook.messaging.rtc.incall.impl.widgets.MaskedProfileTileFrameLayout>
+            <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b0cb0" android:background="@invalid1C/gray_circle_background_muted_indicator" android:padding="@invalid1A/dimen.2_0x7f1a0049" android:layout_width="@invalid1A/dimen.2_0x7f1a0009" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" android:scaleType="centerInside" />
+        </com.facebook.resources.ui.FbFrameLayout>
+        <com.facebook.resources.ui.FbFrameLayout android:gravity="center_horizontal" android:id="@id/id_0x7f0b0dfa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17.0dp">
+            <com.facebook.messaging.ui.name.ThreadNameView android:id="@id/id_0x7f0b0dec" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0554" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="3" style="@null" />
+        </com.facebook.resources.ui.FbFrameLayout>
+    </com.facebook.resources.ui.FbLinearLayout>
+</com.facebook.resources.ui.FbFrameLayout>

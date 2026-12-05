@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Te rugăm să introduci cel puţin %1$d caracter.</item>
+        <item quantity="other">Introdu cel puţin %1$d caractere.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d conversaţie</item>
+        <item quantity="other">%1$d conversaţii</item>
+    </plurals>
+</resources>

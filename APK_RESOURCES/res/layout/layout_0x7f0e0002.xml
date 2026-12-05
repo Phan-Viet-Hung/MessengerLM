@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/id_0x7f0b0a84" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0027"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.shimmer.ShimmerFrameLayout android:layout_width="0.0px" android:layout_height="match_parent" android:layout_weight="1.0" fb:attr_0x7f040bff="true" fb:attr_0x7f040c00="0.0" fb:attr_0x7f040c04="id_0x7f0b100f" fb:attr_0x7f040c05="0.75" fb:attr_0x7f040c06="1800" fb:attr_0x7f040c0d="-1" fb:attr_0x7f040c0e="200" fb:attr_0x7f040c0f="id_0x7f0b0fe6" fb:attr_0x7f040c10="id_0x7f0b0a4b" fb:attr_0x7f040c12="0.0">
+        <com.facebook.messaging.montage.composer.art.circularpicker.CircularArtPickerLoadingView android:id="@id/id_0x7f0b0793" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.shimmer.ShimmerFrameLayout>
+    <ImageView android:id="@id/id_0x7f0b0a83" android:layout_width="@invalid1A/dimen.2_0x7f1a0027" android:layout_height="@invalid1A/dimen.2_0x7f1a0027" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a003f" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a003f" android:src="@invalid1C/reset_button_background" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a003f" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a003f" />
+    <com.facebook.shimmer.ShimmerFrameLayout android:layout_width="0.0px" android:layout_height="match_parent" android:layout_weight="1.0" fb:attr_0x7f040bff="true" fb:attr_0x7f040c00="0.0" fb:attr_0x7f040c04="id_0x7f0b0a3b" fb:attr_0x7f040c05="0.75" fb:attr_0x7f040c06="1800" fb:attr_0x7f040c0d="-1" fb:attr_0x7f040c0e="200" fb:attr_0x7f040c0f="id_0x7f0b0fe6" fb:attr_0x7f040c10="id_0x7f0b0a4b" fb:attr_0x7f040c12="0.0">
+        <com.facebook.messaging.montage.composer.art.circularpicker.CircularArtPickerLoadingView android:id="@id/id_0x7f0b10d5" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.shimmer.ShimmerFrameLayout>
+</com.facebook.widget.CustomLinearLayout>

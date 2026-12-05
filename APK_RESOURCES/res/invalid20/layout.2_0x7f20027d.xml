@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.titlebar.TitleBarViewStub android:id="@id/id_0x7f0b137d" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f040748="true" fb:attr_0x7f040d7b="@null" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b07e5" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+</LinearLayout>

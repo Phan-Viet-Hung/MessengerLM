@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b04de" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ViewStub android:id="@id/id_0x7f0b04dd" android:layout="@invalid20/layout.2_0x7f2004a9" android:layout_width="match_parent" android:layout_height="0.0dp" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <ViewStub android:id="@id/id_0x7f0b0b3e" android:layout="@invalid20/layout.2_0x7f2004aa" android:inflatedId="@id/id_0x7f0b13cf" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f040858="3" />
+    <ViewStub android:id="@id/id_0x7f0b047f" android:layout="@invalid20/layout.2_0x7f20010d" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b0b6d" android:layout="@invalid20/layout.2_0x7f200316" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0497" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f040858="2" />
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/id_0x7f0b0496" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b130d" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@invalid1A/dimen.2_0x7f1a0005">
+        <com.facebook.messaging.composer.ComposerBarLeftPrimaryButtonsView android:layout_gravity="bottom" android:id="@id/id_0x7f0b047d" android:clipChildren="false" android:layout_width="@invalid1A/dimen.2_0x7f1a003c" android:layout_height="@dimen/dimen_0x7f070057" />
+        <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b0672" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.messaging.composer.ComposerBarEditorActionBarContainerView android:id="@id/id_0x7f0b0671" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center" android:id="@id/id_0x7f0b01a1" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a0056" android:layout_height="match_parent">
+                <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b01a3" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="6.0dp" android:layout_marginRight="8.0dp" android:layout_marginBottom="6.0dp" android:contentDescription="@null" android:layout_marginEnd="8.0dp" />
+                <com.facebook.widget.FbImageView android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b01a2" android:layout_width="16.0dp" android:layout_height="16.0dp" android:layout_marginBottom="4.0dp" android:layout_marginEnd="4.0dp" />
+            </com.facebook.resources.ui.FbFrameLayout>
+            <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center" android:id="@id/id_0x7f0b111d" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <com.facebook.messaging.composer.ComposerActionButton android:layout_gravity="center" android:id="@id/id_0x7f0b048d" android:contentDescription="@null" style="@null" />
+                <com.facebook.messaging.composer.ComposerActionButton android:layout_gravity="center" android:id="@id/id_0x7f0b0482" android:src="@invalid1D/msgr_ic_bot_menu" android:contentDescription="@null" style="@null" />
+                <com.facebook.messaging.composer.ComposerActionButton android:layout_gravity="center" android:id="@id/id_0x7f0b0495" android:contentDescription="@null" style="@null" />
+            </com.facebook.resources.ui.FbFrameLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b10bc" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0005" android:layout_weight="1.0" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0005">
+            <include layout="@invalid20/layout.2_0x7f20010b" />
+        </LinearLayout>
+    </LinearLayout>
+    <ViewStub android:id="@id/id_0x7f0b0461" android:layout="@invalid20/layout.2_0x7f200105" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b00bb" android:layout="@invalid20/layout.2_0x7f200105" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</merge>

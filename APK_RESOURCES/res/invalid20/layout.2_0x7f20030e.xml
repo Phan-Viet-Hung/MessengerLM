@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.user.tiles.UserTileView android:gravity="center_vertical" android:id="@id/id_0x7f0b0b3f" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" app:attr_0x7f04007c="true" app:attr_0x7f040d76="40.0dp" style="@null" />
+    <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e">
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:textColor="@invalid19/color.2_0x7f19023f" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0b41" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f19023e" android:ellipsize="end" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0b40" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+    </LinearLayout>
+</merge>

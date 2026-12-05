@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b0348" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b001b" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:animateLayoutChanges="true">
+        <ViewStub android:id="@id/id_0x7f0b0684" android:layout="@invalid20/layout.2_0x7f20018a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginVertical="@invalid1A/dimen.2_0x7f1a000e" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b033c" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="2.0" android:animateLayoutChanges="true">
+        <Space android:id="@id/id_0x7f0b034c" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <com.facebook.messaging.rtc.incall.impl.active.callcontrols.ui.MsgrCallControlsView android:id="@id/id_0x7f0b033b" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0010" android:layout_weight="1.0" android:layout_marginStart="4.0dp" android:layout_marginEnd="4.0dp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,83 @@
+{
+    "nodes": {
+      "1": {
+        "nodeType": 3,
+        "parents": [],
+        "staticParams": {
+          "11": {
+            "boolean_val": false
+          },
+          "14": {
+            "int_vec_val": [
+              9,
+              10,
+              15,
+              6,
+              13,
+              24,
+              8,
+              25,
+              5,
+              26,
+              7,
+              4,
+              3,
+              22,
+              18,
+              29,
+              11,
+              31,
+              19,
+              12,
+              23,
+              16,
+              21,
+              30,
+              20,
+              14,
+              17,
+              28,
+              27
+            ]
+          },
+          "15": {
+            "int_val": 1
+          }
+        }
+      },
+      "2": {
+        "nodeType": 2,
+        "parents": [
+          1
+        ],
+        "staticParams": {
+          "6": {
+            "int_val": 1000
+          },
+          "11": {
+            "boolean_val": false
+          }
+        }
+      },
+      "3": {
+        "nodeType": 5,
+        "parents": [
+          2
+        ],
+        "staticParams": {
+          "8": {
+            "boolean_val": true
+          },
+          "18": {
+            "boolean_val": true
+          },
+          "9": {
+            "int_val": 200
+          },
+          "11": {
+            "boolean_val": true
+          }
+        }
+      }
+    }
+}

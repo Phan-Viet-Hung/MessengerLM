@@ -1,0 +1,13 @@
+# Khong commit khoa/token nhay cam
+api_key.txt
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+id_rsa
+id_ed25519
+*.gpg
+# Local VCS
+.git

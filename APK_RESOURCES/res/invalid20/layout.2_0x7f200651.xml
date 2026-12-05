@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b12cf" android:background="@invalid1C/talk_typing_dot" android:layout_width="@invalid1A/dimen.2_0x7f1a0004" android:layout_height="@invalid1A/dimen.2_0x7f1a0004" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0008" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0008" />
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b12d0" android:background="@invalid1C/talk_typing_dot" android:layout_width="@invalid1A/dimen.2_0x7f1a0004" android:layout_height="@invalid1A/dimen.2_0x7f1a0004" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0000" />
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b12d1" android:background="@invalid1C/talk_typing_dot" android:layout_width="@invalid1A/dimen.2_0x7f1a0004" android:layout_height="@invalid1A/dimen.2_0x7f1a0004" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0008" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0008" />
+</merge>

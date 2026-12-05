@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@invalid1B/aura_msg_vaporwave_webp_msg_vaporwave_background" />
+    <foreground android:drawable="@invalid1B/aura_msg_vaporwave_webp_msg_vaporwave_foreground" />
+</adaptive-icon>

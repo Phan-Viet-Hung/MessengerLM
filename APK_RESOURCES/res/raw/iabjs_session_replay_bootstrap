@@ -1,0 +1,16 @@
+/**
+ * (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+ *
+ * IAB Session Replay bootstrap (stage 1). Bundled, runs at ON_DOCUMENT_START.
+ *
+ * @generated SignedSource<<92132a53bd72fd6c130a0b4ce91eaf3f>>
+ * @format
+ * @nolint
+ * @lightSyntaxTransform
+ * @no-auto-requires
+ * @noframework
+ * @oncall sgp_ai_developer_productivity_vertical_team
+ * @preserve-whitespace
+ * @providesInline fb.iab_session_replay.bootstrap
+ */
+void(()=>{"use strict";const i="SessionReplayRecorder";function e(){var o;try{if(window.top!==window)return}catch(r){return}if(!0===window.__iabsr_bootstrapped)return;window.__iabsr_bootstrapped=!0;const n=Math.random().toString(36).slice(2);window.__iabsr_document=n,null==(o=window.__call_iabjs_unified_bridge)||o.call(window,i,window.__iabjs_unified_bridge_nonce,{doc:n,hello:1,o:Math.round(performance.now()),v:1})}e()})()

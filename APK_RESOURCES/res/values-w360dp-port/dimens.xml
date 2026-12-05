@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dimen_0x7f07003f">4.0dp</dimen>
+    <dimen name="dimen_0x7f070040">18.0dp</dimen>
+    <dimen name="dimen_0x7f070041">40.0dp</dimen>
+    <dimen name="dimen_0x7f070042">2.0dp</dimen>
+    <dimen name="dimen_0x7f070043">2.0dp</dimen>
+    <dimen name="dimen_0x7f070044">40.0dp</dimen>
+    <dimen name="dimen_0x7f070045">40.0dp</dimen>
+    <dimen name="dimen_0x7f07004b">4.0dp</dimen>
+</resources>

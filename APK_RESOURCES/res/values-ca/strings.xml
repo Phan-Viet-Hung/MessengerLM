@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_0x7f140004">Ciutat</string>
+    <string name="string_0x7f140005">Adreça</string>
+    <string name="string_0x7f140008">Vols emplenar-ho automàticament amb la targeta del teu compte publicitari?</string>
+    <string name="string_0x7f140012">Verificat</string>
+    <string name="string_0x7f140013">Contacte</string>
+    <string name="string_0x7f140014">Pàgina de Facebook</string>
+    <string name="string_0x7f140016">Com arribar-hi</string>
+    <string name="string_0x7f14001a">Envia un missatge</string>
+    <string name="string_0x7f14001d">Més opcions</string>
+    <string name="string_0x7f140021">Més informació</string>
+    <string name="string_0x7f140024">Torna</string>
+    <string name="string_0x7f140026">Tanca</string>
+    <string name="string_0x7f140027">"Copia l'enllaç"</string>
+    <string name="string_0x7f140028">Reenvia</string>
+    <string name="string_0x7f14002a">Més informació</string>
+    <string name="string_0x7f140032">Actualitza</string>
+    <string name="string_0x7f140061">Tancar el navegador</string>
+    <string name="string_0x7f140071">Permet</string>
+    <string name="string_0x7f140072">Bloqueja</string>
+    <string name="string_0x7f1400b3">Correu electrònic</string>
+    <string name="string_0x7f1400bb">Actualitza</string>
+    <string name="string_0x7f1400bf">"Copia l'enllaç"</string>
+    <string name="string_0x7f1400c0">Enllaç copiat</string>
+    <string name="string_0x7f1400c1">"Instal·la l'aplicació"</string>
+    <string name="string_0x7f1400c4">"Obre a l'aplicació"</string>
+    <string name="string_0x7f1400c7">Més opcions</string>
+    <string name="string_0x7f1400f8">La teva història</string>
+    <string name="string_0x7f14012c">Tanca</string>
+    <string name="string_0x7f14012f">Toca per afegir la targeta</string>
+    <string name="string_0x7f140158">Codi postal</string>
+    <string name="string_0x7f1401ce">Més informació</string>
+    <string name="string_0x7f1401d7">Xats</string>
+    <string name="string_0x7f1401fa">Torna enrere</string>
+    <string name="string_0x7f14021d">Telèfon</string>
+    <string name="string_0x7f140292">Esborra la consulta</string>
+</resources>

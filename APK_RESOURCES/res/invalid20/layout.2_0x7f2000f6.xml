@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.navigation.navbar.legacy.LegacyNavigationBar android:id="@id/id_0x7f0b1368" android:background="?attr_0x7f040d7c" android:layout_width="match_parent" android:layout_height="wrap_content" title="@null" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b03e1" android:layout_width="match_parent" android:layout_height="match_parent" />
+</LinearLayout>

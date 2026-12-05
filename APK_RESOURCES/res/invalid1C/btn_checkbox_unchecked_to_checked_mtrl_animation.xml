@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@invalid1C/btn_checkbox_unchecked_mtrl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <target android:name="icon_null" android:animation="@invalid18/anim.2_0x7f18000e" />
+    <target android:name="box_outer_merged" android:animation="@invalid18/anim.2_0x7f18000d" />
+    <target android:name="box_inner_merged" android:animation="@invalid18/anim.2_0x7f18000c" />
+</animated-vector>

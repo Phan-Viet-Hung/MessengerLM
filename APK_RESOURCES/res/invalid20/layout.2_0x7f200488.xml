@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b0f40" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0018">
+        <ImageView android:id="@id/id_0x7f0b0f41" android:layout_width="@invalid1A/dimen.2_0x7f1a0040" android:layout_height="@invalid1A/dimen.2_0x7f1a0040" android:src="@invalid1C/neue_orca_spinner_clockwise_ptr" android:layout_centerInParent="true" />
+        <com.facebook.widget.FacebookProgressCircleView android:id="@id/id_0x7f0b0f42" android:layout_width="@invalid1A/dimen.2_0x7f1a0040" android:layout_height="@invalid1A/dimen.2_0x7f1a0040" android:layout_centerInParent="true" fb:attr_0x7f040af4="255" fb:attr_0x7f040af5="@invalid19/color.2_0x7f190056" fb:attr_0x7f040af6="0" fb:attr_0x7f040af8="true" fb:attr_0x7f040af9="6.0dp" fb:attr_0x7f040afa="@invalid1A/dimen.2_0x7f1a0040" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+    <View android:id="@id/id_0x7f0b0f3f" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0005" />
+    <View android:id="@id/id_0x7f0b0f3e" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

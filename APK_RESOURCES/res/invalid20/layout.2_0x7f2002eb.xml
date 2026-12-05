@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbTextView android:textColor="@invalid19/color.2_0x7f190068" android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b149f" android:background="@invalid1C/media_viewer_composer_background_drawable" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0041" android:paddingRight="@invalid1A/dimen.2_0x7f1a0041" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0015" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

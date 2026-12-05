@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="?attr_0x7f040482" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="2.0dp"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b040c" android:padding="8.0dp" android:focusable="true" android:visibility="visible" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:src="@invalid1C/fb_ic_cross_24" android:layout_marginStart="4.0dp" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginVertical="8.0dp" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f04082f="0.5" app:attr_0x7f040839="id_0x7f0b0de0">
+            <TextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b0116" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b11d9" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_privacy_filled_8" android:paddingHorizontal="6.0dp" />
+                <TextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b1429" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <ProgressBar android:id="@id/id_0x7f0b0f19" android:visibility="visible" android:layout_width="match_parent" android:layout_height="1.0dp" style="?android:progressBarStyleHorizontal" />
+    <com.facebook.secure.securewebview.SecureWebView android:id="@id/id_0x7f0b03e0" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b06d4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="16.0dp">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b06d5" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_cross_circle_filled_24" />
+        <TextView android:textSize="@invalid1A/dimen.2_0x7f1a0059" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b06d9" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="center" />
+        <TextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b06d8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="center" />
+    </LinearLayout>
+</LinearLayout>

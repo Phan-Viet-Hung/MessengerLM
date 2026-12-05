@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Voer ten minste %1$d teken in.</item>
+        <item quantity="other">Voer ten minste %1$d tekens in.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d gesprek</item>
+        <item quantity="other">%1$d gesprekken</item>
+    </plurals>
+</resources>

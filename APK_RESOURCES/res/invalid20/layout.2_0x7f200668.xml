@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e">
+        <com.facebook.widget.text.BetterTextView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0943" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" android:layout_weight="4.0" style="@null" />
+        <ImageView android:id="@id/id_0x7f0b093f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="1.0" />
+    </LinearLayout>
+    <com.facebook.widget.text.BetterTextView android:typeface="monospace" android:id="@id/id_0x7f0b0941" android:background="@invalid1C/identity_key_box_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:outlineProvider="bounds" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" style="@null" />
+    <com.facebook.widget.text.BetterTextView android:textSize="12.0sp" android:id="@id/id_0x7f0b0942" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e" android:paddingVertical="4.0dp" style="@null" />
+</merge>

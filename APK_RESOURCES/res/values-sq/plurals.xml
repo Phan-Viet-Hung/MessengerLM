@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Please type at least %1$d character.</item>
+        <item quantity="other">Shkruaj të paktën %1$d karaktere.</item>
+    </plurals>
+</resources>

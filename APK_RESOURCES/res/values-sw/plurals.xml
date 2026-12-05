@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Please type at least %1$d character.</item>
+        <item quantity="other">Tafadhali charaza angalau vibambo %1$d.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">Mazungumzo %1$d</item>
+    </plurals>
+</resources>

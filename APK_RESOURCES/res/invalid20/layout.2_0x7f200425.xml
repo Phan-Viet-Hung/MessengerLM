@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:orientation="vertical" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.navigation.navbar.legacy.LegacyNavigationBar android:id="@id/id_0x7f0b137a" android:background="?attr_0x7f040d7c" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true" />
+    <ProgressBar android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b12d9" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" style="@null" />
+    <ScrollView android:orientation="vertical" android:id="@id/id_0x7f0b10a8" android:padding="@invalid1A/dimen.2_0x7f1a006e" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true" android:layout_below="@id/id_0x7f0b137a">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b12d8" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:textColor="?attr_0x7f0403e7" android:gravity="start" android:id="@id/id_0x7f0b0577" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0009" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b03a6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:textColor="?attr_0x7f0403e7" android:gravity="start" android:id="@id/id_0x7f0b03a7" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0009" />
+        </LinearLayout>
+    </ScrollView>
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

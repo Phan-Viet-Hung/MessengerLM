@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@invalid1C/bg_rounded_top_xmds_light" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/id_0x7f0b0e7c" android:background="@invalid1C/bg_sheet_handle" android:layout_width="?attr_0x7f040b6b" android:layout_height="4.0dp" android:layout_marginTop="8.0dp" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" />
+    <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f190307" android:gravity="center" android:id="@id/id_0x7f0b13e8" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f140151" android:layout_below="@id/id_0x7f0b0e7c" android:layout_marginVertical="16.0dp" />
+    <View android:id="@id/id_0x7f0b0e7b" android:background="?attr_0x7f040b71" android:layout_width="match_parent" android:layout_height="?attr_0x7f040b6c" android:layout_below="@id/id_0x7f0b13e8" android:layout_marginStart="?attr_0x7f040b6d" android:layout_marginEnd="?attr_0x7f040b6d" android:backgroundTint="@invalid19/color.2_0x7f19017b" />
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0e7a" android:paddingLeft="16.0dp" android:paddingRight="16.0dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:layout_below="@id/id_0x7f0b0e7b" />
+</RelativeLayout>

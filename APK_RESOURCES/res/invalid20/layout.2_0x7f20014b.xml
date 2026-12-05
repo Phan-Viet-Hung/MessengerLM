@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/id_0x7f0b1366" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+    <androidx.appcompat.widget.SearchView android:theme="@null" android:id="@id/id_0x7f0b10af" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" app:attr_0x7f040787="false" />
+    <ListView android:id="@id/id_0x7f0b12b9" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.widget.CustomLinearLayout>

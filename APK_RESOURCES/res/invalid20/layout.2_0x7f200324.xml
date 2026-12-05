@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center|top" android:orientation="vertical" android:id="@id/id_0x7f0b0b92" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000b" android:paddingRight="@invalid1A/dimen.2_0x7f1a000b" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b0056" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0015" android:text="@null" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b004f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" style="@null" />
+        <com.facebook.widget.splitinput.SplitFieldCodeInputView android:id="@id/id_0x7f0b012d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" android:contentDescription="@null" />
+        <com.facebook.widget.text.BetterButton android:textColor="@invalid19/color.2_0x7f1902bb" android:id="@id/id_0x7f0b0fd3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0010" android:text="@null" style="@null" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0f19" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" style="?android:progressBarStyle" />
+    </LinearLayout>
+</ScrollView>

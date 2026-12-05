@@ -1,0 +1,1 @@
+(function(cssText){const id="fb-iab-form-css-treatment";let style=document.getElementById(id);if(null==style){const parent=document.head??document.documentElement;if(null==parent)return;style=document.createElement("style"),style.id=id,parent.appendChild(style)}style.textContent=cssText})

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.payments.ui.FloatingLabelTextView android:id="@id/id_0x7f0b0f97" android:padding="@invalid1A/dimen.2_0x7f1a001b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.payments.ui.ReceiptTextItemView android:id="@id/id_0x7f0b0f98" android:padding="@invalid1A/dimen.2_0x7f1a001b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b0f96" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</merge>

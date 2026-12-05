@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/id_0x7f0b01da" android:layout_width="18.0dp" android:layout_height="18.0dp" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.payments.p2m.attachreceipt.ui.AttachReceiptCopyButtonView android:id="@id/id_0x7f0b050b" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f04083c="@id/id_0x7f0b01da" />
+    <com.facebook.widget.text.BetterTextView android:textSize="13.0sp" android:textColor="?attr_0x7f0404b7" android:ellipsize="end" android:gravity="start" android:id="@id/id_0x7f0b01dd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginStart="14.0dp" app:attr_0x7f040838="@id/id_0x7f0b01da" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    <com.facebook.widget.text.BetterTextView android:textSize="13.0sp" android:textColor="?attr_0x7f0404a1" android:ellipsize="end" android:gravity="start" android:layout_gravity="start" android:id="@id/id_0x7f0b01dc" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040839="@id/id_0x7f0b01dd" app:attr_0x7f04083c="@id/id_0x7f0b01dd" />
+    <com.facebook.widget.text.BetterTextView android:textSize="13.0sp" android:textColor="?attr_0x7f0404a1" android:ellipsize="end" android:gravity="start" android:layout_gravity="start" android:id="@id/id_0x7f0b01db" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040839="@id/id_0x7f0b01dd" app:attr_0x7f04083c="@id/id_0x7f0b01dc" />
+</androidx.constraintlayout.widget.ConstraintLayout>

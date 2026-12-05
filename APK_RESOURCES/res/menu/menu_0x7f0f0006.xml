@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/id_0x7f0b04ad" android:title="@null" />
+    <item android:id="@id/id_0x7f0b04ae" android:title="@null" />
+    <item android:id="@id/id_0x7f0b04b3" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d4c" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d3f" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d4d" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d40" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d4e" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d4f" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0d4b" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0a32" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0fce" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0fca" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0fcf" android:title="@null" />
+    <item android:id="@id/id_0x7f0b0247" android:title="@null" />
+    <item android:id="@id/id_0x7f0b01d8" android:title="@null" />
+</menu>

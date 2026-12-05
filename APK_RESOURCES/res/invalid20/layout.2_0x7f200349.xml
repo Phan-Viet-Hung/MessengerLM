@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/id_0x7f0b0bd0" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.widget.titlebar.TitleBarViewStub android:id="@id/id_0x7f0b0beb" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0be4" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <FrameLayout android:id="@id/id_0x7f0b0bcc" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/id_0x7f0b0bce" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

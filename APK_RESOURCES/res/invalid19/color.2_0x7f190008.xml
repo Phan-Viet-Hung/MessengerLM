@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_checked="true" android:color="?android:colorControlActivated" android:alpha="@invalid1A/dimen.2_0x7f1a00d3" />
+    <item android:color="?android:colorControlHighlight" />
+</selector>

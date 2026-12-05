@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.browser.lite.views.BrowserLiteErrorScreen android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b02d7" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0009" android:paddingRight="@invalid1A/dimen.2_0x7f1a0009" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/id_0x7f0b02da" android:layout_width="@invalid1A/dimen.2_0x7f1a001c" android:layout_height="@invalid1A/dimen.2_0x7f1a001c" android:scaleType="fitCenter" />
+        <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b02dc" android:paddingTop="@invalid1A/dimen.2_0x7f1a002b" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b02d8" android:paddingTop="@invalid1A/dimen.2_0x7f1a0053" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lineSpacingExtra="2.0dp" />
+        <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b02d9" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.facebook.resources.ui.FbButton android:textColor="@invalid1C/browser_error_button_back_text_color" android:gravity="center" android:id="@id/id_0x7f0b02db" android:background="@invalid1C/browser_renderer_error_refresh_button_bg_drawable" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0015" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000d" android:text="@string/string_0x7f1401fa" />
+    </com.facebook.resources.ui.FbLinearLayout>
+</com.facebook.browser.lite.views.BrowserLiteErrorScreen>

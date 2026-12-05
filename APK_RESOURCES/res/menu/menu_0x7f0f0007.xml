@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@android:drawable/ic_menu_help" android:id="@id/id_0x7f0b08d5" android:orderInCategory="310" android:title="@null" />
+    <item android:icon="@invalid1F/orca_ic_menu_bug" android:id="@id/id_0x7f0b0fc9" android:orderInCategory="320" android:title="@null" />
+</menu>

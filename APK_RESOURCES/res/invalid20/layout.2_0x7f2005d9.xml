@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.FbImageView android:layout_gravity="end|top" android:id="@id/id_0x7f0b110d" android:background="@invalid1C/gray_circle_background_muted_indicator" android:padding="@invalid1A/dimen.2_0x7f1a0049" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a0009" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" android:layout_margin="@invalid1A/dimen.2_0x7f1a0005" android:src="@invalid1B/messenger_icons_microphone_cross_32" android:scaleType="centerInside" android:tint="@invalid19/color.2_0x7f1900b2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">കുറഞ്ഞത് %1$d ക്യാരക്‌ടറെങ്കിലും ടൈപ്പുചെയ്യുക.</item>
+        <item quantity="other">കുറഞ്ഞത് %1$d ക്യാരക്‌ടറുകളെങ്കിലും ടൈപ്പുചെയ്യുക.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d സംഭാഷണം</item>
+        <item quantity="other">%1$d സംഭാഷണങ്ങള്‍</item>
+    </plurals>
+</resources>

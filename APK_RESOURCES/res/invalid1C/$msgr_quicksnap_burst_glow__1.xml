@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="1000"
+  xmlns:aapt="http://schemas.android.com/aapt" xmlns:android="http://schemas.android.com/apk/res/android">
+    <propertyValuesHolder android:valueType="floatType" android:propertyName="alpha">
+        <keyframe android:value="0" android:fraction="0.0" />
+        <keyframe android:value="0.378" android:fraction="0.01" />
+        <keyframe android:value="0.5835" android:fraction="0.02" />
+        <keyframe android:value="0.7183" android:fraction="0.035" />
+        <keyframe android:value="0.7515" android:fraction="0.05" />
+        <keyframe android:value="0.7234" android:fraction="0.075" />
+        <keyframe android:value="0.6658" android:fraction="0.1" />
+        <keyframe android:value="0.5485" android:fraction="0.15" />
+        <keyframe android:value="0.4493" android:fraction="0.2" />
+        <keyframe android:value="0.3012" android:fraction="0.3" />
+        <keyframe android:value="0.2019" android:fraction="0.4" />
+        <keyframe android:value="0.1108" android:fraction="0.55" />
+        <keyframe android:value="0.0608" android:fraction="0.7" />
+        <keyframe android:value="0.0334" android:fraction="0.85" />
+        <keyframe android:value="0" android:fraction="1.0" />
+    </propertyValuesHolder>
+</objectAnimator>

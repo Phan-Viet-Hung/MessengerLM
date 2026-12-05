@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@invalid20/layout.2_0x7f20064b" />
+    <include layout="@invalid20/layout.2_0x7f20064c" />
+    <include layout="@invalid20/layout.2_0x7f20064e" />
+</merge>

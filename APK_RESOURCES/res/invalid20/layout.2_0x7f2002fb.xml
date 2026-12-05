@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar android:id="@id/id_0x7f0b0b23" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0014" android:elevation="@invalid1A/dimen.2_0x7f1a001f" fb:attr_0x7f040a2d="@null" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b22" android:text="@null" style="@null" />
+            <LinearLayout android:id="@id/id_0x7f0b0b07" style="@null">
+                <ViewStub android:id="@id/id_0x7f0b0b0a" android:layout="@invalid20/layout.2_0x7f2002ef" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" />
+                <LinearLayout style="@null">
+                    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b08" style="@null" />
+                    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b06" style="@null" />
+                </LinearLayout>
+            </LinearLayout>
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b02" android:text="@null" style="@null" />
+            <LinearLayout style="@null">
+                <ImageView android:id="@id/id_0x7f0b0b05" style="@null" />
+                <LinearLayout style="@null">
+                    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b04" style="@null" />
+                    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0b03" style="@null" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

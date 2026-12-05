@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b14fa" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b14f7" android:background="@invalid1C/silverstone_zari_consent_card_background" android:padding="@invalid1A/dimen.2_0x7f1a000e" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a000f" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001b" android:elevation="@invalid1A/dimen.2_0x7f1a0004" android:outlineProvider="background">
+        <ImageView android:id="@id/id_0x7f0b1501" android:layout_width="@invalid1A/dimen.2_0x7f1a001a" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:src="@invalid1C/silverstone_zari_facebook_app_icon" android:importantForAccessibility="no" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0014" />
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <com.facebook.resources.ui.FbTextView android:textSize="15.0sp" android:textColor="?attr_0x7f0404e3" android:ellipsize="end" android:id="@id/id_0x7f0b14fc" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+            <com.facebook.resources.ui.FbTextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:ellipsize="end" android:id="@id/id_0x7f0b14f8" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <ImageView android:id="@id/id_0x7f0b14f9" android:layout_width="@invalid1A/dimen.2_0x7f1a0014" android:layout_height="@invalid1A/dimen.2_0x7f1a0014" android:src="@invalid1B/fb_ic_chevron_right_outline_20" android:tint="?attr_0x7f0404e0" android:importantForAccessibility="no" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textColor="?attr_0x7f0404e3" android:textColorLink="?attr_0x7f0403e7" android:gravity="center_horizontal" android:id="@id/id_0x7f0b1502" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.33" />
+</com.facebook.resources.ui.FbLinearLayout>

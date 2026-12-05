@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@invalid1C/msgr_montage_viewer_retry_loading_button_background" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="@android:color/white" android:gravity="center_vertical" android:layout_gravity="start" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" />
+    <View android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="@invalid19/color.2_0x7f190063" android:gravity="center_vertical" android:layout_gravity="end" android:id="@id/id_0x7f0b0fed" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:text="@null" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" />
+</LinearLayout>

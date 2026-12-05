@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AlertDialogLayout android:gravity="start|top" android:orientation="vertical" android:id="@id/id_0x7f0b0de1" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@invalid20/layout.2_0x7f200400" />
+    <FrameLayout android:id="@id/id_0x7f0b04ce" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp">
+        <View android:layout_gravity="top" android:id="@id/id_0x7f0b10a1" android:background="?attr_0x7f040217" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <androidx.core.widget.NestedScrollView android:id="@id/id_0x7f0b10a2" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <android.widget.Space android:id="@id/id_0x7f0b12f1" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a000a" />
+                <TextView android:id="@android:id/message" android:paddingLeft="?attr_0x7f0402d2" android:paddingRight="?attr_0x7f0402d2" android:layout_width="match_parent" android:layout_height="wrap_content" style="?attr_0x7f0409ab" />
+                <android.widget.Space android:id="@id/id_0x7f0b12f0" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a000a" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <View android:layout_gravity="bottom" android:id="@id/id_0x7f0b109f" android:background="?attr_0x7f040217" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/id_0x7f0b0550" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp">
+        <FrameLayout android:id="@id/id_0x7f0b054f" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <include android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2003ff" />
+</androidx.appcompat.widget.AlertDialogLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="@dimen/dimen_0x7f070047"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="center|top" android:orientation="horizontal" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0000" android:paddingTop="@invalid1A/dimen.2_0x7f1a0000" android:paddingRight="@invalid1A/dimen.2_0x7f1a0000" android:layout_width="match_parent" android:layout_height="@dimen/dimen_0x7f070047" android:paddingStart="@invalid1A/dimen.2_0x7f1a0000" android:paddingEnd="@invalid1A/dimen.2_0x7f1a0000" style="?attr_0x7f0409b8">
+        <com.google.android.material.button.MaterialButton android:gravity="center" android:layout_gravity="top" android:id="@id/id_0x7f0b0385" android:padding="12.0dp" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:contentDescription="@string/string_0x7f14029d" app:attr_0x7f040777="@invalid1C/material_ic_clear_black_24dp" app:attr_0x7f040b44="@invalid19/color.2_0x7f190295" style="?attr_0x7f0409b5" />
+        <FrameLayout android:id="@id/id_0x7f0b0c9e" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:paddingStart="@invalid1A/dimen.2_0x7f1a001b">
+            <TextView android:gravity="start|bottom" android:layout_gravity="start|top" android:id="@id/id_0x7f0b0ca1" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040525="@dimen/dimen_0x7f070050" style="?attr_0x7f0409ba" />
+            <TextView android:gravity="start|bottom" android:layout_gravity="start|top" android:id="@id/id_0x7f0b0c9d" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0019" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040525="@dimen/dimen_0x7f07004c" app:attr_0x7f04086b="@invalid1A/dimen.2_0x7f1a000b" style="?attr_0x7f0409b9" />
+        </FrameLayout>
+        <LinearLayout android:orientation="@integer/integer_0x7f0c0023" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.google.android.material.button.MaterialButton android:layout_gravity="end|top" android:id="@id/id_0x7f0b049b" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" android:text="@null" android:contentDescription="@null" style="?attr_0x7f0409b6" />
+            <include layout="@invalid20/layout.2_0x7f200415" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a002e" style="?attr_0x7f0409b7" />
+</merge>

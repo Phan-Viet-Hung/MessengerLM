@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@android:color/transparent" />
+            <size android:height="@invalid1A/dimen.2_0x7f1a000b" android:width="@invalid1A/dimen.2_0x7f1a000b" />
+        </shape>
+    </item>
+    <item android:left="@invalid1A/dimen.2_0x7f1a0004" android:top="@invalid1A/dimen.2_0x7f1a0004" android:right="@invalid1A/dimen.2_0x7f1a0004" android:bottom="@invalid1A/dimen.2_0x7f1a0004">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="@invalid1A/dimen.2_0x7f1a0008" android:color="@invalid19/color.2_0x7f190056" />
+        </shape>
+    </item>
+</layer-list>

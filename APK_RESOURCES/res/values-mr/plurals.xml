@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">कृपया किमान %1$d वर्ण टाईप करा.</item>
+        <item quantity="other">किमान %1$d वर्ण टाइप करा.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d संभाषण</item>
+        <item quantity="other">%1$d संभाषणे</item>
+    </plurals>
+</resources>

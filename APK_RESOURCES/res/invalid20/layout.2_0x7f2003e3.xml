@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="@android:color/white" android:gravity="center_vertical" android:background="@invalid1C/msgr_montage_viewer_retry_send_button_background" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0037" android:text="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

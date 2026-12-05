@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="@invalid1A/dimen.2_0x7f1a003c" android:layout_height="@invalid1A/dimen.2_0x7f1a003c"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b06ac" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@invalid1C/empty_art_item_inner_ring" />
+</com.facebook.resources.ui.FbFrameLayout>

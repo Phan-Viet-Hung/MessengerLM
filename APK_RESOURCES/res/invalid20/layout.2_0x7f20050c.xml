@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:overScrollMode="never"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.CustomLinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0009" android:paddingRight="@invalid1A/dimen.2_0x7f1a0009" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:gravity="center" android:id="@id/id_0x7f0b0949" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a012f" fb:attr_0x7f04004a="id_0x7f0b0799" fb:attr_0x7f040a97="@invalid19/color.2_0x7f190215" fb:attr_0x7f040aec="@invalid1F/white_spinner" />
+        <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0059" android:textColor="?attr_0x7f0404b7" android:gravity="center" android:id="@id/id_0x7f0b0259" android:paddingTop="@invalid1A/dimen.2_0x7f1a0009" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0a40" />
+        <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f190165" android:gravity="center" android:id="@id/id_0x7f0b05c5" android:paddingTop="@invalid1A/dimen.2_0x7f1a001b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0fb3" />
+    </com.facebook.widget.CustomLinearLayout>
+</ScrollView>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Spinner android:id="@id/id_0x7f0b09bb" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:layout_below="@id/id_0x7f0b09bc" />
+    <com.facebook.resources.ui.FbEditText android:id="@id/id_0x7f0b09bc" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@null" android:inputType="textNoSuggestions" />
+    <com.facebook.resources.ui.FbEditText android:id="@id/id_0x7f0b05d6" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@null" android:inputType="textNoSuggestions" />
+    <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b05d7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" />
+    <com.facebook.resources.ui.FbTextView android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" />
+</com.facebook.resources.ui.FbLinearLayout>

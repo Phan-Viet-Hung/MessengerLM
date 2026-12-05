@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/id_0x7f0b0d9c" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b0d9f" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0005" />
+    <ImageView android:id="@id/id_0x7f0b0d9d" android:layout_width="@invalid1A/dimen.2_0x7f1a003f" android:layout_height="@invalid1A/dimen.2_0x7f1a003f" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0000" />
+</merge>

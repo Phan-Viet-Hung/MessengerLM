@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:id="@id/id_0x7f0b12be" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0002">
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageButton android:id="@id/id_0x7f0b11e9" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040cfb" />
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b11ea" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android_layout_gravity="top|right" style="?attr_0x7f040cf9" />
+        </FrameLayout>
+        <View android:id="@id/id_0x7f0b11eb" android:background="?attr_0x7f04044b" android:visibility="gone" android:layout_width="1.0dp" android:layout_height="36.0dp" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b12b4" android:scrollbars="none" android:layout_width="0.0dp" android:layout_height="match_parent" android:fillViewport="true" android:layout_weight="1.0" />
+        <View android:id="@id/id_0x7f0b06cd" android:background="?attr_0x7f04044b" android:visibility="gone" android:layout_width="1.0dp" android:layout_height="36.0dp" />
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageButton android:id="@id/id_0x7f0b06cb" android:visibility="gone" android:layout_height="match_parent" style="?attr_0x7f040cfa" />
+            <com.facebook.resources.ui.FbTextView android:layout_gravity="right|top" android:id="@id/id_0x7f0b06cc" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040cf9" />
+        </FrameLayout>
+    </LinearLayout>
+</merge>

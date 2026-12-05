@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:uib="http://schemas.android.com/apk/res-auto">
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0895" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b0896" android:background="@invalid1C/guided_action_background" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b0894" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:layout_alignParentStart="true" uib:attr_0x7f040726="?attr_0x7f0404b4" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0898" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_toRightOf="@id/id_0x7f0b0894" android:layout_alignParentTop="true" android:layout_marginStart="12.0dp" android:layout_toEndOf="@id/id_0x7f0b0894" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0897" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_toRightOf="@id/id_0x7f0b0894" android:layout_below="@id/id_0x7f0b0898" android:layout_marginStart="12.0dp" android:layout_toEndOf="@id/id_0x7f0b0894" style="@null" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+</merge>

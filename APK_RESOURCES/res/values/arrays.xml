@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="array_0x7f030000">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </string-array>
+    <array name="array_0x7f030001" />
+    <string-array name="array_0x7f030002">
+        <item>samsung</item>
+    </string-array>
+    <string-array name="array_0x7f030003">
+        <item>No override</item>
+    </string-array>
+    <string-array name="array_0x7f030004">
+        <item>-1</item>
+    </string-array>
+    <string-array name="array_0x7f030005">
+        <item>No override</item>
+        <item>Adaptive</item>
+        <item>10Kbps</item>
+        <item>16Kbps</item>
+        <item>32Kbps</item>
+    </string-array>
+    <string-array name="array_0x7f030006">
+        <item>-1</item>
+        <item>0</item>
+        <item>10000</item>
+        <item>16000</item>
+        <item>32000</item>
+    </string-array>
+    <string-array name="array_0x7f030007">
+        <item>No override</item>
+        <item>6Kbps</item>
+        <item>10Kbps</item>
+        <item>16Kbps</item>
+        <item>32Kbps</item>
+        <item>56Kbps</item>
+    </string-array>
+    <string-array name="array_0x7f030008">
+        <item>-1</item>
+        <item>6000</item>
+        <item>10000</item>
+        <item>16000</item>
+        <item>32000</item>
+        <item>56000</item>
+    </string-array>
+    <string-array name="array_0x7f030009">
+        <item>No override</item>
+        <item>Adaptive</item>
+        <item>6Kbps</item>
+        <item>8Kbps</item>
+        <item>16Kbps</item>
+        <item>24Kbps</item>
+    </string-array>
+    <string-array name="array_0x7f03000a">
+        <item>-1</item>
+        <item>0</item>
+        <item>6000</item>
+        <item>8000</item>
+        <item>16000</item>
+        <item>24000</item>
+    </string-array>
+    <string-array name="array_0x7f03000b">
+        <item>No override</item>
+        <item>iSAC</item>
+        <item>Speex</item>
+        <item>Opus</item>
+        <item>ISPX</item>
+        <item>AAC</item>
+    </string-array>
+    <string-array name="array_0x7f03000c">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="array_0x7f03000d">
+        <item>No override</item>
+        <item>OPENSLES</item>
+        <item>JNI</item>
+        <item>JNI (Experimental)</item>
+    </string-array>
+    <string-array name="array_0x7f03000e">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="array_0x7f03000f">
+        <item>No override</item>
+        <item>10Kbps</item>
+        <item>12Kbps</item>
+        <item>15Kbps</item>
+        <item>17bps</item>
+        <item>20Kbps</item>
+        <item>25Kbps</item>
+        <item>32Kbps</item>
+    </string-array>
+    <string-array name="array_0x7f030010">
+        <item>-1</item>
+        <item>10000</item>
+        <item>12000</item>
+        <item>15000</item>
+        <item>17000</item>
+        <item>20000</item>
+        <item>25000</item>
+        <item>32000</item>
+    </string-array>
+    <string-array name="array_0x7f030011">
+        <item>No override</item>
+        <item>Off</item>
+        <item>On</item>
+        <item>Adaptive</item>
+    </string-array>
+    <string-array name="array_0x7f030012">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="array_0x7f030013">
+        <item>No override</item>
+        <item>Speex</item>
+        <item>iSAC</item>
+    </string-array>
+    <string-array name="array_0x7f030014">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="array_0x7f030015">
+        <item>None</item>
+        <item>Basic</item>
+        <item>Debug</item>
+        <item>Warning</item>
+        <item>Info</item>
+        <item>Verbose</item>
+    </string-array>
+    <string-array name="array_0x7f030016">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="array_0x7f030017">
+        <item>No override</item>
+        <item>4Kbps</item>
+        <item>6Kbps</item>
+        <item>8Kbps</item>
+        <item>10Kbps</item>
+        <item>12Kbps</item>
+        <item>14Kbps</item>
+        <item>16Kbps</item>
+        <item>18Kbps</item>
+        <item>20Kbps</item>
+        <item>22Kbps</item>
+        <item>24Kbps</item>
+    </string-array>
+    <string-array name="array_0x7f030018">
+        <item>-1</item>
+        <item>4000</item>
+        <item>6000</item>
+        <item>8000</item>
+        <item>10000</item>
+        <item>12000</item>
+        <item>14000</item>
+        <item>16000</item>
+        <item>18000</item>
+        <item>20000</item>
+        <item>22000</item>
+        <item>24000</item>
+    </string-array>
+    <string-array name="array_0x7f030019">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </string-array>
+    <array name="array_0x7f03001a">
+        <item>#ffffffff</item>
+        <item>#ff000000</item>
+        <item>#ff0084ff</item>
+        <item>#ff19f1ce</item>
+        <item>#ffffff00</item>
+        <item>#fff13525</item>
+        <item>#ffff6c56</item>
+        <item>#ffff4186</item>
+        <item>#ff773aff</item>
+        <item>#ff121ca8</item>
+        <item>#ff3bd1ff</item>
+        <item>#ffbbff00</item>
+        <item>#ff5ad539</item>
+        <item>#ffff9b21</item>
+        <item>#ffff9692</item>
+        <item>#ffb20e4a</item>
+        <item>#ff70a0ff</item>
+        <item>#ffffefd1</item>
+        <item>#ffffc299</item>
+        <item>#ff8f2c08</item>
+        <item>#ffe6e6e6</item>
+        <item>#ffcccccc</item>
+        <item>#ffb3b3b3</item>
+        <item>#ff999999</item>
+        <item>#ff666666</item>
+        <item>#ff333333</item>
+        <item>#ff191919</item>
+    </array>
+    <integer-array name="array_0x7f03001b">
+        <item>@integer/integer_0x7f0c000c</item>
+        <item>0x2764</item>
+        <item>0x1f4af</item>
+        <item>0x26a1</item>
+        <item>0x1f4a6</item>
+        <item>0x1f525</item>
+        <item>0x1f440</item>
+        <item>0x1f44c</item>
+        <item>0x1f308</item>
+        <item>0x1f4a9</item>
+        <item>0x2728</item>
+        <item>0x1f48b</item>
+        <item>0x1f338</item>
+        <item>0x1f64f</item>
+        <item>0x1f388</item>
+        <item>0x1f36d</item>
+        <item>0x1f47b</item>
+        <item>0x1f494</item>
+        <item>0x1f60e</item>
+        <item>0x1f64c</item>
+        <item>0x1f60d</item>
+        <item>0x1f634</item>
+        <item>0x1f631</item>
+        <item>0x1f621</item>
+        <item>0x1f602</item>
+        <item>0x1f61c</item>
+        <item>0x1f612</item>
+        <item>0x1f622</item>
+    </integer-array>
+    <string-array name="array_0x7f03001c">
+        <item>AM</item>
+        <item>PM</item>
+    </string-array>
+    <array name="array_0x7f030025">
+        <item>@id/jobscheduler_bugreporterretry</item>
+    </array>
+    <array name="array_0x7f030026">
+        <item>@id/jobscheduler_conditionalworker</item>
+    </array>
+    <array name="array_0x7f030027">
+        <item>@id/id_0x7f0b09ec</item>
+    </array>
+    <array name="jobscheduler_offline_mutations_retry_ids">
+        <item>@id/jobscheduler_offline_mutations_retry</item>
+    </array>
+    <array name="jobscheduler_profilo_trace_upload_retry">
+        <item>@id/jobscheduler_profilo_upload_retry</item>
+    </array>
+    <array name="jobscheduler_push_adm_registrar_jobids">
+        <item>@id/jobscheduler_push_adm_registrar_service</item>
+    </array>
+    <array name="jobscheduler_push_fcm_registrar_get_token_jobids">
+        <item>@id/jobscheduler_push_fcm_registrar_get_fcm_token_service</item>
+        <item>@id/jobscheduler_push_fcm_registrar_refresh_fcm_token_service</item>
+    </array>
+    <array name="jobscheduler_push_negative_feedback_jobids">
+        <item>@id/jobscheduler_push_negative_logging_service</item>
+    </array>
+    <array name="jobscheduler_push_server_register_finish_notified_jobids">
+        <item>@id/jobscheduler_push_server_register_finish_notified_service</item>
+        <item>@id/jobscheduler_push_server_register_finish_notified_fbns_service</item>
+        <item>@id/jobscheduler_push_server_register_best_effort_service</item>
+        <item>@id/jobscheduler_push_server_register_best_effort_fbns_service</item>
+    </array>
+    <array name="jobscheduler_push_server_register_jobids">
+        <item>@id/jobscheduler_push_server_register_service</item>
+        <item>@id/jobscheduler_push_server_register_service2</item>
+    </array>
+    <array name="jobscheduler_pushlite_job_ids">
+        <item>@id/jobscheduler_pushlist_refresh_token_job</item>
+    </array>
+    <string-array name="array_0x7f030030">
+        <item>Default</item>
+        <item>Verbose</item>
+        <item>Debug</item>
+        <item>Info</item>
+        <item>Warn</item>
+        <item>Error</item>
+        <item>Assert</item>
+    </string-array>
+    <string-array name="array_0x7f030031">
+        <item>-1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="array_0x7f030032">
+        <item>Chats</item>
+        <item>Block/Unblock</item>
+        <item>Calls</item>
+        <item>Active Status</item>
+        <item>Search</item>
+        <item>Notifications</item>
+        <item>People Tab</item>
+        <item>Stories</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="array_0x7f030033">
+        <item>me</item>
+        <item>imagine me</item>
+    </string-array>
+    <string-array name="array_0x7f030034">
+        <item>me</item>
+        <item>imagine me</item>
+    </string-array>
+    <string-array name="array_0x7f030035">
+        <item>Production</item>
+        <item>Sandbox (ssl disabled)</item>
+    </string-array>
+    <string-array name="array_0x7f030036">
+        <item>default</item>
+        <item>sandbox</item>
+    </string-array>
+    <array name="array_0x7f030037">
+        <item>@invalid1F/msgr_thread_view_particle_balloon_blue</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_purple</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_pink</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_red</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_orange</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_yellow</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_green</item>
+        <item>@invalid1F/msgr_thread_view_particle_balloon_cyan</item>
+    </array>
+    <array name="array_0x7f030038">
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur4</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur5</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur6</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur7</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur10</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur11</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur12</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur13</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_eur14</item>
+    </array>
+    <array name="array_0x7f030039">
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp4</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp5</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp6</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp7</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp10</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp11</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp12</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp13</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_gbp14</item>
+    </array>
+    <array name="array_0x7f03003a">
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd2</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd1</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd3</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd4</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd5</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd6</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd7</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd8</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd9</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd10</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd11</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd12</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd13</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd14</item>
+        <item>@invalid1D/payments_messenger_currency_icons_msgr_thread_view_particle_usd14</item>
+    </array>
+    <array name="array_0x7f03003b">
+        <item>@invalid1D/msgr_thread_view_particle_coin1</item>
+        <item>@invalid1D/msgr_thread_view_particle_coin2</item>
+        <item>@invalid1D/msgr_thread_view_particle_coin3</item>
+    </array>
+    <array name="array_0x7f03003c">
+        <item>@invalid1F/msgr_thread_view_particle_moon1</item>
+        <item>@invalid1F/msgr_thread_view_particle_moon2</item>
+        <item>@invalid1F/msgr_thread_view_particle_moon3</item>
+        <item>@invalid1F/msgr_thread_view_particle_moon4</item>
+        <item>@invalid1F/msgr_thread_view_particle_moon5</item>
+        <item>@invalid1F/msgr_thread_view_particle_moon6</item>
+    </array>
+    <array name="array_0x7f03003d">
+        <item>@invalid1F/msgr_thread_view_particle_snow1</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow2</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow3</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow4</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow5</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow6</item>
+        <item>@invalid1F/msgr_thread_view_particle_snow7</item>
+    </array>
+    <string-array name="array_0x7f03003e">
+        <item>Public chat</item>
+        <item>Chat about a specific topic</item>
+        <item>New</item>
+        <item>Public chat. New. Chat about a specific topic.</item>
+    </string-array>
+    <string-array name="array_0x7f03003f">
+        <item>How did you learn about this channel?</item>
+        <item>What should I use this channel for?</item>
+        <item>Current view 👀</item>
+        <item>What song are you listening to?</item>
+        <item>Make me laugh 💀</item>
+        <item>Favorite thing right now 💘</item>
+        <item>Favorite travel destination ✈️</item>
+        <item>Your happy place ❣️</item>
+        <item>More of this…</item>
+        <item>"Something you're proud of 💟"</item>
+        <item>Your best self-care tips 💆</item>
+        <item>Ten years ago, I was…</item>
+        <item>What are you grateful for today? 🫶</item>
+        <item>"What would your dream job be if money didn't matter?"</item>
+        <item>"What's inspiring you right now? 🌟"</item>
+        <item>"What's something unique about yourself?"</item>
+        <item>A movie you enjoyed recently 🎥</item>
+        <item>Health is wealth 💪🥗</item>
+        <item>The last concert you went to 👩‍🎤</item>
+        <item>Today I learned…</item>
+        <item>What are you doing tonight?</item>
+    </string-array>
+    <string-array name="array_0x7f030040">
+        <item>No override</item>
+        <item>VP8</item>
+        <item>H264</item>
+        <item>VP9</item>
+        <item>H265</item>
+    </string-array>
+    <string-array name="array_0x7f030041">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="array_0x7f030042">
+        <item>Production</item>
+        <item>Intern</item>
+        <item>Dev</item>
+        <item>Sandbox</item>
+        <item>Use sandbox if specified, otherwise production</item>
+    </string-array>
+    <string-array name="array_0x7f030043">
+        <item>Production</item>
+        <item>Intern</item>
+        <item>Dev</item>
+        <item>Sandbox</item>
+        <item>Use sandbox if specified, otherwise beta.facebook.com</item>
+    </string-array>
+    <string-array name="array_0x7f030044">
+        <item>production</item>
+        <item>intern</item>
+        <item>dev</item>
+        <item>@string/string_0x7f140173</item>
+        <item>@string/string_0x7f1400ac</item>
+    </string-array>
+</resources>

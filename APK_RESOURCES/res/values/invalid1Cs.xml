@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <invalid1C name="messenger_from_meta_logo_dark_primarydex">@invalid1B/messenger_from_meta_dark</invalid1C>
+    <invalid1C name="messenger_from_meta_logo_light_primarydex">@invalid1B/messenger_from_meta_light</invalid1C>
+    <invalid1C name="messenger_logo_bolt_primarydex">@invalid1B/messenger_splash_screen_animation_assets_messenger_bolt</invalid1C>
+    <invalid1C name="messenger_logo_bubble_primarydex">@invalid1B/messenger_splash_screen_animation_assets_messenger_bubble</invalid1C>
+    <invalid1C name="messenger_logo_light_primarydex">@invalid1B/messenger_logo_light</invalid1C>
+    <invalid1C name="mig_button_flat_disabled_background">@android:color/transparent</invalid1C>
+    <invalid1C name="orca_notification_icon_primarydex">@invalid1F/orca_notification_icon</invalid1C>
+</resources>

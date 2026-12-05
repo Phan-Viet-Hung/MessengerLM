@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Kirjoita vähintään %1$d merkki.</item>
+        <item quantity="other">Kirjoita vähintään %1$d merkkiä.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d viestiketju</item>
+        <item quantity="other">%1$d viestiketjua</item>
+    </plurals>
+</resources>

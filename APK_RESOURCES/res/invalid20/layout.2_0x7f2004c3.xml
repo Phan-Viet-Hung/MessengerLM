@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:background="?android:selectableItemBackground" android:visibility="gone" layout="@invalid20/layout.2_0x7f2004df" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:gravity="center_vertical" android:id="@id/id_0x7f0b0efd" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0000" android:paddingRight="@invalid1A/dimen.2_0x7f1a0000" android:clickable="false" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0010" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0005" android:text="@null" android:drawableLeft="@invalid1D/primary_card_checkmark" android:drawablePadding="@invalid1A/dimen.2_0x7f1a000d" />
+</merge>

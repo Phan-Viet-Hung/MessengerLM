@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/id_0x7f0b147f" android:layout="@invalid20/layout.2_0x7f200480" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b064c" android:layout="@invalid20/layout.2_0x7f20047f" android:layout_width="match_parent" android:layout_height="match_parent" />
+</merge>

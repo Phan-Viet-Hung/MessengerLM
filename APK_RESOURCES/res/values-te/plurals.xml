@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">దయచేసి కనీసం %1$d క్యారెక్టర్‌ను టైప్ చేయండి.</item>
+        <item quantity="other">దయచేసి కనీసం %1$d క్యారెక్టర్‌లను టైప్ చేయండి.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d సంభాషణ</item>
+        <item quantity="other">%1$d సంభాషణలు</item>
+    </plurals>
+</resources>

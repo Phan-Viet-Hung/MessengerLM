@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@invalid1C/image_background" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/id_0x7f0b096b" android:background="@invalid1C/image_background" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+    <FrameLayout android:id="@id/id_0x7f0b1104" android:background="@invalid1C/image_selected_background" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:layout_gravity="end|top" android:background="@invalid1C/checkmark_background" android:layout_width="22.0dp" android:layout_height="22.0dp">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/id_0x7f0b1100" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/image_selected" />
+        </FrameLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@id/id_0x7f0b0a76" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <View android:background="@invalid19/color.2_0x7f190005" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ProgressBar android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b1101" android:layout_width="20.0dp" android:layout_height="20.0dp" android:layout_margin="8.0dp" android:indeterminate="true" android:indeterminateTint="@android:color/white" android:indeterminateTintMode="src_in" style="@android:style/Widget.Material.Light.ProgressBar.Large.Inverse" />
+    </FrameLayout>
+</FrameLayout>

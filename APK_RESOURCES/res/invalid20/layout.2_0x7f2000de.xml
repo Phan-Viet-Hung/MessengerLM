@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/id_0x7f0b11fe" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/id_0x7f0b133f" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.messaging.rtc.incall.impl.widgets.MaskedProfileTileFrameLayout android:id="@id/id_0x7f0b0ad1" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.litho.LithoView android:id="@id/id_0x7f0b133e" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+        </com.facebook.messaging.rtc.incall.impl.widgets.MaskedProfileTileFrameLayout>
+        <ViewStub android:id="@id/id_0x7f0b0cb1" android:layout="@invalid20/layout.2_0x7f2000dc" android:layout_width="@invalid1A/dimen.2_0x7f1a0009" android:layout_height="@invalid1A/dimen.2_0x7f1a0009" />
+    </FrameLayout>
+    <LinearLayout android:clipChildren="false" android:clipToPadding="false" style="@null">
+        <com.facebook.messaging.ui.name.ThreadNameView android:id="@id/id_0x7f0b1338" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b133b" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" style="@null" />
+        <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedFbTextView android:id="@id/id_0x7f0b133c" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" style="@null" />
+        <ViewSwitcher android:id="@id/id_0x7f0b0365" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedChronometer android:textAppearance="@android:style/TextAppearance" android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b035c" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+            <LinearLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" style="@null">
+                <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b035d" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+                <com.facebook.messaging.rtc.incall.shared.widgets.outlined.OutlinedBetterTextView android:id="@id/id_0x7f0b035e" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:accessibilityHeading="true" style="@null" />
+                <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0363" android:visibility="gone" style="@null" />
+                <ViewStub android:id="@id/id_0x7f0b0381" android:layout="@invalid20/layout.2_0x7f2000e1" android:layout_width="wrap_content" android:layout_height="32.0dp" android:layout_marginTop="16.0dp" />
+            </LinearLayout>
+        </ViewSwitcher>
+    </LinearLayout>
+    <ViewStub android:id="@id/id_0x7f0b1519" android:layout="@invalid20/layout.2_0x7f20020e" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b1482" android:visibility="gone" style="@null" />
+</LinearLayout>

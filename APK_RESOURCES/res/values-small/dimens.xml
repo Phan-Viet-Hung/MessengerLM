@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dimen_0x7f070022">12.0dp</dimen>
+    <dimen name="dimen_0x7f070023">12.0dp</dimen>
+    <dimen name="dimen_0x7f070024">@invalid1A/dimen.2_0x7f1a002f</dimen>
+    <dimen name="dimen_0x7f070025">8.0dp</dimen>
+    <dimen name="dimen_0x7f070026">36.0dp</dimen>
+    <dimen name="dimen_0x7f070027">4.0dp</dimen>
+    <dimen name="dimen_0x7f070028">16.0dp</dimen>
+    <dimen name="dimen_0x7f070029">@invalid1A/dimen.2_0x7f1a0017</dimen>
+    <dimen name="dimen_0x7f07002a">@invalid1A/dimen.2_0x7f1a00bd</dimen>
+    <dimen name="dimen_0x7f07002b">12.0dp</dimen>
+    <dimen name="dimen_0x7f07002c">8.0dp</dimen>
+    <dimen name="dimen_0x7f070032">16.0dp</dimen>
+    <dimen name="dimen_0x7f070033">@invalid1A/dimen.2_0x7f1a002f</dimen>
+    <dimen name="dimen_0x7f070035">@invalid1A/dimen.2_0x7f1a00bf</dimen>
+    <dimen name="dimen_0x7f07003d">24.0dp</dimen>
+    <dimen name="dimen_0x7f07007d">4.0dp</dimen>
+    <dimen name="dimen_0x7f07007e">4.0dp</dimen>
+    <dimen name="dimen_0x7f07007f">4.0dp</dimen>
+    <dimen name="dimen_0x7f070083">8.0dp</dimen>
+    <dimen name="dimen_0x7f070084">10.0dp</dimen>
+    <dimen name="dimen_0x7f070085">16.0dp</dimen>
+    <dimen name="dimen_0x7f070086">@invalid1A/dimen.2_0x7f1a0073</dimen>
+</resources>

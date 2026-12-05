@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="integer_0x7f0c0000">220</integer>
+    <integer name="integer_0x7f0c0001">150</integer>
+    <integer name="integer_0x7f0c0002">300</integer>
+    <integer name="integer_0x7f0c0003">400</integer>
+    <integer name="integer_0x7f0c0004">200</integer>
+    <integer name="integer_0x7f0c0005">600</integer>
+    <integer name="integer_0x7f0c0006">500</integer>
+    <integer name="integer_0x7f0c0007">700</integer>
+    <integer name="integer_0x7f0c0008">0</integer>
+    <integer name="integer_0x7f0c0009">100</integer>
+    <integer name="integer_0x7f0c000a">0x80</integer>
+    <integer name="integer_0x7f0c000b">2</integer>
+    <integer name="integer_0x7f0c000c">0x1f603</integer>
+    <integer name="integer_0x7f0c000d">40</integer>
+    <integer name="integer_0x7f0c000e">350</integer>
+    <integer name="integer_0x7f0c000f">12451000</integer>
+    <integer name="integer_0x7f0c0010">320</integer>
+    <integer name="integer_0x7f0c0011">24</integer>
+    <integer name="integer_0x7f0c0012">4</integer>
+    <integer name="integer_0x7f0c0013">180</integer>
+    <integer name="integer_0x7f0c0014">124</integer>
+    <integer name="integer_0x7f0c0015">0</integer>
+    <integer name="integer_0x7f0c0016">2</integer>
+    <integer name="integer_0x7f0c0017">32</integer>
+    <integer name="integer_0x7f0c0018">1</integer>
+    <integer name="integer_0x7f0c0019">16</integer>
+    <integer name="integer_0x7f0c001a">14</integer>
+    <integer name="integer_0x7f0c001b">250</integer>
+    <integer name="integer_0x7f0c001c">75</integer>
+    <integer name="integer_0x7f0c001d">0</integer>
+    <integer name="integer_0x7f0c001e">19</integer>
+    <integer name="integer_0x7f0c001f">5</integer>
+    <integer name="integer_0x7f0c0020">8</integer>
+    <integer name="integer_0x7f0c0021">18</integer>
+    <integer name="integer_0x7f0c0022">1</integer>
+    <integer name="integer_0x7f0c0023">1</integer>
+    <integer name="integer_0x7f0c0024">1</integer>
+    <integer name="integer_0x7f0c0025">120</integer>
+    <integer name="integer_0x7f0c0026">10</integer>
+    <integer name="integer_0x7f0c0027">9</integer>
+    <integer name="integer_0x7f0c0028">20</integer>
+    <integer name="integer_0x7f0c0029">6</integer>
+    <integer name="integer_0x7f0c002a">5000</integer>
+    <integer name="integer_0x7f0c002b">3</integer>
+    <item type="integer" name="integer_0x7f0c002c" format="float">0.2</item>
+    <item type="integer" name="integer_0x7f0c002d" format="float">0.4</item>
+    <item type="integer" name="integer_0x7f0c002e" format="float">0.45</item>
+    <integer name="integer_0x7f0c002f">2</integer>
+    <integer name="integer_0x7f0c0030">5</integer>
+    <integer name="integer_0x7f0c0031">3</integer>
+    <integer name="integer_0x7f0c0032">3</integer>
+    <integer name="integer_0x7f0c0033">5</integer>
+    <integer name="integer_0x7f0c0034">8</integer>
+    <integer name="integer_0x7f0c0035">28</integer>
+    <integer name="integer_0x7f0c0036">22</integer>
+    <integer name="integer_0x7f0c0037">6</integer>
+    <integer name="integer_0x7f0c0038">30</integer>
+    <integer name="integer_0x7f0c0039">50</integer>
+    <integer name="integer_0x7f0c003a">255</integer>
+    <integer name="integer_0x7f0c003b">7</integer>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center" android:id="@id/id_0x7f0b0825" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0824" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/id_0x7f0b0a4f" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/id_0x7f0b0825">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b091c" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0823" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.resources.ui.FbLinearLayout>
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

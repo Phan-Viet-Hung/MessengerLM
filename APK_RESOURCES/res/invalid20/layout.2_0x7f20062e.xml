@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge layout_xtj_parent="LinearLayout"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="@invalid19/color.2_0x7f190169" android:gravity="center" android:id="@id/id_0x7f0b06fe" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:maxLines="1" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f190068" android:gravity="center" android:id="@id/id_0x7f0b125c" android:background="@invalid1C/subtitle_view_rounded_bg" android:padding="5.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="4" />
+    </LinearLayout>
+</merge>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b1325" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:gravity="end" android:id="@id/id_0x7f0b0316" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@invalid1A/dimen.2_0x7f1a0014" android:text="@null" android:accessibilityTraversalAfter="@id/id_0x7f0b1323" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:textStyle="bold" android:gravity="start" android:id="@id/id_0x7f0b1324" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@invalid1A/dimen.2_0x7f1a006e" android:text="@string/hush_text_bold" android:accessibilityHeading="true" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:gravity="start" android:id="@id/id_0x7f0b1323" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@invalid1A/dimen.2_0x7f1a006e" android:text="@null" android:accessibilityTraversalAfter="@id/id_0x7f0b1324" />
+</LinearLayout>

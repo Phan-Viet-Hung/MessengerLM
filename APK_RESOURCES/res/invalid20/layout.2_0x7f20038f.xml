@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="end|top" android:orientation="vertical" android:id="@id/id_0x7f0b0c03" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b066f" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00a8" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0629" android:contentDescription="@null" orca:attr_0x7f040799="3.0dp" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b062b" android:contentDescription="@null" orca:attr_0x7f040799="3.0dp" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b062c" android:contentDescription="@null" orca:attr_0x7f040799="3.0dp" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0628" android:contentDescription="@null" orca:attr_0x7f040799="3.0dp" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00b1" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b12f4" android:contentDescription="@null" orca:attr_0x7f04079f="@invalid1D/text_align_center_icon" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b1312" android:src="@invalid1D/msgr_ic_text_regular_style" android:contentDescription="@null" orca:attr_0x7f04079f="@invalid1D/msgr_ic_text_regular_style" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00b0" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00ab" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00a9" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b13d0" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0531" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00af" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00aa" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00a4" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00a7" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0454" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b044f" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0450" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0456" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b0459" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b00ae" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b1388" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+    <com.facebook.messaging.montage.composer.ui.EditorToolsIcon android:id="@id/id_0x7f0b1075" android:contentDescription="@null" orca:attr_0x7f040d3e="@null" style="@null" />
+</LinearLayout>

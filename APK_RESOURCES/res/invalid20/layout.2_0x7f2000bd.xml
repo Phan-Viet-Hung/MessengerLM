@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="top" android:orientation="vertical" android:id="@id/id_0x7f0b02c5" android:background="#ccffffff" android:layout_width="match_parent" android:layout_height="wrap_content" android:elevation="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b02c6" android:background="#aa666666" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/id_0x7f0b02ca" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="IAB Extension Debug Overlay" android:layout_weight="2.0" android:paddingStart="8.0dp" android:paddingEnd="8.0dp" />
+        <com.facebook.resources.ui.FbTextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:id="@id/id_0x7f0b02c7" android:background="?android:selectableItemBackground" android:layout_width="28.0dp" android:layout_height="28.0dp" android:text="-" android:layout_marginEnd="8.0dp" />
+        <com.facebook.resources.ui.FbTextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:id="@id/id_0x7f0b02c4" android:background="?android:selectableItemBackground" android:layout_width="28.0dp" android:layout_height="28.0dp" android:text="✕" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b02cb" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:background="#22000000" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@android:color/black" android:gravity="center" android:id="@id/id_0x7f0b02cd" android:background="?android:selectableItemBackground" android:padding="6.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Extension" android:layout_weight="1.0" />
+            <View android:background="#66666666" android:layout_width="1.0dp" android:layout_height="match_parent" />
+            <com.facebook.resources.ui.FbTextView android:textSize="11.0sp" android:textColor="@android:color/black" android:gravity="center" android:id="@id/id_0x7f0b02cc" android:background="?android:selectableItemBackground" android:padding="6.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Ads Context" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="#66666666" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    </LinearLayout>
+    <ScrollView android:id="@id/id_0x7f0b02c8" android:layout_width="match_parent" android:layout_height="100.0dp" android:fillViewport="true">
+        <com.facebook.resources.ui.FbTextView android:textSize="11.0sp" android:textColor="@android:color/black" android:id="@id/id_0x7f0b02c1" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" />
+    </ScrollView>
+    <ScrollView android:id="@id/id_0x7f0b02c3" android:visibility="gone" android:layout_width="match_parent" android:layout_height="100.0dp" android:fillViewport="true">
+        <com.facebook.resources.ui.FbTextView android:textSize="11.0sp" android:textColor="@android:color/black" android:id="@id/id_0x7f0b02c2" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" />
+    </ScrollView>
+</LinearLayout>

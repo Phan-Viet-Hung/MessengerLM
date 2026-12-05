@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.secure.securewebview.SecureWebView android:id="@id/id_0x7f0b10e1" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbProgressBar android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0a79" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="150.0dp" />
+</com.facebook.resources.ui.FbFrameLayout>

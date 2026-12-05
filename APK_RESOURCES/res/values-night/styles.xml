@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="style_0x7f150002">
+        <item name="android:selectableItemBackground">@invalid1C/msgr_ripple_light</item>
+        <item name="android:fastScrollThumbDrawable">@invalid1C/msgr_material_contact_fast_scroll_thumb</item>
+        <item name="android:fastScrollPreviewBackgroundRight">@invalid1C/msgr_material_contact_fast_scroll_overlay</item>
+        <item name="android:fastScrollTrackDrawable">@android:color/transparent</item>
+        <item name="android:fastScrollOverlayPosition">aboveThumb</item>
+        <item name="android:fastScrollTextColor">#fff</item>
+        <item name="android:statusBarColor">@invalid19/color.2_0x7f1901f9</item>
+        <item name="android:colorEdgeEffect">@invalid19/color.2_0x7f1901f9</item>
+        <item name="attr_0x7f040220">@invalid19/color.2_0x7f19006f</item>
+        <item name="attr_0x7f0409be">@null</item>
+        <item name="attr_0x7f040bc4">@invalid1C/msgr_ripple_light_borderless</item>
+        <item name="attr_0x7f040bc5">@invalid1C/msgr_ripple_dark</item>
+        <item name="attr_0x7f040bc6">@invalid1C/msgr_ripple_dark_borderless</item>
+    </style>
+    <style name="style_0x7f150005" />
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.messaging.montage.widget.tile.MontageTileView android:id="@id/id_0x7f0b0c16" android:layout_width="38.0dp" android:layout_height="52.0dp" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_weight="1.0" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e">
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0f01" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b10dd" style="@null" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0546" android:background="?attr_0x7f040bc4" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b0548" android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@invalid1D/msgr_montage_item_cta_chat" app:attr_0x7f040726="@invalid19/color.2_0x7f190287" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a001d" android:textColor="@invalid19/color.2_0x7f190287" android:ellipsize="end" android:id="@id/id_0x7f0b054b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:maxLines="1" />
+    </LinearLayout>
+</merge>

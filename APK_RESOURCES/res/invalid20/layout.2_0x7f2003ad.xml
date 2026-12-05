@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0c48" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:paddingRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="140.0dp" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b14b8" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0d73" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+</com.facebook.widget.CustomLinearLayout>

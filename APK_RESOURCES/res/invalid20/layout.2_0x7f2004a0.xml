@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/id_0x7f0b122f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="72.0dp" />
+    <View android:id="@id/id_0x7f0b122e" android:visibility="gone" android:layout_width="match_parent" style="?attr_0x7f040c90" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:id="@id/id_0x7f0b1221" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="72.0dp">
+        <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b120f" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginRight="10.0dp" android:layout_weight="1.0">
+            <FrameLayout android:id="@id/id_0x7f0b0f32" android:layout_width="62.0dp" android:layout_height="62.0dp" android:layout_marginRight="5.0dp" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:layout_alignParentStart="true">
+                <ImageView android:id="@id/id_0x7f0b1351" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ProgressBar android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b0f19" android:visibility="gone" android:layout_width="match_parent" android:layout_height="10.0dp" android:layout_marginLeft="5.0dp" android:layout_marginRight="5.0dp" android:layout_marginBottom="5.0dp" style="@null" />
+            </FrameLayout>
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:ellipsize="end" android:id="@id/id_0x7f0b0cb5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_toRightOf="@id/id_0x7f0b0f32" android:layout_alignParentTop="true" android:layout_toEndOf="@id/id_0x7f0b0f32" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="?attr_0x7f0404e3" android:ellipsize="end" android:id="@id/id_0x7f0b013d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_toRightOf="@id/id_0x7f0b0f32" android:layout_below="@id/id_0x7f0b0cb5" android:layout_toEndOf="@id/id_0x7f0b0f32" />
+        </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b1200" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dp" android:layout_toLeftOf="@id/id_0x7f0b085f" android:layout_alignWithParentIfMissing="true" />
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b085f" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dp" android:layout_alignParentRight="true" style="?attr_0x7f040c91" />
+    </LinearLayout>
+    <View android:id="@id/id_0x7f0b1211" android:layout_width="match_parent" style="?attr_0x7f040c90" />
+    <View android:id="@id/id_0x7f0b1212" android:visibility="gone" android:layout_width="match_parent" android:layout_height="72.0dp" />
+</com.facebook.widget.CustomLinearLayout>

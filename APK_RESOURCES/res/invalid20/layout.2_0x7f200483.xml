@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a001d" android:textColor="@invalid19/color.2_0x7f1900b2" android:id="@id/id_0x7f0b1485" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000d" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a000d" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000d" fb:attr_0x7f040811="0" fb:attr_0x7f040812="id_0x7f0b06bc" fb:attr_0x7f040813="id_0x7f0b0283" />
+</merge>

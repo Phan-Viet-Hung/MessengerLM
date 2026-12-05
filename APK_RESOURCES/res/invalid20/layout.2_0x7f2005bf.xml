@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b1081" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.smartcapture.ui.SCImageView android:layout_gravity="start|center" android:id="@id/id_0x7f0b1082" android:padding="10.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:layout_marginLeft="1.0dp" android:layout_marginStart="1.0dp" android:layout_marginVertical="8.0dp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="13.0sp" android:layout_gravity="start|center" android:id="@id/id_0x7f0b1083" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginHorizontal="36.0dp" />
+        <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="13.0sp" android:textStyle="bold" android:layout_gravity="start|center" android:id="@id/id_0x7f0b1080" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:layout_marginHorizontal="36.0dp" />
+    </LinearLayout>
+</FrameLayout>

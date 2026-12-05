@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@invalid19/color.2_0x7f190030" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginTop="8.0dp" android:minHeight="80.0dp" android:layout_marginStart="12.0dp">
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b03a3" android:paddingRight="38.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b03a2" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null" />
+    </LinearLayout>
+    <com.facebook.resources.ui.FbButton android:layout_gravity="right|top" android:id="@id/id_0x7f0b03a1" android:background="@invalid1F/bottom_banner_close" android:layout_width="32.0dp" android:layout_height="32.0dp" />
+</FrameLayout>

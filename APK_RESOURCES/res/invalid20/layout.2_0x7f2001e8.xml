@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/id_0x7f0b0d75" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@invalid1C/poll_sticker_divider" android:showDividers="middle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/id_0x7f0b099e" android:background="@invalid1C/poll_sticker_background" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+    <View android:id="@id/id_0x7f0b099f" android:background="@invalid1C/poll_sticker_background" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+</com.facebook.widget.CustomLinearLayout>

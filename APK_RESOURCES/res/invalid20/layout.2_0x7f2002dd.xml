@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0acf" android:background="@invalid1C/marker_border" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a001d" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0008" android:textFontWeight="@integer/integer_0x7f0c0005" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b14f5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0049" android:textFontWeight="@integer/integer_0x7f0c0007" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a001d" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b14e7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0049" />
+</com.facebook.resources.ui.FbLinearLayout>

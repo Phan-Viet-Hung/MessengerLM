@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center_vertical" android:layout_gravity="end|center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.fbui.widget.glyph.GlyphButton android:id="@id/id_0x7f0b01b1" style="@null" />
+        <com.facebook.resources.ui.FbLinearLayout android:gravity="center_vertical" android:layout_gravity="end|center" android:orientation="horizontal" android:id="@id/id_0x7f0b04f0" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.facebook.fbui.widget.glyph.GlyphButton android:id="@id/id_0x7f0b12a9" android:contentDescription="@null" style="@null" />
+            <ViewStub android:id="@id/id_0x7f0b060c" android:layout="@invalid20/layout.2_0x7f200178" android:inflatedId="@id/id_0x7f0b060b" android:contentDescription="@null" style="@null" />
+        </com.facebook.resources.ui.FbLinearLayout>
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.widget.SwitchCompat android:layout_gravity="end|center" android:id="@id/id_0x7f0b06b6" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null" style="@null" />
+</merge>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:background="@invalid1C/time_smart_sticker_background" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a00a1" android:textColor="@invalid19/color.2_0x7f19002e" android:layout_gravity="center" android:id="@id/id_0x7f0b135f" android:paddingRight="@invalid1A/dimen.2_0x7f1a000d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="true" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0fb3" />
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:textColor="@invalid19/color.2_0x7f19031a" android:layout_gravity="center" android:id="@id/id_0x7f0b135d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b025a" />
+</LinearLayout>

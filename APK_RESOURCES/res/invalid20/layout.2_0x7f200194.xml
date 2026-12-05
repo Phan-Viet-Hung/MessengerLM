@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="@invalid1A/dimen.2_0x7f1a000d" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b04c5" android:background="@invalid1C/emoji_skin_tone_picker_bg_shadowless" android:padding="@invalid1A/dimen.2_0x7f1a001f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="@invalid1A/dimen.2_0x7f1a0005">
+        <ViewStub android:id="@id/id_0x7f0b06a2" android:layout="@invalid20/layout.2_0x7f200193" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b069b" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView style="@null" />
+            <ImageView style="@null" />
+            <ImageView style="@null" />
+            <ImageView style="@null" />
+            <ImageView style="@null" />
+            <ImageView style="@null" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="bottom" android:id="@id/id_0x7f0b069c" android:layout_width="@invalid1A/dimen.2_0x7f1a00ad" android:layout_height="@invalid1A/dimen.2_0x7f1a003d" android:src="@invalid1D/m4_tooltip_above_nub" android:elevation="@invalid1A/dimen.2_0x7f1a0005" />
+</LinearLayout>

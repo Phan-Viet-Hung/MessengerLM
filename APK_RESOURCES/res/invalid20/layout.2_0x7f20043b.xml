@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:id="@id/id_0x7f0b10aa" android:paddingLeft="4.0dp" android:paddingRight="4.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d24" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d25" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d26" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d27" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d21" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d22" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0d23" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+</ScrollView>

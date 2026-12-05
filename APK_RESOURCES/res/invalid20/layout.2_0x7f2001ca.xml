@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fbui="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="start" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center" android:layout_gravity="center_vertical" android:orientation="vertical" android:id="@id/id_0x7f0b0743" android:background="@invalid1C/fb_entry_point_tooltip_background" android:paddingLeft="10.0dp" android:paddingTop="4.0dp" android:paddingRight="10.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" fbui:attr_0x7f040d68="id_0x7f0b03b1">
+            <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b071d" android:layout_width="24.0dp" android:layout_height="24.0dp" android:scaleType="fitCenter" fbui:attr_0x7f04085d="true" />
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0749" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0745" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </com.facebook.fbui.widget.layout.ImageBlockLayout>
+    </com.facebook.resources.ui.FbFrameLayout>
+    <ImageView android:layout_gravity="top" android:id="@id/id_0x7f0b0747" android:visibility="invisible" android:layout_width="24.0dp" android:layout_height="8.0dp" android:src="@invalid1C/fb_entry_point_tooltip_nub_below" />
+    <ImageView android:layout_gravity="bottom" android:id="@id/id_0x7f0b0746" android:visibility="invisible" android:layout_width="24.0dp" android:layout_height="10.0dp" android:src="@invalid1C/fb_entry_point_tooltip_nub_above" />
+</com.facebook.resources.ui.FbFrameLayout>

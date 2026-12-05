@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/id_0x7f0b0998" android:drawable="@invalid1C/fb_ic_bell_24" android:left="@invalid1A/dimen.2_0x7f1a000d" android:top="@invalid1A/dimen.2_0x7f1a000d" android:right="@invalid1A/dimen.2_0x7f1a000d" android:bottom="@invalid1A/dimen.2_0x7f1a000d" />
+    <item android:id="@id/id_0x7f0b0d96">
+        <shape android:shape="oval">
+            <stroke android:width="@invalid1A/dimen.2_0x7f1a002e" android:color="@android:color/black" />
+        </shape>
+    </item>
+</layer-list>

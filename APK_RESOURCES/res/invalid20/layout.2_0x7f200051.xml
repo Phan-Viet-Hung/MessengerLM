@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/id_0x7f0b00c8" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f04012b="@invalid19/color.2_0x7f190127" app:attr_0x7f04012c="@invalid1A/dimen.2_0x7f1a001b" app:attr_0x7f04012d="0.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.messaging.business.ads.adcontext.MessengerAdContextAdItemView android:id="@id/id_0x7f0b00c7" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</androidx.cardview.widget.CardView>

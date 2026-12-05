@@ -1,0 +1,16 @@
+// Copyright 2004-present Facebook. All Rights Reserved.
+// _GENERATED_GRAPHQL_ Created by rebuild-graphql/build-omnistore-flatbuffer-schema
+// @generated SignedSource<<cc17ff374bde973686bc6af4a5f14ab8>>
+// @nolint
+
+namespace com.facebook.samples.omnistore.graphqlsample.flatbuffer;
+
+table OmnistoreSampleContact {
+  id: string;
+  name: string;
+  added_time: long;
+}
+
+root_type OmnistoreSampleContact;
+
+file_identifier "FLAT";

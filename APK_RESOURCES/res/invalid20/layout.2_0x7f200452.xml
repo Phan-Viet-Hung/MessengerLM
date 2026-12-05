@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/id_0x7f0b1342" android:layout="@invalid20/layout.2_0x7f200454" android:layout_width="@invalid1A/dimen.2_0x7f1a007f" android:layout_height="@invalid1A/dimen.2_0x7f1a007f" />
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="left|top" android:id="@id/id_0x7f0b01d5" android:background="@invalid1C/orca_chat_badge" android:layout_marginLeft="8.0dp" android:layout_marginTop="6.0dp" android:layout_marginRight="8.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" style="@null" />
+</merge>

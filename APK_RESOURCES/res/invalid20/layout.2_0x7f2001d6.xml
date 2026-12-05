@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b0cca" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b0cc7" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040819="true" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f04082f="0.0" app:attr_0x7f040830="id_0x7f0b0db4" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040843="id_0x7f0b14e1">
+        <TextView android:ellipsize="end" android:id="@id/id_0x7f0b0a3a" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+        <ImageView android:id="@id/id_0x7f0b0a37" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b0cc5" android:layout_width="0.0dp" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f04082f="0.5" app:attr_0x7f040830="id_0x7f0b0db4" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040843="id_0x7f0b14e1">
+        <TextView android:ellipsize="end" android:gravity="center" android:id="@id/id_0x7f0b1375" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" />
+        <ImageView android:id="@id/id_0x7f0b1371" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b0cc8" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040819="true" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f04082f="1.0" app:attr_0x7f040830="id_0x7f0b0db4" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040843="id_0x7f0b14e1">
+        <TextView android:ellipsize="end" android:id="@id/id_0x7f0b100e" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+        <ImageView android:id="@id/id_0x7f0b1009" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ProgressBar android:id="@id/id_0x7f0b0f21" android:visibility="gone" style="@null" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

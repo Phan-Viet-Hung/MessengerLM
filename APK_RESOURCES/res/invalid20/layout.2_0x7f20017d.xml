@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbEditText android:ellipsize="end" android:id="@id/id_0x7f0b0d87" android:background="@invalid1C/code_text_field" android:layout_width="0.0dp" android:layout_height="wrap_content" android:hint="@null" android:maxLines="1" android:layout_weight="1.0" android:inputType="textPersonName|textCapSentences|textNoSuggestions" android:imeOptions="actionNext" android:contentDescription="@null" style="@null" />
+    <com.facebook.resources.ui.FbEditText android:ellipsize="end" android:id="@id/id_0x7f0b0d88" android:background="@invalid1C/code_text_field" android:layout_width="0.0dp" android:layout_height="wrap_content" android:hint="@null" android:maxLines="1" android:layout_weight="1.0" android:inputType="textPersonName|textCapSentences|textNoSuggestions" android:contentDescription="@null" style="@null" />
+</com.facebook.widget.CustomLinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.CustomFrameLayout android:gravity="center" android:id="@id/id_0x7f0b04ef" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f040813="id_0x7f0b0996">
+        <com.facebook.resources.ui.FbImageButton android:id="@id/id_0x7f0b1467" android:background="@null" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001f" android:paddingRight="@invalid1A/dimen.2_0x7f1a001f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1D/fbui_play_circle" android:scaleType="center" android:contentDescription="@null" />
+        <com.facebook.resources.ui.FbImageButton android:layout_gravity="center" android:id="@id/id_0x7f0b1466" android:background="@null" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001f" android:paddingRight="@invalid1A/dimen.2_0x7f1a001f" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1D/pause_circle" android:scaleType="center" android:contentDescription="@null" />
+    </com.facebook.widget.CustomFrameLayout>
+</merge>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:paddingLeft="12.0dp" android:paddingTop="6.0dp" android:paddingRight="12.0dp" android:paddingBottom="6.0dp" android:clipToPadding="false" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a0002"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b01c3" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@invalid1C/color_circle" />
+    <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b0697" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+</com.facebook.resources.ui.FbFrameLayout>

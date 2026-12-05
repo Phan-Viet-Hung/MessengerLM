@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="?attr_0x7f040b6e" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.smartcapture.ui.ResourcesProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0e4a" android:layout_width="48.0dp" android:layout_height="48.0dp" android:indeterminate="true" />
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0a61" android:paddingTop="@invalid1A/dimen.2_0x7f1a000e" android:paddingBottom="20.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.0" android:paddingHorizontal="@invalid1A/dimen.2_0x7f1a000e">
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+            <ImageView android:id="@id/id_0x7f0b09c6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tint="?attr_0x7f040b93" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:contentDescription="@string/string_0x7f140089" android:rotationY="@integer/integer_0x7f0c0008" android:layout_alignParentStart="true" />
+        </RelativeLayout>
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/id_0x7f0b09d7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" android:layout_centerHorizontal="true" android:contentDescription="@string/string_0x7f140155" android:alpha="0.0" />
+                    <ImageView android:layout_gravity="right|top" android:id="@id/id_0x7f0b09d8" android:background="@invalid1C/bg_rounded_xmds" android:padding="12.0dp" android:layout_width="46.0dp" android:layout_height="42.0dp" android:layout_margin="16.0dp" android:tint="?attr_0x7f040b93" android:layout_alignTop="@id/id_0x7f0b09d7" android:layout_alignRight="@id/id_0x7f0b09d7" android:layout_alignEnd="@id/id_0x7f0b09d7" />
+                </RelativeLayout>
+                <com.facebook.smartcapture.ui.ResourcesTextView android:id="@id/id_0x7f0b13ec" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f140167" style="@null" />
+                <com.facebook.smartcapture.ui.ResourcesTextView android:id="@id/id_0x7f0b13e9" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f140154" style="@null" />
+                <com.facebook.smartcapture.ui.ResourcesTextView android:gravity="start|top" android:id="@id/id_0x7f0b13ea" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="19.0sp" android:text="@string/string_0x7f140153" style="@null" />
+                <RelativeLayout android:id="@id/id_0x7f0b1017" android:background="@invalid1C/bg_rounded_card_background_flat" android:padding="16.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/id_0x7f0b09db" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginRight="12.0dp" android:tint="?attr_0x7f040b85" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:layout_marginEnd="12.0dp" android:layout_alignParentStart="true" />
+                    <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?attr_0x7f040b94" android:id="@id/id_0x7f0b13ef" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f140156" android:layout_toRightOf="@id/id_0x7f0b09db" android:layout_alignParentTop="true" android:layout_alignParentRight="true" android:layout_toEndOf="@id/id_0x7f0b09db" android:layout_alignParentEnd="true" />
+                    <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="13.0sp" android:textColor="?attr_0x7f040b94" android:id="@id/id_0x7f0b13ee" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_toRightOf="@id/id_0x7f0b09db" android:layout_below="@id/id_0x7f0b13ef" android:layout_alignParentRight="true" android:layout_toEndOf="@id/id_0x7f0b09db" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <FrameLayout android:id="@id/id_0x7f0b07a5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" />
+                <Space android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <LinearLayout android:orientation="vertical" android:background="?attr_0x7f040b6e" android:paddingTop="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.smartcapture.ui.ResourcesButton android:id="@id/id_0x7f0b02ee" android:padding="@invalid1A/dimen.2_0x7f1a000d" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/string_0x7f14012a" style="@null" />
+            <com.facebook.smartcapture.ui.ResourcesButton android:id="@id/id_0x7f0b02ef" android:padding="@invalid1A/dimen.2_0x7f1a000d" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/string_0x7f140164" android:lineHeight="20.0sp" style="@null" />
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@id/id_0x7f0b107b" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

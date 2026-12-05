@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="photobooth" path="PhotoboothPhotos/" />
+    <files-path name="remote_notifs" path="remote_notifs/" />
+    <files-path name="iab_cache_trick" path="../cache/fb_temp/" />
+    <cache-path name="iab_temp" path="browser_proc/fb_temp/" />
+    <cache-path name="platform" path="platform/" />
+    <cache-path name="temp" path="fb_temp/" />
+    <cache-path name="attributed_store_temp" path="attributed_store/fb_temp/" />
+    <cache-path name="temp_scoped" path="fb_temp_scoped/" />
+    <external-path name="sdcard_root" path="/" />
+</paths>

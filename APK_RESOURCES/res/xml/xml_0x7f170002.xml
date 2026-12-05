@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContactsAccountType
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ContactsDataKind android:icon="@mipmap/launcher_icon" android:mimeType="vnd.android.cursor.item/com.facebook.messenger.chat" android:summaryColumn="data2" android:detailColumn="data3" />
+    <ContactsDataKind android:icon="@mipmap/launcher_icon" android:mimeType="vnd.android.cursor.item/com.facebook.messenger.smsChat" android:summaryColumn="data2" android:detailColumn="data3" />
+</ContactsAccountType>

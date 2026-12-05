@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="top" android:orientation="vertical" android:id="@id/id_0x7f0b028f" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.litho.LithoView android:layout_gravity="center" android:id="@id/id_0x7f0b0292" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0293" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0290" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+</merge>

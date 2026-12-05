@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0b93" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000b" android:paddingRight="@invalid1A/dimen.2_0x7f1a000b" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbTextView android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0015" android:text="@null" style="@null" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b">
+        <com.facebook.user.tiles.UserTileView android:id="@id/id_0x7f0b1442" android:layout_width="@invalid1A/dimen.2_0x7f1a001a" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" orca:attr_0x7f04007c="true" />
+        <com.facebook.resources.ui.FbTextView android:gravity="start" android:id="@id/id_0x7f0b0055" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    </LinearLayout>
+    <com.facebook.messaging.accountrecovery.MessengerAccountRecoverySelectionItem android:id="@id/id_0x7f0b0691" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.messaging.accountrecovery.MessengerAccountRecoverySelectionItem android:id="@id/id_0x7f0b117e" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b1117" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0009" android:text="@null" style="@null" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0f19" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" style="?android:progressBarStyle" />
+</LinearLayout>

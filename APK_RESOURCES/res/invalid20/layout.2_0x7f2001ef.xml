@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b075d" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a005c" android:textStyle="bold" android:textColor="?android:textColorPrimary" android:gravity="start" android:id="@id/id_0x7f0b075f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginBottom="5.0dp" android:text="@null" />
+            <com.facebook.resources.ui.FbAutoCompleteTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:ellipsize="end" android:id="@id/id_0x7f0b075c" android:layout_width="match_parent" android:layout_height="match_parent" android:hint="@null" android:maxLines="10" />
+        </LinearLayout>
+    </ScrollView>
+    <com.facebook.resources.ui.FbButton android:textColor="?attr_0x7f0404ae" android:id="@id/id_0x7f0b075b" android:background="@invalid1C/blue_button" android:paddingTop="@invalid1A/dimen.2_0x7f1a001f" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001f" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0014" android:text="@null" />
+    <com.facebook.resources.ui.FbButton android:textColor="?attr_0x7f0404ae" android:id="@id/id_0x7f0b075e" android:background="@invalid1C/blue_button" android:paddingTop="@invalid1A/dimen.2_0x7f1a001f" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001f" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0014" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0014" android:text="@null" />
+</LinearLayout>

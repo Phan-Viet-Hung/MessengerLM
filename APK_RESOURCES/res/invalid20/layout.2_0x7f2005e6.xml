@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbButton android:textColor="@invalid19/color.2_0x7f190129" android:id="@id/id_0x7f0b1121" android:background="@invalid19/color.2_0x7f190127" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:drawablePadding="10.0dp" android:textAllCaps="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

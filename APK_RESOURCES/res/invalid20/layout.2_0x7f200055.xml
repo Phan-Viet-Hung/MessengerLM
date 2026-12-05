@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72.0dp">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0f10" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0dcf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" style="@null" />
+        <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b035d" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+        <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0363" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@null" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.resources.ui.FbButton android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textColor="@invalid19/color.2_0x7f190129" android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b00cb" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a008d" android:text="@null" android:drawablePadding="10.0dp" android:textAllCaps="false" />
+</com.facebook.widget.CustomFrameLayout>

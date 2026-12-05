@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.common.dextricksprefs.DynamicTextView android:orientation="vertical" android:id="@id/id_0x7f0b065d" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0sp" android:textStyle="bold" android:id="@id/id_0x7f0b09e4" android:paddingLeft="13.0sp" android:paddingTop="14.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:textSize="15.0sp" android:id="@id/id_0x7f0b09e2" android:paddingLeft="13.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:textSize="15.0sp" android:textColor="#a91616" android:id="@id/id_0x7f0b09e3" android:paddingLeft="13.0sp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</com.facebook.common.dextricksprefs.DynamicTextView>

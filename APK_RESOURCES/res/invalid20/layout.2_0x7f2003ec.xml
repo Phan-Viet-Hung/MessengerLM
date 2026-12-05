@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:orientation="vertical" android:background="@invalid19/color.2_0x7f190068" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_alignParentTop="true" android:layout_alignParentBottom="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_gravity="start|top" android:id="@id/id_0x7f0b08c0" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0027" android:layout_alignParentTop="true">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b0408" android:background="?attr_0x7f040bc4" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a0002" android:layout_alignParentLeft="true" android:layout_centerInParent="true" android:contentDescription="@null" android:layout_alignParentStart="true" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+    <com.instagram.common.ui.widget.reboundviewpager.ReboundViewPager android:id="@id/id_0x7f0b1247" android:paddingBottom="@invalid1A/dimen.2_0x7f1a000e" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/id_0x7f0b08c0" />
+    <include android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/id_0x7f0b1247" android:layout_centerHorizontal="true" layout="@invalid20/layout.2_0x7f2003b6" />
+    <com.instagram.common.ui.widget.reboundviewpager.ReboundViewPager android:id="@id/id_0x7f0b08ce" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/id_0x7f0b0bb5" />
+    <com.instagram.common.ui.widget.reboundviewpager.ReboundViewPager android:id="@id/id_0x7f0b0a50" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/id_0x7f0b08ce" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

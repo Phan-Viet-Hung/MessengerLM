@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="zero">Lūdzu, ieraksti vismaz %1$d rakstzīmju.</item>
+        <item quantity="one">Lūdzu, ieraksti vismaz %1$d rakstzīmi.</item>
+        <item quantity="other">Lūdzu, ieraksti vismaz %1$d rakstzīmes.</item>
+    </plurals>
+</resources>

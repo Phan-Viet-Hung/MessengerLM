@@ -1,0 +1,13 @@
+namespace com.facebook.messaging.montage.omnistore.prefs.graphql.flatbuffer;
+
+enum MontageSupportedDataType : byte {
+  NONE = 0,
+  STRING = 1,
+}
+
+table MontageData {
+  type:MontageSupportedDataType;
+  data:string;
+}
+
+root_type MontageData;

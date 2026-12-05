@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0005"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.user.tiles.UserTileView android:id="@id/id_0x7f0b1441" android:layout_width="@invalid1A/dimen.2_0x7f1a001a" android:layout_height="@invalid1A/dimen.2_0x7f1a001a" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a000d" fb:attr_0x7f04007c="true" fb:attr_0x7f040a7d="@invalid1D/payment_declined_badge" fb:attr_0x7f040a7e="@invalid1D/payment_received_badge" fb:attr_0x7f040d76="@invalid1A/dimen.2_0x7f1a001a" />
+    <com.facebook.widget.text.BetterTextView android:enabled="false" android:textSize="@invalid1A/dimen.2_0x7f1a0032" android:ellipsize="end" android:gravity="center" android:id="@id/id_0x7f0b0cb7" android:layout_width="@invalid1A/dimen.2_0x7f1a008c" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" />
+</com.facebook.widget.CustomLinearLayout>

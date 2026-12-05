@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0abf" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b035f" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.messaging.rtc.incall.impl.widgets.CallStatusView android:id="@id/id_0x7f0b035a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72.0dp" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ViewStub android:id="@id/id_0x7f0b0684" android:layout="@invalid20/layout.2_0x7f20018a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0009" />
+        <ViewStub android:id="@id/id_0x7f0b0982" android:layout="@invalid20/layout.2_0x7f200276" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a006e" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001a" android:importantForAccessibility="yes" />
+        <ViewStub android:id="@id/id_0x7f0b0981" android:layout="@invalid20/layout.2_0x7f200275" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a001a" android:importantForAccessibility="yes" />
+    </LinearLayout>
+</com.facebook.resources.ui.FbFrameLayout>

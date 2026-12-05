@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/id_0x7f0b1464" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+    <ImageView android:id="@id/id_0x7f0b0e0d" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:scaleType="centerCrop" android:layout_alignLeft="@id/id_0x7f0b1464" android:layout_alignTop="@id/id_0x7f0b1464" android:layout_alignRight="@id/id_0x7f0b1464" android:layout_alignBottom="@id/id_0x7f0b1464" android:layout_alignStart="@id/id_0x7f0b1464" android:layout_alignEnd="@id/id_0x7f0b1464" />
+</merge>

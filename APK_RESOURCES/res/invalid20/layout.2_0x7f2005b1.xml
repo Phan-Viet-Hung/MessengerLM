@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_gravity="center" android:id="@id/id_0x7f0b0e86" android:layout_width="@invalid1A/dimen.2_0x7f1a0015" android:layout_height="@invalid1A/dimen.2_0x7f1a0015" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0000" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0000"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b0e88" android:layout_width="@invalid1A/dimen.2_0x7f1a0020" android:layout_height="@invalid1A/dimen.2_0x7f1a0020" android:scaleType="fitCenter" android:layout_centerInParent="true" />
+    <View android:id="@id/id_0x7f0b0e87" android:background="@invalid1C/rtc_effect_uicontrol_picker_selected" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

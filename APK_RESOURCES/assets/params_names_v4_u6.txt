@@ -1,0 +1,1 @@
+["73932:messenger_smc_community_level:6:enable_smc_chat_creation_image"]

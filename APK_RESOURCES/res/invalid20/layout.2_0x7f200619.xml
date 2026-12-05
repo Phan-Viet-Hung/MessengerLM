@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.cardview.widget.CardView android:id="@id/id_0x7f0b11ef" android:visibility="gone" android:contentDescription="@null" android:importantForAccessibility="no" app:attr_0x7f04012b="?attr_0x7f0403f0" style="@null">
+        <LinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b11f1" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.litho.LithoView android:id="@id/id_0x7f0b11f0" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <com.facebook.resources.ui.FbTextView android:layout_gravity="center" android:id="@id/id_0x7f0b0e93" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:textAllCaps="true" />
+            <com.facebook.resources.ui.FbTextView android:layout_gravity="center" android:id="@id/id_0x7f0b11f2" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:textAllCaps="true" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</merge>

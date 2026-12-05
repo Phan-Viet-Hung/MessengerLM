@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.user.tiles.UserTileView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b04c3" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" style="?attr_0x7f040259" />
+    <com.facebook.widget.CustomLinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_toLeftOf="@id/id_0x7f0b04bd" android:layout_toRightOf="@id/id_0x7f0b04c3" android:layout_centerVertical="true" android:layout_toStartOf="@id/id_0x7f0b04bd" android:layout_toEndOf="@id/id_0x7f0b04c3" style="?attr_0x7f040254">
+        <com.facebook.widget.text.SimpleVariableTextLayoutView android:id="@id/id_0x7f0b04b4" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040250" />
+        <com.facebook.widget.CustomLinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b1204" android:paddingTop="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ViewStub android:id="@id/id_0x7f0b144d" android:layout="@invalid20/layout.2_0x7f200691" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ViewStub android:id="@id/id_0x7f0b0de6" android:layout="@invalid20/layout.2_0x7f2004ce" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ViewStub android:id="@id/id_0x7f0b00c4" android:layout="@invalid20/layout.2_0x7f200050" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b04c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" style="?attr_0x7f040252" />
+            <com.facebook.resources.ui.FbTextView android:ellipsize="end" android:id="@id/id_0x7f0b04c2" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0004" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" android:paddingStart="@invalid1A/dimen.2_0x7f1a0004" style="?attr_0x7f040252" />
+        </com.facebook.widget.CustomLinearLayout>
+    </com.facebook.widget.CustomLinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b04bd" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="?attr_0x7f040256" android:layout_alignParentRight="true" android:layout_alignParentEnd="true">
+        <com.facebook.messaging.presence.PresenceIndicatorView android:id="@id/id_0x7f0b04bb" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040251" />
+        <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b0c10" android:layout="@invalid20/layout.2_0x7f20011b" android:layout_width="@invalid1A/dimen.2_0x7f1a0020" android:layout_height="@invalid1A/dimen.2_0x7f1a0040" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a0005" />
+        <include android:id="@id/id_0x7f0b09b3" android:visibility="gone" layout="@invalid20/layout.2_0x7f20011e" />
+        <ViewStub android:id="@id/id_0x7f0b1172" android:layout="@invalid20/layout.2_0x7f20011f" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a003d" />
+        <com.facebook.resources.ui.FbCheckBox android:id="@id/id_0x7f0b09b9" android:focusable="false" android:visibility="gone" android:clickable="false" android:textOn="@null" android:textOff="@null" android:text="@null" style="?attr_0x7f040258" />
+        <ViewStub android:id="@id/id_0x7f0b0d7e" android:layout="@invalid20/layout.2_0x7f200320" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0015" />
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b0989" android:background="?android:selectableItemBackground" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="match_parent" android:scaleType="center" android:contentDescription="@null" />
+        <View android:id="@id/id_0x7f0b100c" android:background="@invalid19/color.2_0x7f190127" android:layout_width="16.0dp" android:layout_height="match_parent" />
+    </LinearLayout>
+    <ViewStub android:id="@id/id_0x7f0b060e" android:layout="@invalid20/layout.2_0x7f200179" android:layout_width="match_parent" android:layout_height="?attr_0x7f040256" />
+    <View android:layout_alignParentLeft="true" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:layout_alignParentStart="true" android:layout_alignParentEnd="true" style="?attr_0x7f04024f" />
+</merge>

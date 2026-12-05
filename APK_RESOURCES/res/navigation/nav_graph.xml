@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/id_0x7f0b0cc3" app:attr_0x7f040c59="@id/id_0x7f0b0791"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="first_fragment" android:name="com.facebook.messaging.stella.intents.optinflow.OptInFlowFirstFragment" android:id="@id/id_0x7f0b0791">
+        <action android:id="@id/id_0x7f0b0792" app:attr_0x7f0402cc="@id/id_0x7f0b10d4" />
+    </fragment>
+    <fragment android:label="second_fragment" android:name="com.facebook.messaging.stella.intents.optinflow.OptInFlowSecondFragment" android:id="@id/id_0x7f0b10d4" />
+</navigation>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textSize="22.0sp" android:textStyle="bold" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Semantic Search Info" />
+        <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="#4caf50" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Indexing Status" />
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:background="#f5f5f5" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@id/id_0x7f0b1045" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b1043" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b1047" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b104b" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b1048" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="#4caf50" android:paddingTop="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Model Information" />
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:background="#f5f5f5" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@id/id_0x7f0b1049" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b104a" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b1041" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <com.facebook.resources.ui.FbTextView android:textSize="14.0sp" android:textColor="#4caf50" android:paddingTop="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Configuration" />
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:background="#f5f5f5" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@id/id_0x7f0b1044" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b104c" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b103f" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+            <View android:background="#e0e0e0" android:layout_width="match_parent" android:layout_height="1.0dp" />
+            <include android:id="@id/id_0x7f0b1040" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@invalid20/layout.2_0x7f2005e4" />
+        </com.facebook.resources.ui.FbLinearLayout>
+    </com.facebook.resources.ui.FbLinearLayout>
+</ScrollView>

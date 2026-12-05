@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/id_0x7f0b0949" android:layout_width="@invalid1A/dimen.2_0x7f1a000e" android:layout_height="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0049" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a0004" android:scaleType="centerCrop" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a0004" />
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f190120" android:id="@id/id_0x7f0b05cb" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f04038b="id_0x7f0b1022" fb:attr_0x7f04038c="id_0x7f0b0fb3" />
+</merge>

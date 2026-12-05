@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="bottom" android:id="@id/id_0x7f0b01c3" android:background="@invalid1F/orca_chat_actions_background" android:layout_width="match_parent" android:layout_height="164.0dp" android:layerType="hardware" />
+    <FrameLayout android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b0405" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b0406" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1F/orca_chat_close_base" android:antialias="true" android:dither="true" />
+        <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b0407" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1F/orca_chat_close_icon" />
+    </FrameLayout>
+</merge>

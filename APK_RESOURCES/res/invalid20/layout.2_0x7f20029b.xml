@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.meta.metaai.aistudio.immersivethread.view.StackedMediaView android:id="@id/id_0x7f0b0972" android:layout_width="match_parent" android:layout_height="match_parent" app:attr_0x7f040125="ThreadEmbodimentView" />
+</FrameLayout>

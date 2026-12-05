@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.airbnb.lottie.LottieAnimationView android:id="@id/id_0x7f0b1226" android:layout_width="0.0dp" android:layout_height="0.0dp" android:scaleType="centerCrop" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040824="H,1:1" app:attr_0x7f040833="id_0x7f0b0de0" app:attr_0x7f040837="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f0408e1="false" app:attr_0x7f0408ec="true" />
+</androidx.constraintlayout.widget.ConstraintLayout>

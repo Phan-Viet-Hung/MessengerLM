@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <include layout="@invalid20/layout.2_0x7f20037b" />
+    <Space android:layout_width="match_parent" android:layout_height="120.0dp" android:layout_weight="1.0" />
+    <com.facebook.messaging.permissions.PermissionRequestIconView android:layout_gravity="center" android:id="@id/id_0x7f0b123b" android:background="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f040a87="@invalid1B/messenger_icons_photo_32" fb:attr_0x7f040a88="@android:color/black" fb:attr_0x7f040a8a="@android:color/black" />
+</LinearLayout>

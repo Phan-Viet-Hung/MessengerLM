@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.common.ui.keyboard.SoftInputDetectingFrameLayout android:id="@id/id_0x7f0b0b21" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/id_0x7f0b0b2f" android:background="@invalid19/color.2_0x7f19012b" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0b30" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ViewStub android:id="@id/id_0x7f0b149d" android:layout="@invalid20/layout.2_0x7f20030b" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="top" android:id="@id/id_0x7f0b0b2e" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a000e" android:layout_marginEnd="@invalid1A/dimen.2_0x7f1a000e" />
+        <include layout="@invalid20/layout.2_0x7f2002fe" />
+        <View android:id="@id/id_0x7f0b0b31" android:background="@invalid19/color.2_0x7f190036" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0c0c" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</com.facebook.common.ui.keyboard.SoftInputDetectingFrameLayout>

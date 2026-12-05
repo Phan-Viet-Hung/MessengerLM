@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0f5e" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b08da" android:visibility="gone" style="@null">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b08d9" android:text="@null" style="@null" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0893" android:visibility="gone" android:text="@null" style="@null" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <com.facebook.widget.text.BetterTextView android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b04f6" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" android:textAlignment="center" android:paddingStart="@invalid1A/dimen.2_0x7f1a000e" android:paddingEnd="@invalid1A/dimen.2_0x7f1a000e" style="@null" />
+    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center" android:id="@id/id_0x7f0b0280" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingTop="@invalid1A/dimen.2_0x7f1a001f" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001f" android:visibility="gone" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a003c" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b027f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.facebook.resources.ui.FbLinearLayout>

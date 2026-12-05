@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.keyboard.PermissionRequestKeyboardView android:id="@id/id_0x7f0b0153" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f040a87="@invalid1D/audio_permission_request_icon"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto" />

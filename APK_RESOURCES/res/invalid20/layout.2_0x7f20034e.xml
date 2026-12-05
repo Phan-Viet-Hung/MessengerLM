@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="36.0dp">
+            <com.facebook.resources.ui.FbTextView android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b0bcf" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" android:layout_weight="0.0" android:paddingEnd="@invalid1A/dimen.2_0x7f1a001f" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b0be8" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" android:layout_weight="1.0" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b0be7" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" android:layout_weight="1.0" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b0be5" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" android:layout_weight="1.0" />
+            <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b0be6" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="@null" android:layout_weight="1.0" />
+        </com.facebook.resources.ui.FbLinearLayout>
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0be9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@invalid1A/dimen.2_0x7f1a001f" android:paddingEnd="@invalid1A/dimen.2_0x7f1a001f" />
+        <androidx.recyclerview.widget.RecyclerView android:scrollbarAlwaysDrawVerticalTrack="true" android:scrollbarStyle="outsideInset" android:orientation="vertical" android:id="@id/id_0x7f0b0bea" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@invalid1A/dimen.2_0x7f1a001f" android:paddingEnd="@invalid1A/dimen.2_0x7f1a001f" app:attr_0x7f04080c="androidx.recyclerview.widget.LinearLayoutManager" />
+    </com.facebook.resources.ui.FbLinearLayout>
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0bda" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_margin="8.0dp" android:indeterminate="true" style="?android:progressBarStyleSmall" />
+    <com.facebook.resources.ui.FbTextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="?attr_0x7f0404b7" android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0bcd" android:background="?attr_0x7f04051b" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</com.facebook.resources.ui.FbFrameLayout>

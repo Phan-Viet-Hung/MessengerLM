@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fbui="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="start" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040da4">
+        <com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center" android:layout_gravity="center_vertical" android:orientation="vertical" android:id="@id/id_0x7f0b0743" android:background="?attr_0x7f040d9f" android:layout_width="wrap_content" android:layout_height="wrap_content" fbui:attr_0x7f040d68="id_0x7f0b03b1" style="?attr_0x7f040da0">
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0749" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040da9" />
+            <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0745" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f040da1" />
+            <com.facebook.fbui.widget.glyph.GlyphView android:layout_gravity="end" android:id="@id/id_0x7f0b1241" android:background="@invalid1C/story_link_tooltip_info_icon_background" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@invalid1B/fb_ic_info_cursive_filled_16" fbui:attr_0x7f040726="?attr_0x7f0404b4" fbui:attr_0x7f04085d="true" />
+        </com.facebook.fbui.widget.layout.ImageBlockLayout>
+    </com.facebook.resources.ui.FbFrameLayout>
+    <ImageView android:layout_gravity="top" android:id="@id/id_0x7f0b0747" android:visibility="invisible" android:layout_width="24.0dp" android:layout_height="12.0dp" android:src="?attr_0x7f040da6" />
+    <ImageView android:layout_gravity="bottom" android:id="@id/id_0x7f0b0746" android:visibility="invisible" android:layout_width="24.0dp" android:layout_height="16.0dp" android:src="?attr_0x7f040da5" />
+</com.facebook.resources.ui.FbFrameLayout>

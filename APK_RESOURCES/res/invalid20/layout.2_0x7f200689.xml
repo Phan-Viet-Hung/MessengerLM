@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.iorg.common.upsell.IorgTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f190101" android:gravity="right|center" android:id="@id/id_0x7f0b1416" android:background="@invalid1C/upsell_bottom_button_bg" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="wrap_content" android:layout_height="36.0dp" android:layout_marginRight="8.0dp" android:minWidth="64.0dp" android:textAllCaps="true" android:layout_marginEnd="8.0dp" />
+    <ProgressBar android:gravity="center" android:id="@id/id_0x7f0b1415" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="36.0dp" android:indeterminate="true" style="@android:style/Widget.ProgressBar.Inverse" />
+</merge>

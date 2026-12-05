@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.resources.ui.FbTextView android:textSize="0.0sp" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b056d" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b056e" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+            <com.facebook.resources.ui.FbTextView android:textSize="0.0sp" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b14cc" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b14cd" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+            <com.facebook.resources.ui.FbTextView android:textSize="0.0sp" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b0c29" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@null" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b0c2a" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+        </com.facebook.resources.ui.FbLinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</com.facebook.resources.ui.FbLinearLayout>

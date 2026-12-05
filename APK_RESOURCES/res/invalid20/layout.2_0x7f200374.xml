@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0c81" android:layout="@invalid20/layout.2_0x7f2003f9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="64.0dp" android:layout_marginTop="20.0dp" android:layout_marginRight="64.0dp" android:layout_marginStart="64.0dp" android:layout_marginEnd="64.0dp" />
+    <ViewStub android:id="@id/id_0x7f0b0499" android:layout="@invalid20/layout.2_0x7f20036a" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0382" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.messaging.montage.composer.cameracore.view.CameraPreviewFlashView android:id="@id/id_0x7f0b037f" android:background="@invalid19/color.2_0x7f190068" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:id="@id/id_0x7f0b07bf" android:layout="@invalid20/layout.2_0x7f200367" android:layout_width="@invalid1A/dimen.2_0x7f1a0027" android:layout_height="@invalid1A/dimen.2_0x7f1a0027" />
+    <ViewStub android:id="@id/id_0x7f0b0fd1" android:layout="@invalid20/layout.2_0x7f200377" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b09a8" android:layout="@invalid20/layout.2_0x7f200366" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ViewStub android:layout_gravity="center" android:id="@id/id_0x7f0b0f2f" android:layout="@invalid20/layout.2_0x7f200368" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b0f80" android:layout="@invalid20/layout.2_0x7f200369" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b0fd0" android:layout="@invalid20/layout.2_0x7f200376" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textColor="@invalid19/color.2_0x7f190068" android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b06d7" android:background="@invalid19/color.2_0x7f19012b" android:padding="@invalid1A/dimen.2_0x7f1a000e" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" />
+</merge>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Уведіть принаймні %1$d символ.</item>
+        <item quantity="few">Уведіть принаймні %1$d символи.</item>
+        <item quantity="other">Уведіть принаймні %1$d символів.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d розмова</item>
+        <item quantity="few">%1$d розмови</item>
+        <item quantity="other">%1$d розмов</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@invalid1C/orca_login_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b0aa5" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/id_0x7f0b0a9f" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@id/id_0x7f0b0aa1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b0aa4" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b0aa2" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/id_0x7f0b0aa3" android:layout_alignParentTop="true" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/id_0x7f0b0a9e" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@id/id_0x7f0b0aa0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center|top" android:orientation="vertical" android:id="@id/id_0x7f0b0aa3" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true">
+            <com.facebook.resources.ui.FbButton android:textSize="@invalid1A/dimen.2_0x7f1a00bd" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f190068" android:id="@id/id_0x7f0b0a95" android:background="@invalid1C/orca_login_button_background" android:paddingTop="15.0dp" android:paddingBottom="15.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="20.0dp" android:layout_marginRight="10.0dp" android:layout_marginBottom="10.0dp" android:layout_marginStart="10.0dp" android:layout_marginEnd="10.0dp" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="@invalid19/color.2_0x7f190068" android:textColorLink="@invalid19/color.2_0x7f190068" android:gravity="center" android:linksClickable="true" android:id="@id/id_0x7f0b0aa6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="10.0dp" android:layout_marginRight="10.0dp" android:layout_marginBottom="10.0dp" android:layout_marginStart="10.0dp" android:layout_marginEnd="10.0dp" />
+        </LinearLayout>
+        <FrameLayout android:id="@id/id_0x7f0b0a97" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/id_0x7f0b0aa3" android:layout_alignParentBottom="true">
+            <include layout="@invalid20/layout.2_0x7f200473" />
+        </FrameLayout>
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.livelocation.xma.LiveLocationInactiveXMAView android:orientation="horizontal" android:padding="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b0a89" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" android:src="@invalid1B/msgr_ic_menu_location_s" android:scaleType="fitXY" />
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textStyle="bold" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b1255" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" />
+    </LinearLayout>
+</com.facebook.messaging.livelocation.xma.LiveLocationInactiveXMAView>

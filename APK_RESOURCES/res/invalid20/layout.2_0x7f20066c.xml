@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b0cbd" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="match_parent" android:foreground="@invalid1C/titlebar_icon_button_fds_pressstate_foreground" android:scaleType="center" android:minWidth="@invalid1A/dimen.2_0x7f1a000e" android:foregroundGravity="center" android:contentDescription="@null" fb:attr_0x7f040726="?attr_0x7f040d7e" />
+        <LinearLayout android:gravity="left" android:orientation="horizontal" android:id="@id/id_0x7f0b0a36" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="@invalid1A/dimen.2_0x7f1a000e" />
+        <FrameLayout android:gravity="start|bottom" android:id="@id/id_0x7f0b098a" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+            <com.facebook.resources.ui.FbTextView android:gravity="center" android:id="@id/id_0x7f0b1366" android:layout_width="wrap_content" android:layout_height="match_parent" style="@null" />
+            <FrameLayout android:id="@id/id_0x7f0b055f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ViewStub android:id="@id/id_0x7f0b10b7" android:visibility="gone" android:inflatedId="@id/id_0x7f0b10b6" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+        <LinearLayout android:gravity="right" android:orientation="horizontal" android:id="@id/id_0x7f0b006b" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="@invalid1A/dimen.2_0x7f1a000e" />
+    </LinearLayout>
+    <ViewStub android:layout_gravity="bottom" android:id="@id/id_0x7f0b061c" android:layout="@invalid20/layout.2_0x7f20066b" android:inflatedId="@id/id_0x7f0b061a" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0074" />
+</com.facebook.resources.ui.FbFrameLayout>

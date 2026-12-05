@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center" android:id="@id/id_0x7f0b03cc" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:adjustViewBounds="true" />
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="left|top" android:id="@id/id_0x7f0b01d5" android:layout_marginLeft="8.0dp" android:layout_marginTop="6.0dp" android:layout_marginRight="8.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" style="@null" />
+</merge>

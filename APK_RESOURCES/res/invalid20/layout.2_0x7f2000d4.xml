@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?attr_0x7f040482" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <View android:background="?attr_0x7f04044b" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a001e" />
+    <LinearLayout android:gravity="right" android:orientation="horizontal" android:background="?attr_0x7f040482" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginVertical="@invalid1A/dimen.2_0x7f1a0005">
+        <com.facebook.fbui.widget.glyph.GlyphButton android:id="@id/id_0x7f0b0325" android:background="@invalid1C/bondi_static_action_button_background" android:layout_width="@invalid1A/dimen.2_0x7f1a0056" android:layout_height="@invalid1A/dimen.2_0x7f1a0056" android:layout_marginRight="@invalid1A/dimen.2_0x7f1a001a" android:scaleType="center" fb:attr_0x7f040726="?attr_0x7f0404b4" />
+    </LinearLayout>
+</LinearLayout>

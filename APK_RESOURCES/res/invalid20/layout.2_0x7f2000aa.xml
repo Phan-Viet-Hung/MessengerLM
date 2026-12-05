@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbFrameLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b044c" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null">
+        <com.facebook.widget.FbImageView android:layout_gravity="center" android:id="@id/id_0x7f0b044d" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="20.0dp" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</merge>

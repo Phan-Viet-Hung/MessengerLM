@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b0695" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0694" android:layout_width="match_parent" android:layout_height="0.0dp" app:attr_0x7f040818="true" app:attr_0x7f040820="@id/id_0x7f0b0693" app:attr_0x7f04083d="id_0x7f0b0de0" app:attr_0x7f040840="1.0" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b070d" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f040820="@id/id_0x7f0b0693" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f040840="0.0" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0693" android:layout_width="match_parent" android:layout_height="0.0dp" app:attr_0x7f040818="true" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f04082d="80.0dp" app:attr_0x7f04083c="@id/id_0x7f0b0694" app:attr_0x7f040840="0.0" />
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b09ab" android:layout_width="match_parent" android:layout_height="0.0dp" app:attr_0x7f040818="true" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f04082d="80.0dp" app:attr_0x7f04083d="@id/id_0x7f0b0694" app:attr_0x7f040840="0.0" />
+</androidx.constraintlayout.widget.ConstraintLayout>

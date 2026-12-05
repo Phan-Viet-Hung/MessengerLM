@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b135c" android:paddingLeft="@invalid1A/dimen.2_0x7f1a000e" android:layout_width="wrap_content" android:layout_height="?attr_0x7f040256">
+        <com.facebook.widget.tiles.ThreadTileView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b04ac" style="?attr_0x7f040259" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_toLeftOf="@id/id_0x7f0b04bd" android:layout_toRightOf="@id/id_0x7f0b135c" android:layout_centerVertical="true" style="?attr_0x7f040254">
+        <com.facebook.messaging.ui.name.ThreadNameView android:id="@id/id_0x7f0b0888" android:layout_width="wrap_content" android:layout_height="wrap_content" orca:attr_0x7f040061="id_0x7f0b0ce7" orca:attr_0x7f0409d1="1" orca:attr_0x7f0409d4="15" orca:attr_0x7f0409fc="15" style="?attr_0x7f040250" />
+        <com.facebook.messaging.ui.name.ThreadNameView android:id="@id/id_0x7f0b0880" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" orca:attr_0x7f040061="id_0x7f0b0ce7" orca:attr_0x7f0409d1="1" orca:attr_0x7f0409d4="12" orca:attr_0x7f0409fc="12" orca:attr_0x7f040a2b="id_0x7f0b142c" style="?attr_0x7f040252" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b04bd" android:layout_width="wrap_content" android:layout_height="?attr_0x7f040256" android:layout_alignParentRight="true">
+        <com.facebook.resources.ui.FbCheckBox android:id="@id/id_0x7f0b09b8" android:focusable="false" android:visibility="gone" android:clickable="false" android:textOn="@null" android:textOff="@null" android:text="@null" style="?attr_0x7f040258" />
+        <ViewStub android:id="@id/id_0x7f0b1172" android:layout="@invalid20/layout.2_0x7f20011f" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a003d" />
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b0ee4" android:background="?android:selectableItemBackground" android:visibility="gone" android:layout_width="28.0dp" android:layout_height="match_parent" android:src="@invalid1F/orca_action_overflow_button" android:scaleType="center" android:contentDescription="@null" />
+        <View android:id="@id/id_0x7f0b100c" android:background="@invalid19/color.2_0x7f190127" android:layout_width="16.0dp" android:layout_height="match_parent" />
+    </LinearLayout>
+    <ViewStub android:id="@id/id_0x7f0b060e" android:layout="@invalid20/layout.2_0x7f200179" android:layout_width="match_parent" android:layout_height="?attr_0x7f040256" />
+    <View android:id="@id/id_0x7f0b04aa" android:layout_alignParentLeft="true" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" style="?attr_0x7f04024f" />
+</merge>

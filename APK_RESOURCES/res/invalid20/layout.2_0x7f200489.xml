@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b0fa0" android:padding="@invalid1A/dimen.2_0x7f1a000b" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0059" android:textColor="#80000000" android:gravity="center_horizontal" android:id="@id/id_0x7f0b0d1c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0009" android:maxWidth="@invalid1A/dimen.2_0x7f1a0132" android:text="@null" android:fontFamily="sans-serif-light" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="#80000000" android:gravity="center_horizontal" android:id="@id/id_0x7f0b0d18" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0020" android:maxWidth="@invalid1A/dimen.2_0x7f1a0132" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="#80000000" android:gravity="center" android:id="@id/id_0x7f0b0d19" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0020" android:maxWidth="@invalid1A/dimen.2_0x7f1a0132" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="#80000000" android:gravity="center" android:id="@id/id_0x7f0b0d1a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@invalid1A/dimen.2_0x7f1a0132" />
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0d1b" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</ScrollView>

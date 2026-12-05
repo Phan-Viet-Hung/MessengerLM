@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="start|center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Please input a unique 3p App ID:" android:textAlignment="viewStart" style="?android:textAppearanceSmall" />
+    <com.facebook.resources.ui.FbEditText android:layout_gravity="start|center" android:id="@id/id_0x7f0b0115" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:textAlignment="viewStart" />
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="start|center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Please input the 3p app username:" android:textAlignment="viewStart" style="?android:textAppearanceSmall" />
+    <com.facebook.resources.ui.FbEditText android:layout_gravity="start|center" android:id="@id/id_0x7f0b1439" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:textAlignment="viewStart" />
+    <com.facebook.resources.ui.FbTextView android:layout_gravity="start|center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Please input the test message:" android:textAlignment="viewStart" style="?android:textAppearanceSmall" />
+    <com.facebook.resources.ui.FbEditText android:layout_gravity="start|center" android:id="@id/id_0x7f0b12e5" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:textAlignment="viewStart" />
+</com.facebook.resources.ui.FbLinearLayout>

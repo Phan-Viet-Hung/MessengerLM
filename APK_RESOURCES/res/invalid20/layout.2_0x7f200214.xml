@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.fbui.widget.glyph.GlyphView android:layout_gravity="start|bottom" android:id="@id/id_0x7f0b147e" android:background="@invalid1C/video_button_oval_background" android:padding="8.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginLeft="11.0dp" android:layout_marginRight="11.0dp" android:src="@invalid1B/__static_fb_ic_pause_filled_24" android:layout_marginStart="11.0dp" android:layout_marginEnd="11.0dp" fb:attr_0x7f040726="@invalid19/color.2_0x7f190068" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/id_0x7f0b10ef" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="@invalid19/color.2_0x7f190068" android:id="@id/id_0x7f0b147a" android:paddingLeft="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="@invalid19/color.2_0x7f190132" android:shadowDy="1.0" android:shadowRadius="2.0" />
+        <SeekBar android:layout_gravity="center" android:id="@id/id_0x7f0b10ea" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginRight="11.0dp" android:layout_marginBottom="2.0dp" android:maxHeight="2.0dp" android:progressDrawable="@invalid1C/video_white_seek_bar" android:minHeight="2.0dp" android:thumb="@invalid1C/seek_bar_scrubber" android:thumbOffset="8.0dp" android:layout_marginEnd="11.0dp" />
+    </LinearLayout>
+</merge>

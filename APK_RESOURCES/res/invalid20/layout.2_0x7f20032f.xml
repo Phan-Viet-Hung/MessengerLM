@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:background="@invalid19/color.2_0x7f19035a" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.video.plugins.VideoControlPlugin android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.video.plugins.VideoQualityPlugin android:id="@id/id_0x7f0b1480" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.video.plugins.FullscreenSeekBarPlugin android:id="@id/id_0x7f0b0809" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</merge>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b1230" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0a5a" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</com.facebook.widget.CustomLinearLayout>

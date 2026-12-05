@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.montage.composer.doodle.TextColorLayout android:layout_gravity="bottom" android:id="@id/id_0x7f0b1302" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <com.facebook.inspiration.slider.widget.InspirationScaleBar android:layout_gravity="start|center" android:id="@id/id_0x7f0b07c9" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="200.0dp" />
+    <com.facebook.litho.LithoView android:layout_gravity="center|bottom" android:id="@id/id_0x7f0b07c8" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" />
+</com.facebook.widget.CustomFrameLayout>

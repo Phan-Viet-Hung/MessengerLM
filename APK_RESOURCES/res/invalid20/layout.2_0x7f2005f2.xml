@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="horizontal" android:id="@id/id_0x7f0b1164" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:animateLayoutChanges="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b1167" android:clipChildren="false" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b">
+        <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b1166" android:layout_width="@invalid1A/dimen.2_0x7f1a000b" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+    <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b1168" android:visibility="gone" android:textAlignment="textStart" android:paddingStart="@invalid1A/dimen.2_0x7f1a001b" style="@null" />
+</com.facebook.widget.CustomLinearLayout>

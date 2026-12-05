@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:id="@id/id_0x7f0b1230" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="140.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.photos.editing.widget.LayerEditText android:textSize="24.0sp" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f190068" android:textColorHint="@invalid19/color.2_0x7f1901b3" android:gravity="center" android:id="@id/id_0x7f0b0c0f" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:hint="@null" android:shadowColor="@invalid19/color.2_0x7f19002f" android:shadowDx="0.0" android:shadowDy="1.0" android:shadowRadius="3.0" android:inputType="textCapSentences|textMultiLine" android:imeOptions="actionNext" />
+    <com.facebook.widget.PillFrameLayout android:id="@id/id_0x7f0b0d76" android:layout_width="240.0dp" android:layout_height="72.0dp">
+        <com.facebook.widget.CustomLinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.facebook.messaging.photos.editing.widget.LayerEditText android:id="@id/id_0x7f0b0c0d" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="@null" android:layout_weight="1.0" android:imeOptions="actionNext" style="@null" />
+            <View android:background="#ffb9cad2" android:layout_width="1.0dp" android:layout_height="match_parent" />
+            <com.facebook.messaging.photos.editing.widget.LayerEditText android:id="@id/id_0x7f0b0c0e" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="@null" android:layout_weight="1.0" android:imeOptions="actionDone" style="@null" />
+        </com.facebook.widget.CustomLinearLayout>
+    </com.facebook.widget.PillFrameLayout>
+</com.facebook.widget.CustomLinearLayout>

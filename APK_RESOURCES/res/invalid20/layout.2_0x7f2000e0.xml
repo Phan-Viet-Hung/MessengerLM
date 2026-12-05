@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@invalid19/color.2_0x7f19006e" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.resources.ui.FbTextView android:textSize="13.0sp" android:textColor="@invalid19/color.2_0x7f190068" android:id="@id/id_0x7f0b05a6" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

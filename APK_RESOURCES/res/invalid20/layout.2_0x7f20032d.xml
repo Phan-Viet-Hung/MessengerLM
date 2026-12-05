@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b069a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" style="@null" />
+    <com.facebook.messaging.emoji.MessengerEmojiColorPickerView android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0699" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:fb="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b08c1" android:background="@invalid1C/rapid_reporting_background_pressed_white" android:padding="12.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@invalid1B/fb_ic_arrow_left_filled_24" android:contentDescription="@null" fb:attr_0x7f040726="@invalid19/color.2_0x7f190170" />
+        <com.facebook.resources.ui.FbTextView android:layout_gravity="start|center" android:id="@id/id_0x7f0b029c" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@null" android:layout_weight="1.0" style="@null" />
+        <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b08c3" android:background="@invalid1C/rapid_reporting_background_pressed_white" android:padding="12.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@invalid1B/fb_ic_cross_outline_24" android:contentDescription="@null" fb:attr_0x7f040726="@invalid19/color.2_0x7f190170" />
+    </LinearLayout>
+    <View android:id="@id/id_0x7f0b03db" android:background="?attr_0x7f04044b" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_marginLeft="12.0dp" android:layout_marginRight="12.0dp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.rapidreporting.ui.reportconfirmation.ReportConfirmationPromptView android:id="@id/id_0x7f0b0f3b" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <LinearLayout android:orientation="horizontal" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.litho.LithoView android:id="@id/id_0x7f0b0385" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginRight="6.0dp" android:layout_weight="1.0" android:layout_marginEnd="6.0dp" />
+            <com.facebook.litho.LithoView android:enabled="false" android:id="@id/id_0x7f0b1252" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="6.0dp" android:layout_weight="1.0" android:layout_marginStart="6.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>

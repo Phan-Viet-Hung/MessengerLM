@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.FbSwipeRefreshLayout android:enabled="false" android:id="@id/id_0x7f0b0d03" android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.widget.text.BetterTextView android:gravity="center" android:id="@id/id_0x7f0b0d0d" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" />
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0d0c" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0d11" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0d13" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ProgressBar android:id="@id/id_0x7f0b0d10" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+</com.facebook.widget.FbSwipeRefreshLayout>

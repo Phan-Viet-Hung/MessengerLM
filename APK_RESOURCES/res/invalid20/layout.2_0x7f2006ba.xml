@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b14ed" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1.0">
+        <LinearLayout android:gravity="bottom" android:orientation="vertical" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:layout_width="match_parent" android:layout_height="200.0dp">
+            <com.facebook.resources.ui.FbTextView android:textSize="16.0sp" android:textStyle="bold" android:gravity="bottom" android:id="@id/id_0x7f0b14ec" android:layout_width="match_parent" android:layout_height="200.0dp" android:layout_marginTop="20.0dp" android:layout_marginBottom="5.0dp" />
+        </LinearLayout>
+    </ScrollView>
+    <com.facebook.resources.ui.FbButton android:textColor="?attr_0x7f0404ae" android:id="@id/id_0x7f0b14eb" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="match_parent" android:layout_height="40.0dp" android:layout_marginLeft="20.0dp" android:layout_marginRight="20.0dp" android:layout_marginBottom="20.0dp" android:text="@null" />
+</LinearLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector android:variablePadding="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="?attr_0x7f040487" />
+            <stroke android:width="1.0dp" android:color="?attr_0x7f040487" />
+            <corners android:radius="@invalid1A/dimen.2_0x7f1a0000" />
+            <padding android:left="@invalid1A/dimen.2_0x7f1a001b" android:top="@invalid1A/dimen.2_0x7f1a000d" android:right="@invalid1A/dimen.2_0x7f1a001b" android:bottom="@invalid1A/dimen.2_0x7f1a000d" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="?attr_0x7f0404f2" />
+            <stroke android:width="1.0dp" android:color="?attr_0x7f0404d1" />
+            <corners android:radius="@invalid1A/dimen.2_0x7f1a0000" />
+            <padding android:left="@invalid1A/dimen.2_0x7f1a001b" android:top="@invalid1A/dimen.2_0x7f1a000d" android:right="@invalid1A/dimen.2_0x7f1a001b" android:bottom="@invalid1A/dimen.2_0x7f1a000d" />
+        </shape>
+    </item>
+</selector>

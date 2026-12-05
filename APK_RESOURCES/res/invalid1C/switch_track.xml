@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector android:height="32.0dp" android:width="52.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_checked="true" android:id="@id/id_0x7f0b03dd" android:drawable="@invalid1C/switch_track_checked" />
+    <item android:id="@id/id_0x7f0b13fa" android:drawable="@invalid1C/switch_track_checked" />
+</animated-selector>

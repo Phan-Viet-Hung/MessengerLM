@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b06d2" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:id="@id/id_0x7f0b0e7f" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f04004a="id_0x7f0b0799" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b0a7c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateDrawable="@invalid1C/neue_orca_spinner_counterclockwise_indeterminate_light" />
+</com.facebook.resources.ui.FbFrameLayout>

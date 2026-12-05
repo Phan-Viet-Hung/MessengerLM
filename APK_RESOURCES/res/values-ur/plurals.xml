@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Please type at least %1$d character.</item>
+        <item quantity="other">براہ کرم کم از کم %1$d کیریکٹرز ٹائپ کریں۔</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d گفتگو</item>
+        <item quantity="other">%1$d گفتگوئیں</item>
+    </plurals>
+</resources>

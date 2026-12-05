@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0812" android:background="@android:color/transparent" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0814" android:background="@invalid1C/gadget_pet_widget_unread_bubble_bg" android:padding="6.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp">
+        <TextView android:textSize="11.0sp" android:textColor="@invalid19/color.2_0x7f1901dd" android:ellipsize="end" android:id="@id/id_0x7f0b0815" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" />
+    </LinearLayout>
+    <ImageView android:id="@id/id_0x7f0b0813" android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@invalid1C/gadget_pet_appwidget_sprite_placeholder" android:scaleType="fitCenter" android:layout_weight="1.0" android:contentDescription="@null" />
+    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:ellipsize="end" android:gravity="center" android:id="@id/id_0x7f0b0811" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:singleLine="true" android:shadowColor="@android:color/black" android:shadowDx="0.0" android:shadowDy="1.0" android:shadowRadius="3.0" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:baselineAligned="false">
+        <ProgressBar android:id="@id/id_0x7f0b080f" android:layout_width="0.0dp" android:layout_height="4.0dp" android:max="100" android:layout_weight="1.0" android:progressTint="@invalid19/color.2_0x7f1901da" style="?android:progressBarStyleHorizontal" />
+        <ProgressBar android:id="@id/id_0x7f0b0810" android:layout_width="0.0dp" android:layout_height="4.0dp" android:layout_marginLeft="3.0dp" android:max="100" android:layout_weight="1.0" android:layout_marginStart="3.0dp" android:progressTint="@invalid19/color.2_0x7f1901db" style="?android:progressBarStyleHorizontal" />
+        <ProgressBar android:id="@id/id_0x7f0b080e" android:layout_width="0.0dp" android:layout_height="4.0dp" android:layout_marginLeft="3.0dp" android:max="100" android:layout_weight="1.0" android:layout_marginStart="3.0dp" android:progressTint="@invalid19/color.2_0x7f1901d9" style="?android:progressBarStyleHorizontal" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:gravity="center" android:orientation="vertical" android:padding="@invalid1A/dimen.2_0x7f1a0009" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.payments.ui.DollarIconEditText android:enabled="false" android:textSize="@invalid1A/dimen.2_0x7f1a0138" android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b00f3" android:background="@invalid19/color.2_0x7f190127" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="sans-serif-light" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b1205" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.facebook.widget.CustomLinearLayout>

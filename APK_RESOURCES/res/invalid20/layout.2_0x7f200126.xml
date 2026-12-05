@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.facebook.smartcapture.components.DottedAlignmentView android:id="@id/id_0x7f0b0634" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:alpha="0.0" />
+    <com.facebook.smartcapture.components.DarkenedFrameView android:id="@id/id_0x7f0b056f" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.smartcapture.components.MrzOverlayView android:id="@id/id_0x7f0b0c34" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:id="@id/id_0x7f0b09cb" android:src="@invalid1C/camera_contour_corner_rounded" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" style="@null" />
+    <ImageView android:id="@id/id_0x7f0b09cc" android:src="@invalid1C/camera_contour_corner_rounded" android:layout_alignParentTop="true" android:layout_alignParentRight="true" android:rotation="90.0" style="@null" />
+    <ImageView android:id="@id/id_0x7f0b09c9" android:src="@invalid1C/camera_contour_corner_rounded" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" android:rotation="270.0" style="@null" />
+    <ImageView android:id="@id/id_0x7f0b09ca" android:src="@invalid1C/camera_contour_corner_rounded" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" android:rotation="180.0" style="@null" />
+    <com.facebook.smartcapture.ui.ResourcesTextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="?attr_0x7f040b67" android:gravity="center" android:id="@id/id_0x7f0b13f0" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9.0dp" android:shadowColor="?attr_0x7f040b70" android:shadowRadius="15.0" android:drawablePadding="8.0dp" android:layout_centerHorizontal="true" />
+</RelativeLayout>

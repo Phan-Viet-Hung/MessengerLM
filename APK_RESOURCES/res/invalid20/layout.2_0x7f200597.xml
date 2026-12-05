@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomRelativeLayout android:id="@id/id_0x7f0b04c5" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/id_0x7f0b10f1" android:layout="@invalid20/layout.2_0x7f2005cc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp" android:layout_marginTop="16.0dp" android:layout_marginRight="16.0dp" android:layout_marginBottom="32.0dp" android:layout_alignParentBottom="true" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+    <SeekBar android:layout_gravity="bottom" android:id="@id/id_0x7f0b10ea" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxHeight="2.0dp" android:progressDrawable="@invalid1C/reels_seek_bar_drawable" android:minHeight="2.0dp" android:thumbOffset="0.0dp" android:layout_alignParentBottom="true" android:paddingStart="0.0dp" android:paddingEnd="0.0dp" android:splitTrack="false" android:thumbTint="@android:color/transparent" />
+    <com.facebook.video.plugins.SeekBarPreviewThumbnailPlugin android:id="@id/id_0x7f0b10f0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</com.facebook.widget.CustomRelativeLayout>

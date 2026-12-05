@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?attr_0x7f0404f2" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/id_0x7f0b092d" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040829="@invalid1A/dimen.2_0x7f1a006c" />
+    <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/id_0x7f0b05c6" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040829="@invalid1A/dimen.2_0x7f1a0071" />
+    <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/id_0x7f0b05c7" android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040829="@invalid1A/dimen.2_0x7f1a0072" />
+    <com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:layout_width="@invalid1A/dimen.2_0x7f1a0019" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040826="@id/id_0x7f0b05c7" app:attr_0x7f040838="@id/id_0x7f0b092d" app:attr_0x7f04083d="id_0x7f0b0de0">
+        <ImageView android:id="@id/id_0x7f0b0f36" android:paddingTop="@invalid1A/dimen.2_0x7f1a0008" android:layout_width="@invalid1A/dimen.2_0x7f1a0014" android:layout_height="@invalid1A/dimen.2_0x7f1a0014" />
+        <com.facebook.resources.ui.FbTextView android:id="@id/id_0x7f0b0f35" android:paddingLeft="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@id/id_0x7f0b0f36" android:layout_toEndOf="@id/id_0x7f0b0f36" style="@null" />
+    </com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

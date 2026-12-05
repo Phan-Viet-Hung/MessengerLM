@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.webview.FacebookWebViewDoNotUse android:id="@id/id_0x7f0b14c6" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.facebook.widget.listview.EmptyListViewItem android:id="@id/id_0x7f0b06b4" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.messaging.permissions.PermissionRequestIconView android:id="@id/id_0x7f0b0f5c" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="match_parent" fb:attr_0x7f040a87="@invalid1B/messenger_icons_camera_32" fb:attr_0x7f040a88="@android:color/white" fb:attr_0x7f040a89="@null" fb:attr_0x7f040a8a="@android:color/white"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto" />

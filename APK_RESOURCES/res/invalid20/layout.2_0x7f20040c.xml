@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@invalid20/layout.2_0x7f200406" />
+    <View android:background="?attr_0x7f04021f" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <include layout="@invalid20/layout.2_0x7f20040b" />
+</LinearLayout>

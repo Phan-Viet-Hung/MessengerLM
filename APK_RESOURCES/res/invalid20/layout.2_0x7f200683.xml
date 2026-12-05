@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center_vertical" android:id="@id/id_0x7f0b0951" android:background="?attr_0x7f0404f2" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f040d6a="@invalid1A/dimen.2_0x7f1a014b"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0e2c" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" fb:attr_0x7f04085e="true">
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:layout_gravity="start|center" android:id="@id/id_0x7f0b0e2a" android:layout_width="@invalid1A/dimen.2_0x7f1a0002" android:layout_height="@invalid1A/dimen.2_0x7f1a000b" fb:attr_0x7f04004a="id_0x7f0b0799" fb:attr_0x7f040a98="id_0x7f0b0799" fb:attr_0x7f040b59="@invalid1A/dimen.2_0x7f1a0004" />
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0e26" android:visibility="gone" android:layout_width="@invalid1A/dimen.2_0x7f1a0014" android:layout_height="@invalid1A/dimen.2_0x7f1a0014" fb:attr_0x7f04004a="id_0x7f0b0799" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0e30" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null" />
+    <com.facebook.widget.text.BetterTextView android:id="@id/id_0x7f0b0e2e" android:layout_width="match_parent" android:layout_height="wrap_content" style="@null" />
+</com.facebook.fbui.widget.layout.ImageBlockLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout android:layout_width="wrap_content" android:layout_height="wrap_content" app:attr_0x7f040337="@null" app:attr_0x7f040768="false" app:attr_0x7f040bfa="?attr_0x7f040bfc" app:attr_0x7f040bfd="@null" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <EditText android:id="@id/id_0x7f0b0aec" android:paddingBottom="6.0dp" android:layout_width="96.0dp" android:layout_height="80.0dp" android:textCursorDrawable="@invalid1C/material_cursor_drawable" style="@null" />
+    <TextView android:textAppearance="?attr_0x7f040d09" android:id="@id/id_0x7f0b0ae6" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:labelFor="@id/id_0x7f0b0aec" />
+</com.google.android.material.textfield.TextInputLayout>

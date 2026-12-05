@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/id_0x7f0b0b3a" android:background="@invalid1C/montage_interactive_mention_sticker_background_color" android:paddingTop="@invalid1A/dimen.2_0x7f1a0000" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0000" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.FbImageView android:id="@id/id_0x7f0b0c09" android:background="@invalid1C/montage_interactive_mention_sticker_icon_background" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginLeft="4.0dp" android:layout_marginRight="4.0dp" android:tint="@invalid19/color.2_0x7f1900b2" android:layout_marginStart="4.0dp" android:layout_marginEnd="4.0dp" />
+    <com.facebook.messaging.photos.editing.widget.LayerEditText android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b0c0a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12.0dp" android:minWidth="@invalid1A/dimen.2_0x7f1a001b" android:imeOptions="actionDone" android:layout_marginEnd="12.0dp" style="@null" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:id="@id/id_0x7f0b0d61" android:background="?attr_0x7f0404f2" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <ProgressBar android:id="@id/id_0x7f0b0d6d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminateOnly="true" android:layout_centerInParent="true" style="@android:style/Widget.ProgressBar.Inverse" />
+    <ScrollView android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_gravity="center|top" android:id="@id/id_0x7f0b049a" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@invalid1D/optin_balloon" android:scaleType="centerInside" android:adjustViewBounds="true" />
+            <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0d68" android:paddingLeft="@dimen/dimen_0x7f07002b" android:paddingTop="@dimen/dimen_0x7f07002c" android:paddingRight="@dimen/dimen_0x7f07002b" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.resources.ui.FbTextView android:textSize="@dimen/dimen_0x7f070035" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f19012b" android:gravity="center" android:id="@id/id_0x7f0b0d72" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_0x7f070034" />
+                <com.facebook.resources.ui.FbTextView android:textSize="@dimen/dimen_0x7f070033" android:textColor="@invalid19/color.2_0x7f1900bf" android:gravity="center" android:id="@id/id_0x7f0b0d63" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_0x7f070032" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0d5d" android:paddingLeft="@dimen/dimen_0x7f07002b" android:paddingRight="@dimen/dimen_0x7f07002b" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp">
+                <com.facebook.resources.ui.FbButton android:id="@id/id_0x7f0b0d6c" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@invalid1A/dimen.2_0x7f1a0002" style="?attr_0x7f04011e" />
+                <com.facebook.resources.ui.FbTextView android:textSize="@dimen/dimen_0x7f070024" android:textColor="@invalid19/color.2_0x7f1900be" android:gravity="center" android:layout_gravity="center" android:id="@id/id_0x7f0b0d6f" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dimen_0x7f070023" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

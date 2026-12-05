@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b0abf" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b08a9" android:background="@invalid1C/handle_top_border_background" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a000e">
+            <View android:layout_gravity="center" android:id="@id/id_0x7f0b08a7" android:layout_width="@invalid1A/dimen.2_0x7f1a0015" android:layout_height="@invalid1A/dimen.2_0x7f1a0000" />
+        </com.facebook.resources.ui.FbFrameLayout>
+        <com.facebook.widget.CustomFrameLayout android:layout_gravity="top" android:id="@id/id_0x7f0b08c4" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0290" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+</merge>

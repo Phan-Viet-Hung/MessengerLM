@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">Please type at least %1$d character.</item>
+        <item quantity="other">කරුණාකර අවම වශයෙන් අනුලකුණු %1$dක් ටයිප් කරන්න.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="one">%1$d වන සංවාදය</item>
+        <item quantity="other">සංවාද %1$d ක්</item>
+    </plurals>
+</resources>

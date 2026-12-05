@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">請輸入至少%1$d個字元。</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">%1$d個對話</item>
+    </plurals>
+</resources>

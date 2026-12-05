@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.browser.lite.chrome.widgets.menu.MenuItemTextView android:orientation="vertical" style="@null"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/id_0x7f0b1377" style="@null" />
+    <View android:id="@id/id_0x7f0b0b44" android:visibility="gone" style="@null" />
+</com.facebook.browser.lite.chrome.widgets.menu.MenuItemTextView>

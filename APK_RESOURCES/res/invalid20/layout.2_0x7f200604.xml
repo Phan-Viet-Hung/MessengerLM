@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.fbui.widget.layout.ImageBlockLayout android:gravity="center_vertical" android:background="?attr_0x7f0404f2" android:layout_width="wrap_content" android:layout_height="wrap_content" fb:attr_0x7f040d6a="@invalid1A/dimen.2_0x7f1a014b"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="center_vertical" android:layout_width="54.0dp" android:layout_height="36.0dp" fb:attr_0x7f04085e="true">
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:layout_gravity="start|center" android:id="@id/id_0x7f0b0e2a" android:layout_width="54.0dp" android:layout_height="36.0dp" fb:attr_0x7f04004a="id_0x7f0b0799" fb:attr_0x7f040a98="id_0x7f0b0799" />
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:layout_gravity="end|bottom" android:id="@id/id_0x7f0b0e26" android:visibility="gone" android:layout_width="20.0dp" android:layout_height="20.0dp" fb:attr_0x7f04004a="id_0x7f0b0799" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textColor="?attr_0x7f0404b7" android:id="@id/id_0x7f0b0e30" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038c="id_0x7f0b0b32" />
+    <com.facebook.widget.text.BetterTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="?attr_0x7f0404e3" android:id="@id/id_0x7f0b0e2e" android:layout_width="match_parent" android:layout_height="wrap_content" fb:attr_0x7f04038c="id_0x7f0b0a40" />
+</com.facebook.fbui.widget.layout.ImageBlockLayout>

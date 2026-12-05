@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.suggestedkeyboard.plugins.core.composer.views.SuggestedRowTitleView android:id="@id/id_0x7f0b082f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:layout_alignParentLeft="true" android:layout_alignParentStart="true" />
+    <com.facebook.messaging.suggestedkeyboard.plugins.core.composer.views.SuggestedRowTitleView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:id="@id/id_0x7f0b0830" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@null" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

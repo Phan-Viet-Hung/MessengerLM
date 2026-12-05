@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.LithoAwareNestedScrollView android:id="@id/id_0x7f0b125d" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.facebook.resources.ui.FbLinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/id_0x7f0b10b4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a0005" android:layout_marginHorizontal="@invalid1A/dimen.2_0x7f1a000e">
+            <com.facebook.fbui.widget.glyph.GlyphView android:id="@id/id_0x7f0b10bf" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginLeft="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginRight="4.0dp" android:layout_marginStart="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginEnd="4.0dp" android:layout_marginVertical="@invalid1A/dimen.2_0x7f1a0005" />
+            <com.facebook.ui.edittext.AnimatedHintsTextLayout android:id="@id/id_0x7f0b0102" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.facebook.widget.text.BetterEditTextView android:textSize="@invalid1A/dimen.2_0x7f1a0030" android:id="@id/id_0x7f0b125f" android:paddingRight="@invalid1A/dimen.2_0x7f1a001b" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLength="100" android:inputType="text" android:paddingVertical="@invalid1A/dimen.2_0x7f1a0005" />
+            </com.facebook.ui.edittext.AnimatedHintsTextLayout>
+        </com.facebook.resources.ui.FbLinearLayout>
+        <com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b1260" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</com.facebook.widget.LithoAwareNestedScrollView>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:id="@id/id_0x7f0b0c20" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:orca="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b0c1b" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include layout="@invalid20/layout.2_0x7f2003d2" />
+    </com.facebook.resources.ui.FbFrameLayout>
+    <com.facebook.messaging.montage.viewer.controlsoverlay.MontageViewerControlsContainer android:id="@id/id_0x7f0b06c2" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.resources.ui.FbFrameLayout android:layout_gravity="fill_vertical" android:orientation="vertical" android:id="@id/id_0x7f0b06c0" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="fill_vertical" android:orientation="vertical" android:id="@id/id_0x7f0b06c1" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="@null" />
+            <LinearLayout android:orientation="vertical" android:id="@id/id_0x7f0b06c4" android:layout_width="match_parent" android:layout_height="match_parent">
+                <include layout="@invalid20/layout.2_0x7f2003d1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.facebook.resources.ui.FbFrameLayout android:gravity="center" android:id="@id/id_0x7f0b08c5" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
+                    <com.facebook.resources.ui.FbFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b0c1c" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <include layout="@invalid20/layout.2_0x7f2003d4" />
+                    </com.facebook.resources.ui.FbFrameLayout>
+                    <com.facebook.resources.ui.FbFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b0c1d" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <include layout="@invalid20/layout.2_0x7f2003d3" />
+                    </com.facebook.resources.ui.FbFrameLayout>
+                    <ViewStub android:id="@id/id_0x7f0b0c45" android:layout="@invalid20/layout.2_0x7f2003a2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a000e" />
+                </com.facebook.resources.ui.FbFrameLayout>
+                <com.facebook.resources.ui.FbFrameLayout android:id="@id/id_0x7f0b0b11" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <com.facebook.messaging.montage.viewer.swipeablemediapicker.MontageViewerSwipeableMediaPickerView android:id="@id/id_0x7f0b06c7" android:layout_width="match_parent" android:layout_height="match_parent" />
+                </com.facebook.resources.ui.FbFrameLayout>
+            </LinearLayout>
+        </com.facebook.resources.ui.FbFrameLayout>
+    </com.facebook.messaging.montage.viewer.controlsoverlay.MontageViewerControlsContainer>
+</com.facebook.widget.CustomFrameLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/id_0x7f0b0e03" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/id_0x7f0b0e05" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a001e" android:contentDescription="@null" />
+    <com.facebookpay.widget.accessibility.AccessibleTextView android:gravity="center|top" android:id="@id/id_0x7f0b0e04" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@invalid1A/dimen.2_0x7f1a000e" android:paddingEnd="@invalid1A/dimen.2_0x7f1a000e" />
+</LinearLayout>

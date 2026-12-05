@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="one">অনুগ্রহ করে কমপক্ষে %1$d টি অক্ষর টাইপ করুন।</item>
+        <item quantity="other">অনুগ্রহ করে কমপক্ষে %1$dটি অক্ষর টাইপ করুন।</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">%1$dটি কথোপকথন</item>
+    </plurals>
+</resources>

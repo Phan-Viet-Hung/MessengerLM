@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout android:background="#e1e1e1" android:layout_width="@invalid1A/dimen.2_0x7f1a0031" android:layout_height="@invalid1A/dimen.2_0x7f1a0031" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/id_0x7f0b0f11" android:layout_width="@invalid1A/dimen.2_0x7f1a0029" android:layout_height="@invalid1A/dimen.2_0x7f1a0029" android:layout_margin="18.0dp" android:layout_centerInParent="true" />
+    <com.facebook.resources.ui.FbTextView android:textSize="14.0dp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center" android:id="@id/id_0x7f0b01d6" android:background="@invalid1C/shortcut_badge_background" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginLeft="58.0dp" android:layout_marginTop="26.0dp" android:layout_alignParentTop="true" android:layout_marginStart="58.0dp" />
+</com.facebook.ui.compat.fbrelativelayout.FbRelativeLayout>

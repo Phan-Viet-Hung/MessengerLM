@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">សូម​វាយ​បញ្ចូល​យ៉ាង​ហោចណាស់ %1$d តួអក្សរ។</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">ការ​សន្ទនា %1$d</item>
+    </plurals>
+</resources>

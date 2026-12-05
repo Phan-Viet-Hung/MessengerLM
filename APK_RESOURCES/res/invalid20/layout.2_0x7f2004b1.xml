@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.messaging.threadview.messagelist.item.video.topgradient.ThreadViewVideoTopGradientTint android:id="@id/id_0x7f0b0d93" android:layout_width="match_parent" android:layout_height="match_parent" android:adjustViewBounds="true" />
+</merge>

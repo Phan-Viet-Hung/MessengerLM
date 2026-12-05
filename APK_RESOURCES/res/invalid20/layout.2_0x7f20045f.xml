@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomLinearLayout android:orientation="vertical" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ViewStub android:id="@id/id_0x7f0b0324" android:layout="@invalid20/layout.2_0x7f2000d3" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ViewStub android:id="@id/id_0x7f0b0f64" android:layout="@invalid20/layout.2_0x7f20056b" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.facebook.resources.ui.FbFrameLayout android:clickable="true" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b0487" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.facebook.messaging.composer.OneLineComposerView android:id="@id/id_0x7f0b047b" android:background="@invalid1C/orca_composer_background_neue" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f04083d="id_0x7f0b0de0" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <ViewStub android:id="@id/id_0x7f0b0281" android:layout="@invalid20/layout.2_0x7f200450" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ViewStub android:id="@id/id_0x7f0b0eb6" android:layout="@invalid20/layout.2_0x7f200497" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.facebook.resources.ui.FbFrameLayout>
+</com.facebook.widget.CustomLinearLayout>

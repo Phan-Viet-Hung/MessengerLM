@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="plurals_0x7f120026">
+        <item quantity="other">Vui lòng nhập tối thiểu %1$d ký tự.</item>
+    </plurals>
+    <plurals name="plurals_0x7f120037">
+        <item quantity="other">%1$d cuộc trò chuyện</item>
+    </plurals>
+</resources>

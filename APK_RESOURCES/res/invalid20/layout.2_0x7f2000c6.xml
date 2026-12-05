@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.browser.lite.chrome.widgets.progressbar.BrowserLiteProgressBar android:layout_gravity="top" android:id="@id/id_0x7f0b0f19" android:layout_width="match_parent" android:layout_height="@invalid1A/dimen.2_0x7f1a0008" android:max="100" android:indeterminate="false" android:indeterminateOnly="false" android:progressDrawable="@invalid1C/browser_progress_bar"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

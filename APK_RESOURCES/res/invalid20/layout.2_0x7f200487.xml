@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.facebook.widget.listview.BetterListView android:scrollbarStyle="outsideOverlay" android:id="@id/id_0x7f0b07f6" android:fadingEdge="none" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@invalid1C/transparent_drawable" android:overScrollMode="never" style="?attr_0x7f040255" />
+    <com.facebook.widget.listview.EmptyListViewItem android:id="@id/id_0x7f0b07f7" android:layout_width="match_parent" android:layout_height="match_parent" style="?attr_0x7f04024e" />
+</merge>

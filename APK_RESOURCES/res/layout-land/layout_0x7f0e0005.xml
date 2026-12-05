@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b13cc" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/id_0x7f0b028f" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040833="id_0x7f0b0de0" app:attr_0x7f040837="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" style="?attr_0x7f0403ce">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040833="id_0x7f0b0de0" app:attr_0x7f040837="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0">
+            <ImageView android:layout_gravity="center_horizontal" android:id="@id/id_0x7f0b0291" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?attr_0x7f0403cd" />
+            <com.facebookpay.widget.navibar.NavigationBar android:id="@id/id_0x7f0b0294" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <FrameLayout android:id="@id/id_0x7f0b04d0" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <ProgressBar android:layout_gravity="center" android:id="@id/id_0x7f0b11c9" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" app:attr_0x7f04081f="id_0x7f0b0de0" app:attr_0x7f040825="id_0x7f0b0de0" app:attr_0x7f040839="id_0x7f0b0de0" app:attr_0x7f04083d="id_0x7f0b0de0" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

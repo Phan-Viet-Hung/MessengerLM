@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?android:selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/id_0x7f0b0300" android:layout="@invalid20/layout.2_0x7f200363" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0056" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b02ff" android:paddingTop="@invalid1A/dimen.2_0x7f1a0005" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

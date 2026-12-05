@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.widget.CustomFrameLayout android:orientation="vertical" android:id="@id/id_0x7f0b1293" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.facebook.litho.LithoView android:id="@id/id_0x7f0b1298" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/id_0x7f0b0e84" android:paddingBottom="@invalid1A/dimen.2_0x7f1a0010" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ViewStub android:id="@id/id_0x7f0b1299" android:layout="@invalid20/layout.2_0x7f20063d" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.facebook.fbui.widget.text.ImageWithTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:gravity="center" android:id="@id/id_0x7f0b1297" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" android:drawablePadding="@invalid1A/dimen.2_0x7f1a0005" fb:attr_0x7f0402f7="id_0x7f0b139e" />
+        <com.facebook.fbui.widget.text.ImageWithTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:gravity="center" android:id="@id/id_0x7f0b1283" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" android:drawablePadding="@invalid1A/dimen.2_0x7f1a0005" fb:attr_0x7f0402f3="@invalid1D/media_error_icon" fb:attr_0x7f0402f7="id_0x7f0b139e" />
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:gravity="center" android:id="@id/id_0x7f0b1296" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@null" />
+    </LinearLayout>
+    <com.facebook.litho.LithoView android:layout_gravity="bottom" android:id="@id/id_0x7f0b1282" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</com.facebook.widget.CustomFrameLayout>

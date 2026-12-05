@@ -1,0 +1,7 @@
+MessengerLM Studio v1.0.0 by LoveMeizu · @meizulovers
+
+This is a modified build of HushMessenger v0.31.0 (5e0967822257c71e608cb333a53afe47109dab30).
+HushMessenger copyright and required user notices are in NOTICE, and the GPLv3 is in LICENSE.
+The Studio optics and tab renderer are adapted from the supplied Liquid Glass V6 code and
+reference Kyant0/AndroidLiquidGlass (kmp eb4a0ea2e17542ea28c2e71088f7dd9acf77aad5), Apache-2.0.
+The source archive covers the extension and build scripts. The stock Messenger APK is separate.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.resources.ui.FbLinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <com.facebook.resources.ui.FbView android:layout_gravity="center" android:id="@id/id_0x7f0b08a7" android:background="@invalid1C/handlebar" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginTop="8.0dp" />
+    <androidx.fragment.app.FragmentContainerView android:id="@id/id_0x7f0b07e5" android:layout_width="match_parent" android:layout_height="wrap_content" android:color="@android:color/transparent" />
+</com.facebook.resources.ui.FbLinearLayout>

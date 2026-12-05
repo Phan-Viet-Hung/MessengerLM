@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@invalid19/color.2_0x7f1900ca" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:fb="http://schemas.android.com/apk/res-auto">
+    <View android:background="@invalid19/color.2_0x7f1900e5" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <LinearLayout android:orientation="horizontal" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dp" android:layout_marginRight="12.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp">
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0615" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="10.0dp" android:layout_marginEnd="10.0dp" />
+        <com.facebook.drawee.fbpipeline.FbLegacyVitoView android:gravity="center_vertical" android:layout_gravity="left|center" android:id="@id/id_0x7f0b0949" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginRight="10.0dp" android:layout_marginEnd="10.0dp" fb:attr_0x7f04004a="id_0x7f0b03b4" fb:attr_0x7f040aec="@invalid1D/fbui_progress_spinner" />
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0017" android:textStyle="bold" android:textColor="@invalid19/color.2_0x7f1901f8" android:ellipsize="end" android:gravity="top" android:id="@id/id_0x7f0b1366" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" />
+            <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a002f" android:textColor="@invalid19/color.2_0x7f1901f8" android:ellipsize="end" android:gravity="bottom" android:id="@id/id_0x7f0b04cc" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="3" />
+        </LinearLayout>
+        <com.facebook.resources.ui.FbTextView android:textSize="@invalid1A/dimen.2_0x7f1a0032" android:textStyle="bold" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/id_0x7f0b0ef9" android:layout_width="wrap_content" android:layout_height="48.0sp" android:layout_marginLeft="14.0dp" android:layout_marginRight="4.0dp" android:maxWidth="140.0dp" android:singleLine="true" android:layout_marginStart="14.0dp" android:layout_marginEnd="4.0dp" />
+    </LinearLayout>
+</LinearLayout>

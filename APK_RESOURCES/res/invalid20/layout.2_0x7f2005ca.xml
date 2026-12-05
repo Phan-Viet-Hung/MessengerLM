@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/id_0x7f0b10e7" android:paddingTop="@invalid1A/dimen.2_0x7f1a0047" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:id="@id/id_0x7f0b10e8" android:paddingTop="@invalid1A/dimen.2_0x7f1a0047" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:id="@id/id_0x7f0b10e5" android:paddingTop="@invalid1A/dimen.2_0x7f1a0004" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <Button android:textColor="@invalid1C/security_popup_button_text" android:gravity="center" android:id="@id/id_0x7f0b10e6" android:background="@invalid1C/security_popup_button" android:paddingLeft="@invalid1A/dimen.2_0x7f1a0005" android:paddingRight="@invalid1A/dimen.2_0x7f1a0005" android:layout_width="wrap_content" android:layout_height="@invalid1A/dimen.2_0x7f1a0020" android:layout_marginTop="@invalid1A/dimen.2_0x7f1a001b" android:layout_marginBottom="@invalid1A/dimen.2_0x7f1a0047" android:text="@string/string_0x7f1401ce" />
+</LinearLayout>
