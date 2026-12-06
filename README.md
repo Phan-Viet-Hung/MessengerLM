@@ -14,13 +14,16 @@ This repo publishes **all local reverse-engineering output** originally in `Mess
 - **`MODMENU_HushMessenger/`** — reports, class index, feature/patch catalogs, upstream zip, decompiled subset, licenses
 - **`APK_RESOURCES/`** — apktool-decoded resources, assets, native libs and manifest
 
-## Known issue: push notifications
+## Push notifications
 
-This APK is a **renamed clone** (`com.messenger.lovemeizu`, base `com.facebook.orca`). HushMessenger
-documents that push notifications may not reach a clone, and Meta push registration is tied to the
-original package name, which no Android permission can change. See
-[`FIXES/NOTIFICATIONS/README.md`](FIXES/NOTIFICATIONS/README.md) for the code evidence, the working
-fixes (use the official app or a non-renamed build) and `check_thong_bao.sh` / `fix_thong_bao.sh`
-for ADB diagnostics.
+The original attached APK is a **renamed clone** (`com.messenger.lovemeizu`, base `com.facebook.orca`).
+HushMessenger documents that push notifications may not reach a clone, and Meta push registration is
+tied to the original package name, which no Android permission can change.
+
+A fixed, **non-renamed** build (`com.facebook.orca`, same mods, re-signed) is published in
+[Releases](https://github.com/Phan-Viet-Hung/MessengerLM/releases/tag/v1.0.0-noclone). See
+[`FIXES/NOTIFICATIONS/`](FIXES/NOTIFICATIONS/README.md) for the analysis, code evidence, install
+steps and the ADB scripts (`check_thong_bao.sh` / `fix_thong_bao.sh`). The signing key is stored in
+`FIXES/NOTIFICATIONS/SIGNING/` so future builds can update the app in place.
 
 Copyright: original Messenger app is (c) Meta; HushMessenger and added mods retain original licenses. Nothing here is relicensed.

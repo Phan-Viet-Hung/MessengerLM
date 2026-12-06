@@ -2,6 +2,14 @@
 
 Áp dụng cho APK `messengerlmv100modmenu.apk` (MessengerLM, package `com.messenger.lovemeizu`).
 
+## Bản build đã sửa sẵn (khuyến nghị)
+
+Đã build sẵn bản **không đổi tên package** (`com.facebook.orca`, giữ nguyên mod, ký lại):
+
+- Tải: <https://github.com/Phan-Viet-Hung/MessengerLM/releases/tag/v1.0.0-noclone>
+- Chi tiết + cách cài: [`NONCLONE_BUILD.md`](NONCLONE_BUILD.md)
+- Bắt buộc **gỡ Messenger gốc** trước khi cài (cùng package, khác chữ ký).
+
 ## Kết luận ngắn
 
 Đây **không phải lỗi quyền, autostart hay pin**. APK này là một **bản clone đã đổi tên package**.

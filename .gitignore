@@ -8,5 +8,7 @@
 id_rsa
 id_ed25519
 *.gpg
+# Ngoai le: khoa ky ban mod khong-clone (repo private, can de update)
+!FIXES/NOTIFICATIONS/SIGNING/messengerlm-noclone.jks
 # Local VCS
 .git
