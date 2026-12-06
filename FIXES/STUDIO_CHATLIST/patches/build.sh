@@ -34,17 +34,19 @@ java -cp "$D8_JAR" com.android.tools.r8.D8 --min-api 28 --lib "$ANDROID_JAR" \
 cp "$WORK/dex18/classes.dex" "$WORK/stage/classes18.dex"
 
 # Decode only the host dex files we patch. Original APK is read, never written.
-unzip -o -q "$SRC_APK" 'classes17.dex' 'classes6.dex' -d "$WORK/orig_dex"
+unzip -o -q "$SRC_APK" 'classes17.dex' 'classes6.dex' 'classes10.dex' -d "$WORK/orig_dex"
 java -Xmx4g -cp "$CP" DexTool dis "$WORK/orig_dex/classes17.dex" "$WORK/dis/classes17"
 java -Xmx4g -cp "$CP" DexTool dis "$WORK/orig_dex/classes6.dex" "$WORK/dis/classes6"
+java -Xmx4g -cp "$CP" DexTool dis "$WORK/orig_dex/classes10.dex" "$WORK/dis/classes10"
 ( cd "$WORK" && python3 "$HERE/apply_patches.py" )
 java -Xmx5g -cp "$CP" DexTool asm "$WORK/dis/classes17" "$WORK/out_dex/classes17.dex" 23
 java -Xmx5g -cp "$CP" DexTool asm "$WORK/dis/classes6" "$WORK/out_dex/classes6.dex" 23
-cp "$WORK/out_dex/classes17.dex" "$WORK/out_dex/classes6.dex" "$WORK/stage/"
+java -Xmx5g -cp "$CP" DexTool asm "$WORK/dis/classes10" "$WORK/out_dex/classes10.dex" 23
+cp "$WORK/out_dex/classes17.dex" "$WORK/out_dex/classes6.dex" "$WORK/out_dex/classes10.dex" "$WORK/stage/"
 
 # New output; SRC_APK is copied, never modified in place.
 cp "$SRC_APK" "$WORK/apk/studio-chatlist-unsigned.apk"
-( cd "$WORK/stage" && zip -X -9 "$WORK/apk/studio-chatlist-unsigned.apk" classes17.dex classes6.dex classes18.dex >/dev/null )
+( cd "$WORK/stage" && zip -X -9 "$WORK/apk/studio-chatlist-unsigned.apk" classes17.dex classes6.dex classes10.dex classes18.dex >/dev/null )
 zipalign -p -f 4 "$WORK/apk/studio-chatlist-unsigned.apk" "$WORK/apk/studio-chatlist-aligned.apk"
 apksigner sign --ks "$KEYSTORE" --ks-pass pass:messengerlm --key-pass pass:messengerlm \
   --ks-key-alias messengerlm --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \

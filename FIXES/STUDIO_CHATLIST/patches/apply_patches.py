@@ -33,6 +33,18 @@ def main():
           '    invoke-static {p0, v1}, Lapp/hushmessenger/extension/ErrorLog;->addSection(Lapp/hushmessenger/extension/SettingsActivity;Landroid/widget/LinearLayout;)V\n\n'
           '    invoke-direct {p0, v2}, Lapp/hushmessenger/extension/SettingsActivity;->placeRestartBar(Landroid/widget/LinearLayout;)V\n')
 
+    # Litho/X.4w3 SwipeRefreshLayout can have no X.1j6 background in X.4w3.A0A.
+    # A07 calls A0A.getBackground().setAlpha(255); null-check instead of NPE.
+    patch('dis/classes10/X/4w3.smali',
+          '    invoke-virtual {v3}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;\n\n'
+          '    move-result-object v0\n\n'
+          '    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V\n',
+          '    invoke-virtual {v3}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;\n\n'
+          '    move-result-object v0\n\n'
+          '    if-eqz v0, :cond_x4w3_no_background\n\n'
+          '    invoke-virtual {v0, v1}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V\n\n'
+          '    :cond_x4w3_no_background\n')
+
     # Chat-list home root: after TabSwipe wraps, apply chat-list background/glass.
     patch('dis/classes17/app/hushmessenger/extension/TabSwipe.smali',
           '    invoke-static {p0, p1, v0}, Lapp/hushmessenger/extension/TabSwipe;->wrap(Landroid/view/View;Ljava/lang/Object;Ljava/lang/String;)Landroid/view/View;\n\n'

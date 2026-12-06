@@ -54,6 +54,7 @@ Each slider has a per-slider restore-default button; `Restore glass defaults` re
 
 ### Litho/X.4w3 NPE guard
 - `InboxLook.clearOpaque` no longer clears `ImageView` backgrounds. `X.1SD` extends `X.4w3` (SwipeRefreshLayout); `X.4w3.setEnabled(false)` → `X.4w3.A07()` calls `A0A.getBackground().setAlpha(255)` on `X.1j6`. Clearing `X.1j6` `ShapeDrawable` caused `NullPointerException`.
+- `X.4w3.A07` also null-checks `A0A.getBackground()` before `Drawable.setAlpha(255)`, so an absent background cannot crash Litho.
 
 ## Sources
 - `src/app/hushmessenger/extension/FacebookAppSwitch.java`
