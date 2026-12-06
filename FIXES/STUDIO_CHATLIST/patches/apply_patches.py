@@ -24,6 +24,15 @@ def main():
           '    invoke-static {p0, p1}, Lapp/hushmessenger/extension/ChatVaultStudio;->addSection(Lapp/hushmessenger/extension/SettingsActivity;Landroid/widget/LinearLayout;)V\n\n'
           '    invoke-static {p0, p1}, Lapp/hushmessenger/extension/InboxLook;->addStudioSection(Lapp/hushmessenger/extension/SettingsActivity;Landroid/widget/LinearLayout;)V\n')
 
+    # Info page: native error log + share/copy/clear.
+    patch('dis/classes17/app/hushmessenger/extension/SettingsActivity.smali',
+          '    invoke-virtual {v1, v6, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V\n\n'
+          '    invoke-direct {p0, v2}, Lapp/hushmessenger/extension/SettingsActivity;->placeRestartBar(Landroid/widget/LinearLayout;)V\n',
+          '    invoke-virtual {v1, v6, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V\n\n'
+          '    iget-object v1, p0, Lapp/hushmessenger/extension/SettingsActivity;->appContent:Landroid/widget/LinearLayout;\n\n'
+          '    invoke-static {p0, v1}, Lapp/hushmessenger/extension/ErrorLog;->addSection(Lapp/hushmessenger/extension/SettingsActivity;Landroid/widget/LinearLayout;)V\n\n'
+          '    invoke-direct {p0, v2}, Lapp/hushmessenger/extension/SettingsActivity;->placeRestartBar(Landroid/widget/LinearLayout;)V\n')
+
     # Chat-list home root: after TabSwipe wraps, apply chat-list background/glass.
     patch('dis/classes17/app/hushmessenger/extension/TabSwipe.smali',
           '    invoke-static {p0, p1, v0}, Lapp/hushmessenger/extension/TabSwipe;->wrap(Landroid/view/View;Ljava/lang/Object;Ljava/lang/String;)Landroid/view/View;\n\n'

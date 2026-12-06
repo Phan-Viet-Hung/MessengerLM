@@ -50,6 +50,7 @@ public final class ChatVaultStudio {
                     try {
                         ChatVault.open();
                     } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
                     }
                 }
             });
@@ -60,6 +61,7 @@ public final class ChatVaultStudio {
                         ChatVault.lock();
                         status.setText(statusText(vietnamese));
                     } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
                     }
                 }
             });
@@ -85,6 +87,7 @@ public final class ChatVaultStudio {
                     try {
                         ChatVault.setPanic(isChecked);
                     } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
                     }
                 }
             });
@@ -123,6 +126,7 @@ public final class ChatVaultStudio {
                             try {
                                 ChatVault.removeFromVault(key);
                             } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
                             }
                             section.removeView(row);
                         }
@@ -136,6 +140,7 @@ public final class ChatVaultStudio {
                     ? "Nhấn giữ một chat để chuyển vào/ra khỏi kho hoặc bật ẩn khẩn cấp."
                     : "Long-press a chat to move it in/out of the vault or toggle panic hide.", false), 10);
         } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
             // Never break MessengerLM Studio if the vault store cannot be read.
         }
     }
@@ -148,6 +153,7 @@ public final class ChatVaultStudio {
             return vietnamese ? "Đã khóa. Chat trong kho bị ẩn khỏi danh sách, tìm kiếm và thông báo."
                     : "Locked. Vaulted chats are hidden from list, search and notifications.";
         } catch (Throwable ignored) {
+                ErrorLog.record("ChatVaultStudio", ignored);
             return vietnamese ? "Không đọc được trạng thái kho." : "Couldn't read vault status.";
         }
     }

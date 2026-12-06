@@ -51,6 +51,7 @@ public final class FacebookAppSwitch {
                 return true;
             }
         } catch (Throwable ignored) {
+            ErrorLog.record("FacebookAppSwitch.open", ignored);
         }
         return false;
     }
@@ -62,6 +63,7 @@ public final class FacebookAppSwitch {
             }
             return !pm.queryIntentActivities(intent, 0).isEmpty();
         } catch (Throwable ignored) {
+            ErrorLog.record("FacebookAppSwitch.hasTarget", ignored);
             return false;
         }
     }

@@ -152,6 +152,7 @@ public final class InboxLook {
             apply(frame);
             return frame;
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.attach", ignored);
             return view;
         }
     }
@@ -230,6 +231,7 @@ public final class InboxLook {
                 }
             }
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.apply", ignored);
         }
     }
 
@@ -300,6 +302,7 @@ public final class InboxLook {
             }
             return BitmapFactory.decodeFile(file.getAbsolutePath());
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.decodeFile", ignored);
             return null;
         }
     }
@@ -406,6 +409,7 @@ public final class InboxLook {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivityForResult(intent, requestCode);
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.startPick", ignored);
         }
     }
 
@@ -432,6 +436,7 @@ public final class InboxLook {
                 }
             }
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.pictureResult", ignored);
         }
         return true;
     }
@@ -457,6 +462,7 @@ public final class InboxLook {
             }
             return target.isFile() && target.length() > 0;
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.copyUri", ignored);
             return false;
         } finally {
             try {
@@ -731,6 +737,7 @@ public final class InboxLook {
             });
             ui.add(section, resetAll, 6);
         } catch (Throwable ignored) {
+            ErrorLog.record("InboxLook.addStudioSection", ignored);
         }
     }
 

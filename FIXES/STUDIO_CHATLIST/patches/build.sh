@@ -48,6 +48,6 @@ cp "$SRC_APK" "$WORK/apk/studio-chatlist-unsigned.apk"
 zipalign -p -f 4 "$WORK/apk/studio-chatlist-unsigned.apk" "$WORK/apk/studio-chatlist-aligned.apk"
 apksigner sign --ks "$KEYSTORE" --ks-pass pass:messengerlm --key-pass pass:messengerlm \
   --ks-key-alias messengerlm --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
-  --out "$WORK/apk/MessengerLM-1.0.0-studio-chatlist-arm64-v8a.apk" \
+  --out "$WORK/apk/MessengerLM-1.0.0-studio-chatlist-log-arm64-v8a.apk" \
   "$WORK/apk/studio-chatlist-aligned.apk"
-apksigner verify --verbose --print-certs "$WORK/apk/MessengerLM-1.0.0-studio-chatlist-arm64-v8a.apk"
+apksigner verify --verbose --print-certs "$WORK/apk/MessengerLM-1.0.0-studio-chatlist-log-arm64-v8a.apk"

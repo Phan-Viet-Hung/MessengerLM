@@ -339,6 +339,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.topMargin = this.ui.dp(10);
         this.appContent.addView(this.setupCard, 1, layoutParams);
+        ErrorLog.addSection(this, this.appContent);
         placeRestartBar(linearLayout);
         paintNewSections();
         this.search.setText(bundle != null ? bundle.getString("query", "") : "");

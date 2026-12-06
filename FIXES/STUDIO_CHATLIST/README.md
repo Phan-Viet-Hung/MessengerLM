@@ -44,8 +44,17 @@ Each slider has a per-slider restore-default button; `Restore glass defaults` re
 - Falls back to `PackageManager.getLaunchIntentForPackage("com.facebook.katana")`; if no Facebook app, falls back to original Messenger IAB `IabStrategy`.
 - `com.facebook.katana` is already in manifest `<queries>` in vault build.
 
+### Error log in MessengerLM Studio Info
+- `ErrorLog.java` adds a native section `Error log` / `Nhật ký lỗi` on `SettingsActivity` `appContent`, in **Info / `Thông tin` (`app`)** tab.
+- Records swallowed `Throwable`s from `ChatVaultStudio`, `InboxLook`, `ChatVault`, `FacebookAppSwitch`, plus uncaught `Thread.UncaughtExceptionHandler`, to `files/messengerlm-errors.log`.
+- Mirrors `android.util.Log.e("MessengerLM", ...)`. `adb logcat -s MessengerLM`.
+- Native buttons `View log`, `Copy`, `Share`, `Clear`, `Record test entry`. `Share` sends `ACTION_SEND text/plain` with package/version/Android/device + log.
+- Best-effort `redact` for `password`, `token`, `oauth`, `api_key`, `secret`, `keystore`, `gho_`, `ghp_`, `github_pat_`. Review before sending; no `adb bugreport` by default.
+- `ChatVault.init` calls `ErrorLog.attach`; `ErrorLog.addSection` calls `attach`.
+
 ## Sources
 - `src/app/hushmessenger/extension/FacebookAppSwitch.java`
+- `src/app/hushmessenger/extension/ErrorLog.java`
 - `src/app/hushmessenger/extension/ChatVaultStudio.java`
 - `src/app/hushmessenger/extension/InboxLook.java`
 - `FIXES/VAULT_PANIC/src/app/hushmessenger/extension/ChatVault.java` (public API additions)
@@ -65,7 +74,7 @@ WORK=studio-chatlist-build \
 bash FIXES/STUDIO_CHATLIST/patches/build.sh
 ```
 
-Output `studio-chatlist-build/apk/MessengerLM-1.0.0-studio-chatlist-arm64-v8a.apk`. `zipalign -p -f 4`, `apksigner sign --v2 --v3`, `apksigner verify`. Signed `CN=MessengerLM Non-Clone`; not renamed `com.facebook.orca`.
+Output `studio-chatlist-build/apk/MessengerLM-1.0.0-studio-chatlist-log-arm64-v8a.apk`. `zipalign -p -f 4`, `apksigner sign --v2 --v3`, `apksigner verify`. Signed `CN=MessengerLM Non-Clone`; not renamed `com.facebook.orca`.
 
 ## Verification (this session)
 - `javac` source 8 + `d8 --min-api 28`.

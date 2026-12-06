@@ -140,6 +140,7 @@ public final class ChatVault {
             return;
         }
         app = application;
+        ErrorLog.attach(application);
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
