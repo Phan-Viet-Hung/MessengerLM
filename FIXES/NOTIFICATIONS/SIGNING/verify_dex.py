@@ -6,7 +6,7 @@ import sys
 import zlib
 from pathlib import Path
 
-CLONE = b'com.messenger.lovemeizu'
+MARKER = b'lovemeizu'
 
 
 def uleb(b, o):
@@ -73,7 +73,7 @@ def check(orig_path, new_path):
     assert n[12:32] == hashlib.sha1(n[32:]).digest(), (name, 'sha1')
     assert struct.unpack_from('<I', n, 8)[0] == zlib.adler32(n[12:]) & 0xFFFFFFFF, (name, 'adler')
     ss = raw_strings(n)
-    assert all(CLONE not in s for s in ss), (name, 'clone string left')
+    assert all(MARKER not in s for s in ss), (name, 'rename artifact left')
     ks = [sort_key(s) for s in ss]
     assert all(ks[i] < ks[i + 1] for i in range(len(ks) - 1)), (name, 'string ids not sorted')
     oc = class_descriptors(o)
@@ -91,5 +91,7 @@ def check(orig_path, new_path):
 if __name__ == '__main__':
     src = Path(sys.argv[1])
     dst = Path(sys.argv[2])
-    for nm in ['classes.dex', 'classes2.dex', 'classes10.dex', 'classes14.dex', 'classes15.dex']:
+    names = ['classes.dex', 'classes2.dex', 'classes3.dex', 'classes5.dex', 'classes10.dex',
+             'classes12.dex', 'classes13.dex', 'classes14.dex', 'classes15.dex']
+    for nm in names:
         check(src / nm, dst / nm)

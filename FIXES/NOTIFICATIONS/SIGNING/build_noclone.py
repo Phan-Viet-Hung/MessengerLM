@@ -3,8 +3,7 @@
 
 Reverts the package rename `com.messenger.lovemeizu` -> `com.facebook.orca` in:
   * AndroidManifest.xml (binary AXML string pool)
-  * every classes*.dex (a rebuilt DEX from NEWDEX_DIR when available, else an
-    in-place string rewrite with recomputed checksums)
+  * every classes*.dex (in-place string data, checksums recomputed)
 
 Class names never carried the clone package (Hush keeps DEX class names), so a
 plain substring replace restores exactly the stock identity.
@@ -17,8 +16,20 @@ import sys
 import zipfile
 import zlib
 
-CLONE = b'com.messenger.lovemeizu'
-ORIG = b'com.facebook.orca'
+# The mod carries two rename artifacts:
+#   com.messenger.lovemeizu  the clone's own identity -> stock package
+#   com.facebook.lovemeizu   the modder's custom Facebook hand-off package -> stock literals
+# The manifest's self-query goes back to Messenger; the added query that kept the
+# custom Facebook hand-off package visible goes back to the stock Facebook app.
+AXML_MAP = [
+    (b'com.messenger.lovemeizu', b'com.facebook.orca'),
+    (b'com.facebook.lovemeizu', b'com.facebook.katana'),
+]
+# In DEX, com.facebook.lovemeizu came from FacebookHandOff rewriting com.facebook.katana.
+DEX_MAP = [
+    (b'com.messenger.lovemeizu', b'com.facebook.orca'),
+    (b'com.facebook.lovemeizu', b'com.facebook.katana'),
+]
 SRC = os.environ.get('SRC_APK')
 DST = os.environ.get('DST_APK')
 
@@ -78,7 +89,7 @@ def patch_axml(src, mapping):
     changed = 0
     for off in offs:
         s = axml_decode(b, o + strings_start + off, utf8)
-        for old, new in mapping.items():
+        for old, new in mapping:
             if old in s:
                 s = s.replace(old, new)
                 changed += 1
@@ -147,12 +158,15 @@ def patch_dex(src, name):
         n, raw, raw_start, term = read_mutf8_item(b, off)
         if off in patched:
             continue
-        if CLONE not in raw:
+        new_raw = raw
+        for old, new in DEX_MAP:
+            if old in new_raw:
+                new_raw = new_raw.replace(old, new)
+        if new_raw == raw:
             continue
         if any(c >= 0x80 for c in raw):
             print('  SKIP non-ASCII string in %s at %d' % (name, off))
             continue
-        new_raw = raw.replace(CLONE, ORIG)
         if len(new_raw) > len(raw):
             raise SystemExit('replacement longer than original: ' + raw.decode())
         new_n = len(new_raw)  # ASCII: UTF-16 units == bytes
@@ -204,7 +218,7 @@ def main():
         data = src.read(info.filename)
         if info.filename == 'AndroidManifest.xml':
             print('AndroidManifest.xml')
-            data = patch_axml(data, {'com.messenger.lovemeizu': 'com.facebook.orca'})
+            data = patch_axml(data, [(a.decode(), b.decode()) for a, b in AXML_MAP])
         elif info.filename.startswith('classes') and info.filename.endswith('.dex'):
             nd = os.path.join(os.environ.get('NEWDEX_DIR', '/nonexistent'), info.filename)
             if os.path.exists(nd):

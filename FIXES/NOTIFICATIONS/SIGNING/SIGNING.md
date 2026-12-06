@@ -47,7 +47,7 @@ tính năng.
 
 **Quan trọng — thứ tự `string_ids`:** DEX bắt buộc bảng `string_ids` sắp xếp tăng dần.
 Thay chuỗi dài bằng chuỗi ngắn ngay tại chỗ sẽ làm sai thứ tự và có thể khiến ART từ chối
-cả file. Vì vậy 5 dex có tên clone phải được **build lại** bằng baksmali/smali
+cả file. Vì vậy mọi dex có chuỗi `lovemeizu` phải được **build lại** bằng baksmali/smali
 (`rebuild_dex.sh` + `DexTool.java`), rồi truyền thư mục `newdex/` qua `NEWDEX_DIR`:
 
 ```bash
@@ -59,4 +59,4 @@ python3 verify_dex.py "$SRC_ALL_DEX" newdex   # checksum + sorted + class parity
 ```
 
 `verify_dex.py` là chốt chặn: mọi dex phải qua kiểm tra checksum, `string_ids` đã sắp xếp,
-không còn `com.messenger.lovemeizu`, và số class/method khớp bản gốc.
+không còn chuỗi `lovemeizu` nào, và số class/method khớp bản gốc.

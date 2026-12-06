@@ -10,8 +10,8 @@ Tệp APK nằm trong **GitHub Releases** của repo này (không nằm trong gi
 
 - Release: <https://github.com/Phan-Viet-Hung/MessengerLM/releases/tag/v1.0.0-noclone>
 - Tệp: `MessengerLM-1.0.0-noclone-arm64-v8a.apk`
-- Kích thước: 106.810.886 bytes (101,9 MiB)
-- SHA-256: `2f56bcf7282672d5cb2478656d6540c29f0304b8056d3d1d4a3241f04a17348d`
+- Kích thước: 106.827.270 bytes (101,9 MiB)
+- SHA-256: `7e7cfe4615f60b89ad9796d03aecc05f95e9743d155e2816d96b961dc7936774`
 
 ## Vì sao bản này có thông báo
 
@@ -32,18 +32,36 @@ không chặn FBNS. Đây chính là cơ chế HushMessenger dùng cho bản mod
 
 Chỉ đảo ngược đúng phần đổi tên của bản clone, không sửa code tính năng:
 
-- `AndroidManifest.xml`: **43 chuỗi** chứa `com.messenger.lovemeizu` → `com.facebook.orca`
-  (package, authorities, permissions, taskAffinity, push category, queries, meta-data).
-- DEX: **7 chuỗi** trong 5 tệp dex:
-  - `classes.dex`: 2 authority provider
-  - `classes2.dex`: 1 authority provider
-  - `classes10.dex`: 1 (broadcast nội bộ)
-  - `classes14.dex`: 1 (intent click)
-  - `classes15.dex` (`CloneCompat`): attachment authority + push-dedup authority
-- 5 tệp dex trên được **build lại** bằng smali/baksmali (không chỉ ghi đè tại chỗ), vì
+Bản mod có **hai** dấu vết đổi tên, cả hai đều được đảo lại:
+
+1. `com.messenger.lovemeizu` — identity của bản clone (Hush `CloneInstallPatch`).
+2. `com.facebook.lovemeizu` — package "Facebook app" tuỳ chỉnh do modder đặt qua option
+   `cloneFacebookPackage`; Hush `FacebookHandOff` đã thay literal gốc `com.facebook.katana`
+   bằng nó ở các chỗ mở profile/share sang Facebook. Bản Messenger chính thức cùng phiên
+   bản dùng `com.facebook.katana` tại đúng các chỗ này (đã đối chiếu smali của
+   `X/QKo`, `X/RnP`... trên APK gốc 588.1.0.66.98).
+
+Thay đổi cụ thể:
+
+- `AndroidManifest.xml`: **44 chuỗi**
+  - 43 chuỗi `com.messenger.lovemeizu` → `com.facebook.orca` (package, authorities,
+    permissions, taskAffinity, push category, queries, meta-data).
+  - 1 chuỗi `<queries><package>` `com.facebook.lovemeizu` → `com.facebook.katana`
+    (entry được thêm để app thấy được package Facebook tuỳ chỉnh).
+- DEX: **14 chuỗi** trong **9 tệp** dex:
+  - 7 chuỗi `com.messenger.lovemeizu` (5 tệp):
+    - `classes.dex`: 2 authority provider
+    - `classes2.dex`: 1 authority provider
+    - `classes10.dex`: 1 (broadcast nội bộ)
+    - `classes14.dex`: 1 (intent click)
+    - `classes15.dex` (`CloneCompat`): attachment authority + push-dedup authority
+  - 7 chuỗi `com.facebook.lovemeizu` (7 tệp): `classes2`, `classes3`, `classes5`,
+    `classes10`, `classes12`, `classes13`, `classes14` → `com.facebook.katana`
+    (chỗ FacebookHandOff chuyển hướng profile/marketplace/share).
+- 9 tệp dex trên được **build lại** bằng smali/baksmali (không chỉ ghi đè tại chỗ), vì
   DEX bắt buộc `string_ids` phải sắp xếp tăng dần; thay chuỗi dài bằng chuỗi ngắn tại chỗ
-  sẽ làm sai thứ tự và ART có thể từ chối cả file. Build lại giữ nguyên 100% class/method
-  (đã đối chiếu: 14753/13491/12354/15168/13253 class, số method không đổi).
+  sẽ làm sai thứ tự và ART có thể từ chối cả file. Build lại giữ nguyên 100% class/method;
+  `verify_dex.py` đối chiếu tập class và số class/method với bản gốc.
 - Không đổi tên class nào (Hush giữ nguyên tên class DEX), nên không có rủi ro hỏng
   class definition.
 - Không đụng `resources.arsc`, `assets`, native libs (không chứa tên clone).
@@ -143,9 +161,9 @@ apksigner sign --ks messengerlm-noclone.jks --ks-pass pass:messengerlm \
 | Hạng mục | Kết quả |
 |---|---|
 | `aapt dump badging` | `package: com.facebook.orca`, versionCode 347617610 |
-| Tên clone còn lại (manifest, 17 dex, resources, assets, libs) | 0 |
+| Chuỗi `lovemeizu` còn lại (manifest, 17 dex, resources, assets, libs) | 0 |
 | Checksum/Adler32 cả 17 dex | OK |
-| `string_ids` sắp xếp đúng chuẩn (5 dex build lại) | OK, 0 vi phạm |
+| `string_ids` sắp xếp đúng chuẩn (9 dex build lại) | OK, 0 vi phạm |
 | Số class/method so với bản gốc | Không đổi |
 | `zipalign -c -p 4` | OK |
 | `apksigner verify` | Verifies (v3) |
