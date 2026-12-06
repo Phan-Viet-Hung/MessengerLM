@@ -564,6 +564,38 @@ public final class ChatVault {
         return key != null && entries().containsKey(key);
     }
 
+    /** Keys of vaulted chats, in insertion order, for the MessengerLM Studio section. */
+    public static synchronized List<String> vaultedKeys() {
+        return new ArrayList<String>(entries().keySet());
+    }
+
+    /** Display name stored for a vaulted chat key, or a safe fallback. */
+    public static synchronized String vaultName(String key) {
+        String name = key == null ? null : entries().get(key);
+        return name == null || name.isEmpty() ? "Hidden chat" : name;
+    }
+
+    /** Remove a chat from the vault and restore it to the inbox. */
+    public static synchronized void removeFromVault(String key) {
+        remove(key);
+        refreshInbox();
+    }
+
+    /** Lock the vault immediately. */
+    public static void lock() {
+        doLock();
+    }
+
+    /** Open the vault manager. MessengerLM Studio also renders a native vault list. */
+    public static void open() {
+        showUi();
+    }
+
+    /** Toggle panic hide without leaving MessengerLM Studio. */
+    public static void setPanic(boolean enabled) {
+        setPanicInternal(enabled);
+    }
+
     private static synchronized Map<String, String> entries() {
         long stamp = stamp();
         if (cache == null || stamp != cacheStamp) {
@@ -734,7 +766,7 @@ public final class ChatVault {
         return preferences != null && preferences.getBoolean(PREF_PANIC, false);
     }
 
-    private static void setPanic(boolean enabled) {
+    private static void setPanicInternal(boolean enabled) {
         SharedPreferences preferences = prefs();
         if (preferences != null) {
             preferences.edit().putBoolean(PREF_PANIC, enabled).apply();

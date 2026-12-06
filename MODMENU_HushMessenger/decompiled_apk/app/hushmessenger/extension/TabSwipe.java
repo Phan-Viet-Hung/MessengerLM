@@ -26,7 +26,7 @@ public final class TabSwipe {
     }
 
     public static View wrap(View view, Object obj) {
-        return wrap(view, obj, HostScreens.tabSwipeRoute());
+        return InboxLook.attach(wrap(view, obj, HostScreens.tabSwipeRoute()));
     }
 
     static View wrap(View view, Object obj, String str) {

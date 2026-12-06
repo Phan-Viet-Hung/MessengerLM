@@ -2746,6 +2746,9 @@ public final class SettingsActivity extends Activity {
     @Override // android.app.Activity
     protected void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);
+        if (InboxLook.pictureResult(this, i, i2, intent)) {
+            return;
+        }
         if (i == SAVE_MESSAGE_LOG) {
             this.messageLog.saveResult(i2, intent);
             return;
@@ -3250,6 +3253,8 @@ public final class SettingsActivity extends Activity {
         this.page = str;
         if ("style".equals(str) && !this.styleBuilt) {
             StudioAppearance.build(this, this.styleContent);
+            ChatVaultStudio.addSection(this, this.styleContent);
+            InboxLook.addStudioSection(this, this.styleContent);
             this.styleBuilt = true;
         }
         int i = 8;
