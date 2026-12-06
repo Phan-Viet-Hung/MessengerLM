@@ -123,7 +123,7 @@ Toàn bộ script nằm trong `FIXES/NOTIFICATIONS/SIGNING/`:
 
 | Tệp | Việc |
 |---|---|
-| `rebuild_dex.sh` | baksmali 5 dex có chứa tên clone → thay chuỗi → smali lại |
+| `rebuild_dex.sh` | baksmali 9 dex có chứa `lovemeizu` → thay chuỗi → smali lại |
 | `DexTool.java` | công cụ baksmali/smali dùng dexlib2 trong `apktool.jar` |
 | `build_noclone.py` | đảo tên package trong `AndroidManifest.xml`, ghép dex mới |
 | `verify_dex.py` | kiểm tra checksum + `string_ids` đã sắp xếp + số class/method |
