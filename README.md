@@ -26,4 +26,10 @@ A fixed, **non-renamed** build (`com.facebook.orca`, same mods, re-signed) is pu
 steps and the ADB scripts (`check_thong_bao.sh` / `fix_thong_bao.sh`). The signing key is stored in
 `FIXES/NOTIFICATIONS/SIGNING/` so future builds can update the app in place.
 
+A later build adds a PIN/biometric **chat vault** and flip-to-hide **panic hide** without
+adding manifest components: `classes18.dex` plus five hooks in the existing DEX files.
+See [`FIXES/VAULT_PANIC/`](FIXES/VAULT_PANIC/README.md) and the
+[`v1.0.0-vault`](https://github.com/Phan-Viet-Hung/MessengerLM/releases/tag/v1.0.0-vault)
+release.
+
 Copyright: original Messenger app is (c) Meta; HushMessenger and added mods retain original licenses. Nothing here is relicensed.
