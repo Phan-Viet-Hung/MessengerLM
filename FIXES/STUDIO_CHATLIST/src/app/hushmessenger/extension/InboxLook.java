@@ -347,6 +347,12 @@ public final class InboxLook {
         if (TAG_GLASS.equals(view.getTag()) || TAG_BACKGROUND.equals(view.getTag()) || view instanceof ChatGlassView) {
             return;
         }
+        // X.4w3.SwipeRefreshLayout.setEnabled(false) -> X.4w3.A07() calls
+        // A0A.getBackground().setAlpha(255) on its X.1j6 ImageView. Clearing
+        // that ImageView's ShapeDrawable causes NullPointerException in Litho.
+        if (view instanceof android.widget.ImageView) {
+            return;
+        }
         try {
             Drawable background = view.getBackground();
             if (background != null) {

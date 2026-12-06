@@ -52,6 +52,9 @@ Each slider has a per-slider restore-default button; `Restore glass defaults` re
 - Best-effort `redact` for `password`, `token`, `oauth`, `api_key`, `secret`, `keystore`, `gho_`, `ghp_`, `github_pat_`. Review before sending; no `adb bugreport` by default.
 - `ChatVault.init` calls `ErrorLog.attach`; `ErrorLog.addSection` calls `attach`.
 
+### Litho/X.4w3 NPE guard
+- `InboxLook.clearOpaque` no longer clears `ImageView` backgrounds. `X.1SD` extends `X.4w3` (SwipeRefreshLayout); `X.4w3.setEnabled(false)` → `X.4w3.A07()` calls `A0A.getBackground().setAlpha(255)` on `X.1j6`. Clearing `X.1j6` `ShapeDrawable` caused `NullPointerException`.
+
 ## Sources
 - `src/app/hushmessenger/extension/FacebookAppSwitch.java`
 - `src/app/hushmessenger/extension/ErrorLog.java`
