@@ -3,7 +3,8 @@
 
 Reverts the package rename `com.messenger.lovemeizu` -> `com.facebook.orca` in:
   * AndroidManifest.xml (binary AXML string pool)
-  * every classes*.dex (in-place string data, checksums recomputed)
+  * every classes*.dex (a rebuilt DEX from NEWDEX_DIR when available, else an
+    in-place string rewrite with recomputed checksums)
 
 Class names never carried the clone package (Hush keeps DEX class names), so a
 plain substring replace restores exactly the stock identity.
@@ -205,7 +206,12 @@ def main():
             print('AndroidManifest.xml')
             data = patch_axml(data, {'com.messenger.lovemeizu': 'com.facebook.orca'})
         elif info.filename.startswith('classes') and info.filename.endswith('.dex'):
-            data = patch_dex(data, info.filename)
+            nd = os.path.join(os.environ.get('NEWDEX_DIR', '/nonexistent'), info.filename)
+            if os.path.exists(nd):
+                data = open(nd, 'rb').read()
+                print('  %-12s using rebuilt DEX (%d bytes)' % (info.filename, len(data)))
+            else:
+                data = patch_dex(data, info.filename)
         zi = zipfile.ZipInfo(info.filename, info.date_time)
         zi.compress_type = info.compress_type
         zi.external_attr = info.external_attr

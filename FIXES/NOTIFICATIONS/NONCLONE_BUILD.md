@@ -10,8 +10,8 @@ Tệp APK nằm trong **GitHub Releases** của repo này (không nằm trong gi
 
 - Release: <https://github.com/Phan-Viet-Hung/MessengerLM/releases/tag/v1.0.0-noclone>
 - Tệp: `MessengerLM-1.0.0-noclone-arm64-v8a.apk`
-- Kích thước: 106.933.766 bytes (102 MiB)
-- SHA-256: `95fd2aab873184c2a667d0b2c720b16ff222ac792e3e6e73d82f2b99f72e4d6e`
+- Kích thước: 106.810.886 bytes (101,9 MiB)
+- SHA-256: `2f56bcf7282672d5cb2478656d6540c29f0304b8056d3d1d4a3241f04a17348d`
 
 ## Vì sao bản này có thông báo
 
@@ -40,6 +40,10 @@ Chỉ đảo ngược đúng phần đổi tên của bản clone, không sửa 
   - `classes10.dex`: 1 (broadcast nội bộ)
   - `classes14.dex`: 1 (intent click)
   - `classes15.dex` (`CloneCompat`): attachment authority + push-dedup authority
+- 5 tệp dex trên được **build lại** bằng smali/baksmali (không chỉ ghi đè tại chỗ), vì
+  DEX bắt buộc `string_ids` phải sắp xếp tăng dần; thay chuỗi dài bằng chuỗi ngắn tại chỗ
+  sẽ làm sai thứ tự và ART có thể từ chối cả file. Build lại giữ nguyên 100% class/method
+  (đã đối chiếu: 14753/13491/12354/15168/13253 class, số method không đổi).
 - Không đổi tên class nào (Hush giữ nguyên tên class DEX), nên không có rủi ro hỏng
   class definition.
 - Không đụng `resources.arsc`, `assets`, native libs (không chứa tên clone).
@@ -97,21 +101,59 @@ Nếu vẫn không có thông báo dù đã là bản không clone:
 
 ## Cách build lại (minh bạch)
 
-Script: `FIXES/NOTIFICATIONS/SIGNING/build_noclone.py` (kèm trong repo).
+Toàn bộ script nằm trong `FIXES/NOTIFICATIONS/SIGNING/`:
+
+| Tệp | Việc |
+|---|---|
+| `rebuild_dex.sh` | baksmali 5 dex có chứa tên clone → thay chuỗi → smali lại |
+| `DexTool.java` | công cụ baksmali/smali dùng dexlib2 trong `apktool.jar` |
+| `build_noclone.py` | đảo tên package trong `AndroidManifest.xml`, ghép dex mới |
+| `verify_dex.py` | kiểm tra checksum + `string_ids` đã sắp xếp + số class/method |
 
 ```bash
-# 1. Từ APK mod gốc (bản clone), đảo tên package trong manifest + dex
+# 0. Giải nén APK mod gốc vào $SRC (17 tệp classes*.dex)
+# 1. Build lại các dex có tên clone (cần apktool.jar + javac)
+JAR=/path/to/apktool.jar
+javac -cp "$JAR" DexTool.java
+SRC_ALL_DEX=/path/to/extracted/classes \
+  bash rebuild_dex.sh       # tạo ra newdex/classes*.dex
+
+# 2. Ghép manifest + dex đã build lại
 SRC_APK=messengerlmv100modmenu.apk \
 DST_APK=messengerlm-noclone-unsigned.apk \
+NEWDEX_DIR="$PWD/newdex" \
 python3 build_noclone.py
 
-# 2. Căn chỉnh + ký
+# 3. Kiểm tra dex trước khi ký
+python3 verify_dex.py "$SRC_ALL_DEX" newdex
+
+# 4. Căn chỉnh + ký
 zipalign -p -f 4 messengerlm-noclone-unsigned.apk messengerlm-noclone-aligned.apk
 apksigner sign --ks messengerlm-noclone.jks --ks-pass pass:messengerlm \
   --key-pass pass:messengerlm --ks-key-alias messengerlm \
   --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
   --out messengerlm-noclone.apk messengerlm-noclone-aligned.apk
 ```
+
+`rebuild_dex.sh` nhận thư mục dex gốc qua `SRC_ALL_DEX` và ghi ra `newdex/` (đổi bằng
+`NEWDEX_DIR`); `DEXTOOL_CLASSPATH` trỏ tới `apktool.jar` + thư mục chứa `DexTool.class`.
+
+## Đã kiểm tra trên bản phát hành
+
+| Hạng mục | Kết quả |
+|---|---|
+| `aapt dump badging` | `package: com.facebook.orca`, versionCode 347617610 |
+| Tên clone còn lại (manifest, 17 dex, resources, assets, libs) | 0 |
+| Checksum/Adler32 cả 17 dex | OK |
+| `string_ids` sắp xếp đúng chuẩn (5 dex build lại) | OK, 0 vi phạm |
+| Số class/method so với bản gốc | Không đổi |
+| `zipalign -c -p 4` | OK |
+| `apksigner verify` | Verifies (v3) |
+| Chữ ký chứng chỉ | `CN=MessengerLM Non-Clone` |
+
+> Chưa thể cài thử trên máy thật vì thiết bị hiện tại đang có Messenger gốc
+> (`com.facebook.orca`, khác chữ ký) và không có root để gỡ/cài đè. Các bước trên là
+> kiểm tra tĩnh; bước xác nhận cuối cùng là cài và nhận push trên máy đã gỡ Messenger gốc.
 
 ## Giới hạn / rủi ro
 
