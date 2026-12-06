@@ -1,0 +1,169 @@
+package X;
+
+import kotlin.enums.EnumEntries;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public final class MGQ {
+    public static final /* synthetic */ EnumEntries A00;
+    public static final /* synthetic */ MGQ[] A01;
+    public static final MGQ A02;
+    public static final MGQ A03;
+    public static final MGQ A04;
+    public static final MGQ A05;
+    public static final MGQ A06;
+    public static final MGQ A07;
+    public static final MGQ A08;
+    public static final MGQ A09;
+    public static final MGQ A0A;
+    public static final MGQ A0B;
+
+    static {
+        MGQ mgqA00 = A00("ACTION_TILE_GRID_TILE_SPACING", 0);
+        MGQ mgqA01 = A00("ACTION_TILE_INNER_SPACING", 1);
+        MGQ mgqA02 = A00("ACTION_TILE_PADDING_HORIZONTAL", 2);
+        MGQ mgqA03 = A00("ACTION_TILE_PADDING_VERTICAL", 3);
+        MGQ mgqA04 = A00("ACTION_TILE_TEXT_INNER_SPACING", 4);
+        MGQ mgqA05 = A00("BADGE_INNER_PADDING_HORIZONTAL", 5);
+        A02 = mgqA05;
+        MGQ mgqA06 = A00("BADGE_INNER_PADDING_VERTICAL", 6);
+        A03 = mgqA06;
+        MGQ mgqA07 = A00("BANNER_ICON_PADDING", 7);
+        MGQ mgqA08 = A00("BAR_STEPPER_SEGMENTED_SPACE_BETWEEN_STEPS", 8);
+        MGQ mgqA09 = A00("BUTTON_GROUP_SPACING", 9);
+        MGQ mgqA010 = A00("BUTTON_INNER_ICON_SPACING", 10);
+        A04 = mgqA010;
+        MGQ mgqA011 = A00("BUTTON_LARGE_ICON_PADDING", 11);
+        MGQ mgqA012 = A00("BUTTON_LARGE_INNER_ICON_SPACING", 12);
+        MGQ mgqA013 = A00("BUTTON_LARGE_PADDING_HORIZONTAL", 13);
+        A05 = mgqA013;
+        MGQ mgqA014 = A00("BUTTON_MEDIUM_ICON_PADDING", 14);
+        MGQ mgqA015 = A00("BUTTON_MEDIUM_INNER_ICON_SPACING", 15);
+        MGQ mgqA016 = A00("BUTTON_MEDIUM_PADDING_HORIZONTAL", 16);
+        A06 = mgqA016;
+        MGQ mgqA017 = A00("BUTTON_SMALL_ICON_PADDING", 17);
+        MGQ mgqA018 = A00("BUTTON_SMALL_INNER_ICON_SPACING", 18);
+        MGQ mgqA019 = A00("BUTTON_SMALL_PADDING_HORIZONTAL", 19);
+        MGQ mgqA020 = A00("CARD_CONTENT_PADDING_HORIZONTAL", 20);
+        MGQ mgqA021 = A00("CARD_CONTENT_PADDING_VERTICAL", 21);
+        MGQ mgqA022 = A00("CARD_FOOTER_PADDING_BOTTOM", 22);
+        MGQ mgqA023 = A00("CARD_FOOTER_PADDING_HORIZONTAL", 23);
+        MGQ mgqA024 = A00("CARD_HEADER_ITEM_SPACING", 24);
+        MGQ mgqA025 = A00("CARD_HEADER_PADDING_BOTTOM", 25);
+        MGQ mgqA026 = A00("CARD_MEDIA_CONTENT_PADDING_BOTTOM", 26);
+        MGQ mgqA027 = A00("CARD_MEDIA_CONTENT_PADDING_TOP", 27);
+        MGQ mgqA028 = A00("CARD_MEDIA_INSET_HEADER_PADDING_HORIZONTAL", 28);
+        MGQ mgqA029 = A00("CARD_MEDIA_INSET_HEADER_PADDING_TOP", 29);
+        MGQ mgqA030 = A00("CARD_PADDING_HORIZONTAL", 30);
+        MGQ mgqA031 = A00("CARD_PADDING_VERTICAL", 31);
+        MGQ mgqA032 = A00("CHECKBOX_FIELD_GAP", 32);
+        MGQ mgqA033 = A00("CODE_PADDING_BLOCK", 33);
+        MGQ mgqA034 = A00("CODE_PADDING_INLINE", 34);
+        MGQ mgqA035 = A00("FACEPILE_OFFSET_PERCENTAGE", 35);
+        MGQ mgqA036 = A00("FULL_BLEED_BOTTOM_SHEET_TOP_MARGIN_PADDING", 36);
+        A07 = mgqA036;
+        MGQ mgqA037 = A00("GUTTER", 37);
+        A08 = mgqA037;
+        MGQ mgqA038 = A00("LIST_CELL_ADDON_PADDING_VERTICAL", 38);
+        MGQ mgqA039 = A00("LIST_CELL_BOTTOM_ADDON_PADDING", 39);
+        MGQ mgqA040 = A00("LIST_CELL_DATE_PICKER_PADDING", 40);
+        MGQ mgqA041 = A00("LIST_CELL_MARGIN_HORIZONTAL", 41);
+        MGQ mgqA042 = A00("LIST_CELL_MIN_HEIGHT", 42);
+        MGQ mgqA043 = A00("LIST_CELL_NESTED_PADDING_START", 43);
+        MGQ mgqA044 = A00("LIST_CELL_PADDING_HORIZONTAL", 44);
+        MGQ mgqA045 = A00("LIST_CELL_PADDING_HORIZONTAL_WITH_ADDON", 45);
+        MGQ mgqA046 = A00("LIST_CELL_PADDING_VERTICAL_WITH_ADDON", 46);
+        MGQ mgqA047 = A00("LIST_CELL_PADDING_VERTICAL_WITH_NO_ADDON", 47);
+        MGQ mgqA048 = A00("LIST_CELL_RIGHT_ADDON_PADDING_VERTICAL_WHEN_NO_LEFT_ADDON", 48);
+        MGQ mgqA049 = A00("LIST_CELL_TEXT_PADDING", 49);
+        A09 = mgqA049;
+        MGQ mgqA050 = A00("NAV_LIST_CELL_MARGIN_HORIZONTAL", 50);
+        MGQ mgqA051 = A00("NAV_LIST_CELL_MARGIN_HORIZONTAL_INNER_ADDON", 51);
+        MGQ mgqA052 = A00("NAV_LIST_CELL_MIN_HEIGHT", 52);
+        MGQ mgqA053 = A00("NAV_LIST_CELL_MIN_HEIGHT_DENSE", 53);
+        MGQ mgqA054 = A00("NAV_LIST_CELL_PADDING_VERTICAL", 54);
+        MGQ mgqA055 = A00("NAV_LIST_CELL_PADDING_VERTICAL_WITH_ADDON", 55);
+        MGQ mgqA056 = A00("OPTIONS_MENU_ADDON_PADDING_END", 56);
+        MGQ mgqA057 = A00("OPTIONS_MENU_ADDON_PADDING_TOP", 57);
+        MGQ mgqA058 = A00("POPOVER_PADDING", 58);
+        MGQ mgqA059 = A00("PROGRESS_RING_SIZE", 59);
+        MGQ mgqA060 = A00("SCREEN_HEADER_HEIGHT", 60);
+        MGQ mgqA061 = A00("SECTION_HEADER_LEFT_ADDON_PADDING", 61);
+        MGQ mgqA062 = A00("SECTION_HEADER_MARGIN_BOTTOM", 62);
+        A0A = mgqA062;
+        MGQ mgqA063 = A00("SECTION_HEADER_MARGIN_BOTTOM_CONDENSED", 63);
+        MGQ mgqA064 = A00("SECTION_HEADER_RIGHT_ADDON_MARGIN", 64);
+        MGQ mgqA065 = A00("SECTION_HEADER_TEXT_PADDING_VERTICAL", 65);
+        MGQ mgqA066 = A00("SECTION_PADDING_VERTICAL", 66);
+        A0B = mgqA066;
+        MGQ mgqA067 = A00("SEGMENTED_CONTROL_PILL_INSET", 67);
+        MGQ mgqA068 = A00("SEGMENTED_CONTROL_PILL_INSET_DENSE", 68);
+        MGQ mgqA069 = A00("SEGMENTED_CONTROL_SEGMENT_PADDING_HORIZONTAL", 69);
+        MGQ mgqA070 = A00("SEGMENTED_CONTROL_SEGMENT_PADDING_HORIZONTAL_DENSE", 70);
+        MGQ mgqA071 = A00("SEGMENTED_CONTROL_TRACK_PADDING_VERTICAL", 71);
+        MGQ mgqA072 = A00("SLIDER_HORIZONTAL_PADDING", 72);
+        MGQ mgqA073 = A00("SLIDER_ICON_PADDING", 73);
+        MGQ mgqA074 = A00("SLIDER_LABEL_PADDING", 74);
+        MGQ mgqA075 = A00("SLIDER_LABEL_PADDING_VERTICAL", 75);
+        MGQ mgqA076 = A00("SLIDER_VERTICAL_PADDING", 76);
+        MGQ mgqA077 = A00("TEXT_INPUT_CAPTION_MARGIN_TOP", 77);
+        MGQ mgqA078 = A00("TEXT_INPUT_END_ICON_PADDING", 78);
+        MGQ mgqA079 = A00("TEXT_INPUT_END_ICON_START_MARGIN", 79);
+        MGQ mgqA080 = A00("TEXT_INPUT_HELPER_TEXT_INLINE_END", 80);
+        MGQ mgqA081 = A00("TEXT_INPUT_HORIZONTAL_PADDING", 81);
+        MGQ mgqA082 = A00("TEXT_INPUT_LABEL_TOP", 82);
+        MGQ mgqA083 = A00("TEXT_INPUT_MIN_HEIGHT", 83);
+        MGQ mgqA084 = A00("TEXT_INPUT_MULTILINE_TOP_PADDING", 84);
+        MGQ mgqA085 = A00("TEXT_INPUT_MULTI_PADDING_BETWEEN_TEXT_SCROLLBAR", 85);
+        MGQ mgqA086 = A00("TEXT_INPUT_MULTI_PADDING_SCROLLBAR", 86);
+        MGQ mgqA087 = A00("TEXT_INPUT_PADDING_VERTICAL", 87);
+        MGQ mgqA088 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_1_BODY", 88);
+        MGQ mgqA089 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_1_BODY_META", 89);
+        MGQ mgqA090 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_1_META", 90);
+        MGQ mgqA091 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_2_BODY", 91);
+        MGQ mgqA092 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_2_TEXTLINK", 92);
+        MGQ mgqA093 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_3_BODY", 93);
+        MGQ mgqA094 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_3_BODY_META", 94);
+        MGQ mgqA095 = A00("TEXT_PAIRING_INTERNAL_HEADLINE_3_META", 95);
+        MGQ mgqA096 = A00("TEXT_SPAN_BULLET_MARGIN", 96);
+        MGQ mgqA097 = A00("TEXT_SPAN_ICON_MARGIN", 97);
+        MGQ mgqA098 = A00("TEXT_SPAN_PROFILE_PHOTO_MARGIN", 98);
+        MGQ mgqA099 = A00("TOAST_ACTION_TEXT_PADDING_VERTICAL", 99);
+        MGQ mgqA0100 = A00("TOAST_CONTAINER_PADDING_HORIZONTAL", 100);
+        MGQ mgqA0101 = A00("TOAST_CONTAINER_PADDING_VERTICAL", 101);
+        MGQ mgqA0102 = A00("TOAST_MESSAGE_TEXT_PADDING_VERTICAL", 102);
+        MGQ mgqA0103 = A00("TOOLTIP_PADDING_HORIZONTAL", 103);
+        MGQ mgqA0104 = A00("TOOLTIP_PADDING_VERTICAL", 104);
+        MGQ mgqA0105 = A00("VERTICAL_SPACING_MEDIUM", 105);
+        MGQ mgqA0106 = A00("VERTICAL_TIMELINE_ICON_PADDING", 106);
+        MGQ mgqA0107 = A00("VERTICAL_TIMELINE_PADDING_START", 107);
+        MGQ mgqA0108 = A00("VERTICAL_TIMELINE_STROKE_HEIGHT", 108);
+        MGQ mgqA0109 = A00("VERTICAL_TIMELINE_STROKE_HEIGHT_FBLITE", 109);
+        MGQ mgqA0110 = A00("VERTICAL_TIMELINE_STROKE_HEIGHT_HEADLINE_ONLY", 110);
+        MGQ[] mgqArr = new MGQ[111];
+        System.arraycopy(new MGQ[]{mgqA00, mgqA01, mgqA02, mgqA03, mgqA04, mgqA05, mgqA06, mgqA07, mgqA08, mgqA09, mgqA010, mgqA011, mgqA012, mgqA013, mgqA014, mgqA015, mgqA016, mgqA017, mgqA018, mgqA019, mgqA020, mgqA021, mgqA022, mgqA023, mgqA024, mgqA025, mgqA026}, 0, mgqArr, 0, 27);
+        System.arraycopy(new MGQ[]{mgqA027, mgqA028, mgqA029, mgqA030, mgqA031, mgqA032, mgqA033, mgqA034, mgqA035, mgqA036, mgqA037, mgqA038, mgqA039, mgqA040, mgqA041, mgqA042, mgqA043, mgqA044, mgqA045, mgqA046, mgqA047, mgqA048, mgqA049, mgqA050, mgqA051, mgqA052, mgqA053}, 0, mgqArr, 27, 27);
+        System.arraycopy(new MGQ[]{mgqA054, mgqA055, mgqA056, mgqA057, mgqA058, mgqA059, mgqA060, mgqA061, mgqA062, mgqA063, mgqA064, mgqA065, mgqA066, mgqA067, mgqA068, mgqA069, mgqA070, mgqA071, mgqA072, mgqA073, mgqA074, mgqA075, mgqA076, mgqA077, mgqA078, mgqA079, mgqA080}, 0, mgqArr, 54, 27);
+        System.arraycopy(new MGQ[]{mgqA081, mgqA082, mgqA083, mgqA084, mgqA085, mgqA086, mgqA087, mgqA088, mgqA089, mgqA090, mgqA091, mgqA092, mgqA093, mgqA094, mgqA095, mgqA096, mgqA097, mgqA098, mgqA099, mgqA0100, mgqA0101, mgqA0102, mgqA0103, mgqA0104, mgqA0105, mgqA0106, mgqA0107}, 0, mgqArr, 81, 27);
+        System.arraycopy(new MGQ[]{mgqA0108, mgqA0109, mgqA0110}, 0, mgqArr, 108, 3);
+        A01 = mgqArr;
+        A00 = 39G.A00(mgqArr);
+    }
+
+    public MGQ(String str, int i) {
+        super(str, i);
+    }
+
+    public static MGQ A00(String str, int i) {
+        return new MGQ(str, i);
+    }
+
+    public static MGQ valueOf(String str) {
+        return (MGQ) Enum.valueOf(MGQ.class, str);
+    }
+
+    public static MGQ[] values() {
+        return (MGQ[]) A01.clone();
+    }
+}

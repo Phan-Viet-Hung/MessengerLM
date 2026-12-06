@@ -1,0 +1,103 @@
+package X;
+
+import android.app.Application;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelKt;
+import androidx.lifecycle.ViewModelProvider;
+import com.meta.metaai.imagine.creation.impl.data.ImagineGenerationImageRepository;
+import com.meta.metaai.imagine.creation.model.ImagineCreateParams;
+import com.meta.metaai.imagine.model.ImageAspectRatio;
+import com.meta.metaai.imagine.model.PromptParams;
+import com.meta.metaai.shared.nux.data.MetaAINuxRepository;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import redex.$StoreFenceHelper;
+
+/* JADX INFO: renamed from: X.LDq, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public final class C1761LDq extends ViewModelProvider.AndroidViewModelFactory {
+    public Application A00;
+    public InterfaceC6707NSb A01;
+    public C5178MiL A02;
+    public C5213Mjp A03;
+    public C5310MmB A04;
+    public ImagineGenerationImageRepository A05;
+    public C4693Ma0 A06;
+    public ImagineCreateParams A07;
+    public MetaAINuxRepository A08;
+    public Function0 A09;
+    public Function0 A0A;
+    public Function1 A0B;
+    public Function1 A0C;
+    public Function1 A0D;
+    public Function1 A0E;
+    public Function1 A0F;
+    public Function1 A0G;
+
+    public ViewModel create(Class cls) {
+        csz.A0n(cls);
+        Application application = this.A00;
+        InterfaceC6707NSb interfaceC6707NSb = this.A01;
+        ImagineGenerationImageRepository imagineGenerationImageRepository = this.A05;
+        MetaAINuxRepository metaAINuxRepository = this.A08;
+        ImagineCreateParams imagineCreateParams = this.A07;
+        C5178MiL c5178MiL = this.A02;
+        C5213Mjp c5213Mjp = this.A03;
+        C5310MmB c5310MmB = this.A04;
+        C4693Ma0 c4693Ma0 = this.A06;
+        Function1 function1 = this.A0G;
+        Function0 function0 = this.A0A;
+        Function1 function2 = this.A0C;
+        Function1 function3 = this.A0D;
+        Function1 function4 = this.A0B;
+        Function1 function5 = this.A0F;
+        Function1 function6 = this.A0E;
+        Function0 function7 = this.A09;
+        csz.A0n(application);
+        Fv8.A1R(interfaceC6707NSb, imagineGenerationImageRepository, metaAINuxRepository, imagineCreateParams, c5178MiL);
+        csz.A0j(c5213Mjp);
+        csz.A0k(c5310MmB);
+        4HX.A1T(c4693Ma0, function1, function0, function2, function3);
+        4HX.A1S(function4, function5, function6, function7);
+        C1736LCh c1736LCh = new C1736LCh(application);
+        c1736LCh.A00 = application;
+        c1736LCh.A01 = interfaceC6707NSb;
+        c1736LCh.A05 = imagineGenerationImageRepository;
+        c1736LCh.A09 = metaAINuxRepository;
+        c1736LCh.A07 = imagineCreateParams;
+        c1736LCh.A02 = c5178MiL;
+        c1736LCh.A03 = c5213Mjp;
+        c1736LCh.A04 = c5310MmB;
+        c1736LCh.A06 = c4693Ma0;
+        c1736LCh.A0H = function1;
+        c1736LCh.A0B = function0;
+        c1736LCh.A0D = function2;
+        c1736LCh.A0E = function3;
+        c1736LCh.A0C = function4;
+        c1736LCh.A0G = function5;
+        c1736LCh.A0F = function6;
+        c1736LCh.A0A = function7;
+        c1736LCh.A0I = new 3CN((5Jf) null);
+        QJa qJa = QJa.A00;
+        ImageAspectRatio imageAspectRatio = imagineCreateParams.A04;
+        String strA01 = AbstractC5190Mia.A01(application, imagineCreateParams);
+        PromptParams promptParams = imagineCreateParams.A0A;
+        boolean z = promptParams != null ? promptParams.A02 : false;
+        boolean z2 = !metaAINuxRepository.A05();
+        csz.A0h(strA01);
+        C4442MPr c4442MPr = new C4442MPr();
+        c4442MPr.A03 = "";
+        c4442MPr.A02 = "";
+        c4442MPr.A04 = qJa;
+        c4442MPr.A00 = imageAspectRatio;
+        c4442MPr.A01 = strA01;
+        c4442MPr.A05 = z;
+        c4442MPr.A06 = z2;
+        3Bf r0 = Dhh.A0y(c4442MPr);
+        c1736LCh.A0J = r0;
+        c1736LCh.A0K = Dhg.A10((5Jf) null, r0);
+        NIE.A07(c1736LCh, ViewModelKt.getViewModelScope(c1736LCh), 59);
+        $StoreFenceHelper.DUMMY_VOLATILE = 0;
+        return c1736LCh;
+    }
+}

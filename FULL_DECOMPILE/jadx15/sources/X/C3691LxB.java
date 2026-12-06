@@ -1,0 +1,136 @@
+package X;
+
+import java.util.List;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import redex.$StoreFenceHelper;
+
+/* JADX INFO: renamed from: X.LxB, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public final class C3691LxB extends 579 {
+    public final Hq8 A00;
+    public final iOU A01;
+    public final Float A02;
+    public final Integer A03;
+    public final Integer A04;
+    public final Integer A05;
+    public final String A06;
+    public final List A07;
+    public final java.util.Map A08;
+    public final Function0 A09;
+    public final Function0 A0A;
+    public final fum A0B;
+    public final boolean A0C;
+    public final boolean A0D;
+    public final int A0E;
+    public final int A0F;
+    public final int A0G;
+    public final int A0H;
+    public final int A0I;
+    public final int A0J;
+    public final 1Rt A0K;
+    public final Integer A0L;
+    public final Function0 A0M;
+    public final Function1 A0N;
+    public final boolean A0O;
+    public final boolean A0P;
+    public final boolean A0Q;
+    public final boolean A0R;
+    public final boolean A0S;
+    public final boolean A0T;
+
+    public C3691LxB(1Rt r2, Hq8 hq8, iOU iou, Float f, Integer num, Integer num2, Integer num3, Integer num4, String str, List list, java.util.Map map, Function0 function0, Function0 function1, Function0 function2, Function1 function3, fum fumVar, int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, boolean z7, boolean z8) {
+        csz.A0o(list);
+        csz.A0q(function2, 33);
+        this.A00 = hq8;
+        this.A07 = list;
+        this.A0C = z;
+        this.A0I = i;
+        this.A0J = i2;
+        this.A0K = r2;
+        this.A03 = num;
+        this.A02 = f;
+        this.A0D = z2;
+        this.A05 = num2;
+        this.A04 = num3;
+        this.A0L = num4;
+        this.A0B = fumVar;
+        this.A0A = function0;
+        this.A09 = function1;
+        this.A01 = iou;
+        this.A08 = map;
+        this.A0P = z3;
+        this.A0T = z4;
+        this.A0Q = z5;
+        this.A0R = z6;
+        this.A0E = i3;
+        this.A0G = i4;
+        this.A0H = i5;
+        this.A0F = i6;
+        this.A0O = z7;
+        this.A0N = function3;
+        this.A06 = str;
+        this.A0S = z8;
+        this.A0M = function2;
+    }
+
+    public 2L5 A08(2Ks r32) {
+        csz.A0q(r32, 0);
+        boolean z = this.A0C;
+        int i = this.A0I;
+        int i2 = this.A0J;
+        boolean z2 = this.A0D;
+        Integer num = this.A05;
+        Integer num2 = this.A04;
+        int iIntValue = num2 != null ? num2.intValue() : i2;
+        Integer num3 = this.A0L;
+        int iIntValue2 = num3 != null ? num3.intValue() : i;
+        java.util.Map map = this.A08;
+        boolean z3 = this.A0P;
+        boolean z4 = this.A0T;
+        boolean z5 = this.A0Q;
+        boolean z6 = this.A0R;
+        int i3 = this.A0E;
+        int i4 = this.A0G;
+        int i5 = this.A0H;
+        int i6 = this.A0F;
+        boolean z7 = this.A0O;
+        Function1 function1 = this.A0N;
+        String str = this.A06;
+        boolean z8 = this.A0S;
+        Function0 function0 = this.A0M;
+        csz.A0q(function0, 12);
+        MQH mqh = new MQH();
+        mqh.A0N = z;
+        mqh.A0A = i;
+        mqh.A0B = i2;
+        mqh.A0O = z2;
+        mqh.A0F = num;
+        mqh.A0D = iIntValue;
+        mqh.A0E = iIntValue2;
+        mqh.A0H = map;
+        mqh.A0L = z3;
+        mqh.A0S = z4;
+        mqh.A0P = z5;
+        mqh.A0Q = z6;
+        mqh.A0I = function0;
+        mqh.A0M = true;
+        mqh.A01 = -1.0f;
+        mqh.A00 = -1.0f;
+        mqh.A02 = -1.0f;
+        mqh.A08 = Integer.MIN_VALUE;
+        mqh.A09 = Integer.MIN_VALUE;
+        mqh.A0C = -1;
+        mqh.A03 = -1.0f;
+        mqh.A04 = i3;
+        mqh.A06 = i4;
+        mqh.A07 = i5;
+        mqh.A05 = i6;
+        mqh.A0K = z7;
+        mqh.A0J = function1;
+        mqh.A0G = str;
+        mqh.A0R = z8;
+        $StoreFenceHelper.DUMMY_VOLATILE = 0;
+        return AbstractC1600L6t.A0Q(this.A0K, new C5946My7(), AbstractC1602L6v.A0o(r32, AbstractC1602L6v.A0p(C5888MxB.A00, null, false), new C6603NOa(r32, this, mqh)));
+    }
+}

@@ -1,0 +1,22 @@
+package X;
+
+import com.facebook.user.model.User;
+import java.util.Comparator;
+
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public final class Kd0 implements Comparator {
+    @Override // java.util.Comparator
+    public /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+        User user = (User) obj;
+        User user2 = (User) obj2;
+        csz.A0n(user);
+        csz.A0o(user2);
+        2TV r0 = user.A01();
+        2TV r3 = 2TV.A04;
+        boolean zA1W = 001.A1W(r0, r3);
+        if (zA1W == (user2.A01() == r3)) {
+            return 0;
+        }
+        return zA1W ? -1 : 1;
+    }
+}

@@ -1,0 +1,14 @@
+package X;
+
+import android.content.DialogInterface;
+
+/* JADX INFO: renamed from: X.MnR, reason: case insensitive filesystem */
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public final class DialogInterfaceOnClickListenerC5381MnR implements DialogInterface.OnClickListener {
+    public static final DialogInterfaceOnClickListenerC5381MnR A00 = new DialogInterfaceOnClickListenerC5381MnR();
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        dialogInterface.dismiss();
+    }
+}

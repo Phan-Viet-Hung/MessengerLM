@@ -1,0 +1,48 @@
+package com.facebook.resources.ui;
+
+import X.1iF;
+import X.AbstractC1603L6w;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.widget.Button;
+
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public class FbButton extends Button {
+    public FbButton(Context context) {
+        super(context);
+    }
+
+    private void A01(Context context, AttributeSet attributeSet) {
+        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, 1iF.A0o);
+        int resourceId = typedArrayObtainStyledAttributes.getResourceId(3, 0);
+        if (resourceId != 0) {
+            setContentDescription(context.getText(resourceId));
+        }
+        int resourceId2 = typedArrayObtainStyledAttributes.getResourceId(1, 0);
+        if (resourceId2 != 0) {
+            setHint(context.getText(resourceId2));
+        }
+        AbstractC1603L6w.A0w(context, typedArrayObtainStyledAttributes, this);
+        int resourceId3 = typedArrayObtainStyledAttributes.getResourceId(0, 0);
+        if (resourceId3 != 0) {
+            setText(context.getText(resourceId3));
+        }
+        typedArrayObtainStyledAttributes.recycle();
+    }
+
+    public FbButton(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        A01(context, attributeSet);
+    }
+
+    public FbButton(Context context, AttributeSet attributeSet, int i, int i2) {
+        super(context, attributeSet, i, i2);
+        A01(context, attributeSet);
+    }
+
+    public FbButton(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        A01(context, attributeSet);
+    }
+}

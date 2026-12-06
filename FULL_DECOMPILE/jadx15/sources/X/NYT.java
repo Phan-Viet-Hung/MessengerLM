@@ -1,0 +1,10 @@
+package X;
+
+import com.google.common.collect.ImmutableList;
+
+/* JADX INFO: loaded from: /data/user/0/ai.antigem/files/usr/tmp/apkwork/all_dex/classes15.dex */
+public interface NYT extends 4YK {
+    InterfaceC6919NaA D1O();
+
+    ImmutableList DXf();
+}
