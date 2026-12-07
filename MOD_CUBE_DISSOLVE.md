@@ -9,7 +9,23 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `3352b57cb9159a75f0452c9c9a8971bcc6faca08deecc7a54f0375c79fa1a752`
+- SHA-256: `831347e83035cfae950898ed15ae5fd5c19b2c1b73b729f7320dd51d78fae6bb`
+
+## Bản r7 — hút vào chỗ vừa ấn
+
+Thêm mục **Hút vào điểm chạm** (mặc định bật). Giờ ảnh cũ không chỉ vỡ ra rồi tan, mà các hạt/khối
+bị **hút xoáy vào đúng điểm bắt đầu chuyển cảnh**:
+
+- **Mở chat** (danh sách → đoạn chat): hút vào **điểm vừa chạm trên dòng chat** đó, nên cả danh sách
+  như bị dòng chat "nuốt" mất.
+- **Thoát chat** (đoạn chat → danh sách): hút vào **nút quay lại ở góc trên bên trái**. Nếu bạn bấm
+  đúng nút thì dùng đúng toạ độ ngón tay; nếu dùng cử chỉ vuốt back hệ thống thì tự dò nút quay lại
+  trong cây view, không dò được thì lấy ước lượng ở góc.
+- Tắt mục này để quay lại kiểu vỡ ra bay toả như r6.
+
+Để biết điểm chạm, bản dựng bọc `Window.Callback` của **MainActivity** và **Activity chat** (chỉ
+hai màn hình này), ghi lại `ACTION_DOWN` rồi trả mọi sự kiện về callback gốc. Không chặn, không
+đổi thao tác chạm. Callback gốc được trả lại ngay khi Activity pause.
 
 ## Bản r6 — mở chat chậm vẫn chạy
 
@@ -56,8 +72,9 @@ Bên trong có:
 | Bật hiệu ứng chuyển cảnh | Bật | Tắt là quay lại chuyển cảnh mặc định. Cần khởi động lại Messenger |
 | Mọi màn hình | Bật | Chạy cho mọi lần chuyển màn hình. Cần khởi động lại Messenger |
 | Kiểu Telegram (hạt bụi) | Bật | Bật: mờ dần rồi tan thành hạt bụi như Telegram xoá tin nhắn. Tắt: vỡ thành khối vuông lớn. Cần khởi động lại Messenger |
-| Khi mở chat | Bật | Danh sách chat tan biến để lộ đoạn chat. Cần khởi động lại Messenger |
-| Khi thoát chat | Bật | Đoạn chat tan biến để lộ danh sách chat. Cần khởi động lại Messenger |
+| Hút vào điểm chạm | Bật | Mở chat: hút vào dòng vừa ấn. Thoát chat: hút vào nút quay lại góc trên trái. Tắt: hạt/khối bay toả như cũ. Cần khởi động lại Messenger |
+| Khi mở chat | Bật | Danh sách chat vỡ ra và hút vào dòng vừa ấn để lộ đoạn chat. Cần khởi động lại Messenger |
+| Khi thoát chat | Bật | Đoạn chat vỡ ra và hút vào nút quay lại để lộ danh sách chat. Cần khởi động lại Messenger |
 | Thời gian | 460 ms | 200–900 ms |
 | Kích thước hạt/khối | 26 dp | 12–48 dp |
 | Độ tản | 55% | 0–100% |
@@ -65,19 +82,28 @@ Bên trong có:
 | Chẩn đoán | — | Trạng thái hook chuyển cảnh (để kiểm tra khi hiệu ứng không chạy) |
 | Khôi phục mặc định | — | Đưa các giá trị về mặc định |
 
-4 công tắc ở trên cần **khởi động lại Messenger** mới áp dụng (giống các tính năng khác).
+5 công tắc ở trên cần **khởi động lại Messenger** mới áp dụng (giống các tính năng khác).
 Ba thanh trượt thời gian / kích thước / độ tản áp dụng ngay.
 
 ## Cách hoạt động
 
 - Chụp màn hình cũ (danh sách chat hoặc đoạn chat) ngay khi chuyển màn hình.
-- Kiểu mặc định (Telegram): ảnh sắc nét mờ dần, bản mờ phủ lên rồi tắt, đồng thời khoảng 1.400
-  hạt bụi nhỏ (lấy màu từ chính ảnh) bay ra, nhỏ dần và tan.
-- Kiểu khối vuông (tuỳ chọn): băm ảnh thành lưới khoảng 500 khối, mỗi khối bay theo hướng riêng.
+- Ghi lại điểm `ACTION_DOWN` cuối cùng trên danh sách chat (dòng vừa ấn) hoặc trên đoạn chat
+  (nút quay lại). Khi thoát bằng cử chỉ back hệ thống, tự dò nút quay lại nhỏ ở góc trên trái;
+  không thấy thì dùng ước lượng 30dp / 28dp dưới thanh trạng thái.
+- Kiểu mặc định (Telegram): ảnh sắc nét mờ nhanh, khoảng 1.400 hạt bụi (lấy màu từ chính ảnh)
+  tách ra rồi **xoáy và tăng tốc vào điểm đích**, nhỏ dần và biến mất. Mỗi hạt có chiều xoáy và
+  độ trễ riêng nên ảnh trông như vỡ vụn chứ không phải chỉ thu nhỏ.
+- Kiểu khối vuông (tuỳ chọn): băm ảnh thành lưới khoảng 500 khối, mỗi khối xoáy và hút vào đích
+  theo hướng riêng.
+- Không có điểm đích (mở chat từ thông báo/deep link, hoặc chuyển màn hình không rõ điểm chạm):
+  giữ kiểu vỡ ra bay toả như cũ.
 - Ảnh chụp được giải phóng khi hiệu ứng kết thúc.
 
-Không sửa Activity của Messenger; chỉ thêm 3 hook trong `SettingsActivity` của Studio (thẻ tính
-năng, nút Back, thanh "Cần khởi động lại") và đăng ký lifecycle callback từ `ChatVault.init`.
+Không sửa file Activity nào của Messenger; chỉ thêm 3 hook trong `SettingsActivity` của Studio (thẻ
+tính năng, nút Back, thanh "Cần khởi động lại") và đăng ký lifecycle callback từ `ChatVault.init`.
+Điểm chạm được ghi bằng cách bọc `Window.Callback` lúc runtime trên hai màn hình chat/danh sách,
+rồi trả callback gốc khi pause.
 
 Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), chỉ thêm dòng
 `CubeDissolve.install(application);`; không kèm error log hay các thay đổi của release sau.
@@ -88,8 +114,11 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
   lát ảnh 2D.
 - Máy chậm có thể thấy **nháy trắng** nếu đoạn chat lâu vẽ xong sau khi khối đã tan. Giảm thời gian
   hoặc tắt một chiều nếu bị.
-- Hiệu ứng chỉ chạy khi đi **MainActivity ↔ màn hình chat**. Mở chat từ thông báo hoặc từ màn hình
-  khác thì không có hiệu ứng.
+- Điểm hút khi **mở chat** chỉ có khi bạn chạm vào dòng chat. Mở từ thông báo, deep link hoặc
+  phím tắt thì không có toạ độ ngón tay, hiệu ứng quay về kiểu vỡ ra bay toả.
+- Nút quay lại của đoạn chat nằm trong giao diện Litho của Messenger, có máy không lộ ra thành
+  một `View` riêng. Khi đó bản dựng dùng ước lượng góc trên trái; nếu bạn bấm đúng nút thì luôn
+  dùng đúng toạ độ ngón tay.
 - Ảnh chụp lấy trên main thread lúc `onPause`: thêm vài ms mỗi lần chuyển và ~3 MB bộ nhớ tạm.
 - Ảnh chụp dùng `PixelCopy` (không dùng `decor.draw()`) vì Messenger vẽ avatar/ảnh bằng hardware
   bitmap — `draw()` sẽ ném lỗi và hiệu ứng im lặng không chạy.
@@ -100,7 +129,9 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 ## Đã kiểm tra
 
 - `javac` + `d8 --min-api 28`
-- `DexTool asm` classes17, `check_dex` OK (`classes=136 methods=1819 fields=686`)
+- `DexTool asm` classes17, `check_dex` OK (`classes=136 methods=1820 fields=686`)
+- `classes18.dex` có `CubeDissolve`, `CubeDissolve$DustView`, `CubeDissolve$CubeView`,
+  `CubeDissolve$TouchRecorder`, `CubeDissolve$Scan`, `CubeDissolve$Target`, `CubeDissolveStudio`
 - `apksigner verify` → `Verifies`, v3, `CN=MessengerLM Non-Clone`
 - `aapt2` → `com.facebook.orca`, `versionCode=347617610`
 - `unzip -t` OK

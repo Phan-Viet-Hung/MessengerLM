@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -17,11 +18,22 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.ActionMode;
+import android.view.KeyEvent;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.PixelCopy;
+import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
 import android.widget.FrameLayout;
+
+import java.util.List;
 
 /**
  * "Cube dissolve" transition between the chat list and a chat.
@@ -50,6 +62,8 @@ public final class CubeDissolve {
     public static final String KEY_SPREAD = "cube_spread";
     public static final String KEY_DUST = "cube_dust";
     public static final String KEY_ALL = "cube_all";
+    /** Suck the fragments into the place that was tapped (chat row / back button). */
+    public static final String KEY_SUCK = "cube_suck";
 
     public static final int DEFAULT_DURATION = 460;
     public static final int DEFAULT_SIZE = 26;
@@ -61,6 +75,9 @@ public final class CubeDissolve {
     /** With "every screen" on, a cold chat can take several seconds to resume: allow more time. */
     private static final long MAX_AGE_ALL_MS = 15000L;
 
+    /** A touch older than this is not used as the suction target (it was not the tap that navigated). */
+    private static final long TOUCH_MAX_AGE_MS = 4000L;
+
     private static boolean installed;
 
     /** Ready-to-replay snapshot, kept strongly until it is consumed or replaced. */
@@ -68,6 +85,13 @@ public final class CubeDissolve {
     private static String lastClass = "";
     private static boolean lastThread;
     private static long lastAt;
+    private static Target lastTarget;
+
+    /** Last ACTION_DOWN recorded through the window callback of the list / chat activity. */
+    private static String touchClass = "";
+    private static float touchXNorm;
+    private static float touchYNorm;
+    private static long touchAt;
 
     /** A PixelCopy request is still running; the next resumed activity waits for it. */
     private static boolean copyInFlight;
@@ -99,6 +123,7 @@ public final class CubeDissolve {
     private static boolean bootExit = true;
     private static boolean bootDust = true;
     private static boolean bootAll = true;
+    private static boolean bootSuck = true;
     private static String appProcess = "?";
 
     private static void log(String event) {
@@ -128,6 +153,7 @@ public final class CubeDissolve {
         bootExit = boot.getBoolean(KEY_EXIT, true);
         bootDust = boot.getBoolean(KEY_DUST, true);
         bootAll = boot.getBoolean(KEY_ALL, true);
+        bootSuck = boot.getBoolean(KEY_SUCK, true);
         try {
             appProcess = application.getProcessName();
         } catch (Throwable ignored) {
@@ -148,6 +174,9 @@ public final class CubeDissolve {
             @Override
             public void onActivityResumed(Activity activity) {
                 try {
+                    // Watch touches on the two screens we animate so the dissolve can be pulled
+                    // into the chat row that was pressed / the back button in the chat header.
+                    observeTouches(activity);
                     if (copyInFlight) {
                         waitingActivity = new java.lang.ref.WeakReference<Activity>(activity);
                         log("resume " + simple(activity) + " (copy in flight)");
@@ -204,10 +233,20 @@ public final class CubeDissolve {
         if (!thread && !list && !allScreens(activity)) {
             return;
         }
-        startCapture(activity, thread);
+        Target target = null;
+        if (suckEnabled(activity)) {
+            if (thread) {
+                target = backTarget(activity);
+            } else if (list) {
+                target = listTarget(activity);
+            }
+        }
+        stopObserving(activity);
+        startCapture(activity, thread, target);
     }
 
-    private static void startCapture(final Activity activity, final boolean thread) {
+    private static void startCapture(final Activity activity, final boolean thread,
+                                     final Target target) {
         final String className = name(activity);
         final long token = ++copyToken;
         final long startedAt = SystemClock.uptimeMillis();
@@ -249,7 +288,7 @@ public final class CubeDissolve {
                                 copyOk++;
                                 log("copy ok " + destination.getWidth() + "x"
                                         + destination.getHeight());
-                                store(destination, className, thread, startedAt);
+                                store(destination, className, thread, startedAt, target);
                             } else {
                                 copyFail++;
                                 copyError = "PixelCopy " + result;
@@ -257,7 +296,7 @@ public final class CubeDissolve {
                                 recycle(destination);
                                 Bitmap fallback = captureLegacy(activity);
                                 if (fallback != null) {
-                                    store(fallback, className, thread, startedAt);
+                                    store(fallback, className, thread, startedAt, target);
                                 }
                             }
                             flushWaiting();
@@ -270,7 +309,7 @@ public final class CubeDissolve {
             recycle(bitmap);
             Bitmap fallback = captureLegacy(activity);
             if (fallback != null) {
-                store(fallback, className, thread, startedAt);
+                store(fallback, className, thread, startedAt, target);
             }
             flushWaiting();
         }
@@ -301,10 +340,12 @@ public final class CubeDissolve {
         }
 
         Bitmap bitmap = lastBitmap;
+        Target target = lastTarget;
         String previous = lastClass;
         boolean previousThread = lastThread;
         long age = lastAt == 0L ? -1L : SystemClock.uptimeMillis() - lastAt;
         lastBitmap = null;
+        lastTarget = null;
         lastClass = "";
         lastThread = false;
         lastAt = 0L;
@@ -340,7 +381,7 @@ public final class CubeDissolve {
             recycle(bitmap);
             return;
         }
-        play(activity, bitmap);
+        play(activity, bitmap, target);
     }
 
     private static String shortName(String className) {
@@ -351,7 +392,8 @@ public final class CubeDissolve {
         return dot < 0 ? className : className.substring(dot + 1);
     }
 
-    private static void store(Bitmap bitmap, String className, boolean thread, long startedAt) {
+    private static void store(Bitmap bitmap, String className, boolean thread, long startedAt,
+                              Target target) {
         if (bitmap == null || bitmap.isRecycled()) {
             return;
         }
@@ -360,10 +402,12 @@ public final class CubeDissolve {
         lastClass = className;
         lastThread = thread;
         lastAt = startedAt;
+        lastTarget = target;
         if (old != null && old != bitmap) {
             recycle(old);
         }
-        log("stored " + shortName(className) + " " + bitmap.getWidth() + "x" + bitmap.getHeight());
+        log("stored " + shortName(className) + " " + bitmap.getWidth() + "x" + bitmap.getHeight()
+                + (target == null ? "" : " target=" + target));
     }
 
     private static boolean isThread(Activity activity) {
@@ -380,6 +424,368 @@ public final class CubeDissolve {
 
     private static String name(Activity activity) {
         return activity == null ? "null" : activity.getClass().getName();
+    }
+
+    // ------------------------------------------------------------------ suction target
+
+    /** A point in the outgoing snapshot (normalised 0..1) that the fragments collapse into. */
+    static final class Target {
+
+        final float x;
+        final float y;
+        final String source;
+
+        Target(float x, float y, String source) {
+            this.x = clamp01(x);
+            this.y = clamp01(y);
+            this.source = source;
+        }
+
+        @Override
+        public String toString() {
+            return Math.round(x * 100f) + "%," + Math.round(y * 100f) + "% " + source;
+        }
+    }
+
+    /** Last touch on the chat list is the row that was pressed. */
+    private static Target listTarget(Activity activity) {
+        if (recentTouch(activity)) {
+            return new Target(touchXNorm, touchYNorm, "row tap");
+        }
+        return null;
+    }
+
+    /**
+     * Leaving a chat: the fragments are pulled into the back button. When the user pressed the
+     * in-app back arrow we know its exact position; for a system back gesture the view tree is
+     * scanned for the top-left button and, if that fails, a corner estimate is used.
+     */
+    private static Target backTarget(Activity activity) {
+        if (recentTouch(activity) && touchXNorm < 0.20f
+                && touchYNorm < statusBarNorm(activity) + 0.12f) {
+            return new Target(touchXNorm, touchYNorm, "back tap");
+        }
+        Target scanned = findBackView(activity);
+        if (scanned != null) {
+            return scanned;
+        }
+        float density = activity.getResources().getDisplayMetrics().density;
+        View decor = activity.getWindow().getDecorView();
+        float width = Math.max(1, decor.getWidth());
+        float height = Math.max(1, decor.getHeight());
+        return new Target(30f * density / width,
+                (statusBarPx(activity) + 28f * density) / height, "corner");
+    }
+
+    private static boolean recentTouch(Activity activity) {
+        return touchAt != 0L
+                && SystemClock.uptimeMillis() - touchAt <= TOUCH_MAX_AGE_MS
+                && name(activity).equals(touchClass);
+    }
+
+    /** Small clickable / labelled view in the top-left corner: the chat back button. */
+    private static Target findBackView(Activity activity) {
+        try {
+            View decor = activity.getWindow().getDecorView();
+            int width = decor.getWidth();
+            int height = decor.getHeight();
+            if (width < 32 || height < 32) {
+                return null;
+            }
+            float density = activity.getResources().getDisplayMetrics().density;
+            Scan scan = new Scan(decor, width, height,
+                    statusBarPx(activity) + 0.14f * height,
+                    Math.max(16f, 18f * density), 100f * density);
+            scan.walk(decor, 0);
+            return scan.best;
+        } catch (Throwable error) {
+            log("back scan fail " + describe(error));
+            return null;
+        }
+    }
+
+    private static final class Scan {
+
+        private final int width;
+        private final int height;
+        private final float maxY;
+        private final float minSize;
+        private final float maxSize;
+        private final int[] location = new int[2];
+        private final int[] rootLocation = new int[2];
+        private int visited;
+        Target best;
+        private float bestScore = Float.MAX_VALUE;
+
+        Scan(View root, int width, int height, float maxY, float minSize, float maxSize) {
+            this.width = width;
+            this.height = height;
+            this.maxY = maxY;
+            this.minSize = minSize;
+            this.maxSize = maxSize;
+            root.getLocationOnScreen(rootLocation);
+        }
+
+        void walk(View view, int depth) {
+            if (view == null || visited >= 4000 || depth > 48) {
+                return;
+            }
+            visited++;
+            if (view.getVisibility() != View.VISIBLE) {
+                return;
+            }
+            int viewWidth = view.getWidth();
+            int viewHeight = view.getHeight();
+            if (viewWidth <= 0 || viewHeight <= 0) {
+                return;
+            }
+            view.getLocationOnScreen(location);
+            float centerX = location[0] - rootLocation[0] + viewWidth / 2f;
+            float centerY = location[1] - rootLocation[1] + viewHeight / 2f;
+            if (centerY <= maxY && centerX < width * 0.22f) {
+                boolean sized = viewWidth >= minSize && viewWidth <= maxSize
+                        && viewHeight >= minSize && viewHeight <= maxSize;
+                boolean named = isBackDescription(view.getContentDescription());
+                if (named || (sized && view.isClickable())) {
+                    // Prefer views in the header itself over small clickable items further down.
+                    float score = named ? -1000f : centerY + centerX * 0.25f;
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = new Target(centerX / width, centerY / height,
+                                named ? "back view" : "back button");
+                    }
+                }
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                int children = group.getChildCount();
+                for (int i = 0; i < children; i++) {
+                    walk(group.getChildAt(i), depth + 1);
+                }
+            }
+        }
+
+        private static boolean isBackDescription(CharSequence description) {
+            if (description == null) {
+                return false;
+            }
+            String value = description.toString().toLowerCase(java.util.Locale.US);
+            return value.contains("back") || value.contains("up")
+                    || value.contains("quay lại") || value.contains("trở lại")
+                    || value.contains("đóng") || value.contains("close");
+        }
+    }
+
+    private static float statusBarNorm(Activity activity) {
+        View decor = activity.getWindow().getDecorView();
+        return statusBarPx(activity) / (float) Math.max(1, decor.getHeight());
+    }
+
+    private static int statusBarPx(Context context) {
+        try {
+            Resources resources = context.getResources();
+            int id = resources.getIdentifier("status_bar_height", "dimen", "android");
+            if (id > 0) {
+                return resources.getDimensionPixelSize(id);
+            }
+        } catch (Throwable ignored) {
+        }
+        return Math.round(24f * context.getResources().getDisplayMetrics().density);
+    }
+
+    private static float clamp01(float value) {
+        return Math.max(0f, Math.min(1f, value));
+    }
+
+    /** Installs a pass-through window callback that records the last touch-down position. */
+    private static void observeTouches(Activity activity) {
+        if (!enabled(activity) || !suckEnabled(activity)) {
+            return;
+        }
+        if (!isList(activity) && !isThread(activity)) {
+            return;
+        }
+        try {
+            Window window = activity.getWindow();
+            Window.Callback current = window.getCallback();
+            if (current == null || current instanceof TouchRecorder) {
+                return;
+            }
+            window.setCallback(new TouchRecorder(activity, window, current));
+        } catch (Throwable error) {
+            log("touch hook fail " + describe(error));
+        }
+    }
+
+    /** Restores the original window callback while the activity is paused. */
+    private static void stopObserving(Activity activity) {
+        try {
+            Window window = activity.getWindow();
+            Window.Callback current = window.getCallback();
+            if (current instanceof TouchRecorder) {
+                window.setCallback(((TouchRecorder) current).delegate);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void noteTouch(Activity activity, float x, float y) {
+        try {
+            View decor = activity.getWindow().getDecorView();
+            int width = decor.getWidth();
+            int height = decor.getHeight();
+            if (width <= 0 || height <= 0) {
+                return;
+            }
+            touchXNorm = clamp01(x / width);
+            touchYNorm = clamp01(y / height);
+            touchClass = name(activity);
+            touchAt = SystemClock.uptimeMillis();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Window callback wrapper: records ACTION_DOWN, forwards everything unchanged. */
+    private static final class TouchRecorder implements Window.Callback {
+
+        private final Activity activity;
+        private final Window window;
+        final Window.Callback delegate;
+
+        TouchRecorder(Activity activity, Window window, Window.Callback delegate) {
+            this.activity = activity;
+            this.window = window;
+            this.delegate = delegate;
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent event) {
+            if (event != null && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                noteTouch(activity, event.getX(), event.getY());
+            }
+            return delegate.dispatchTouchEvent(event);
+        }
+
+        @Override
+        public boolean dispatchKeyEvent(KeyEvent event) {
+            return delegate.dispatchKeyEvent(event);
+        }
+
+        @Override
+        public boolean dispatchKeyShortcutEvent(KeyEvent event) {
+            return delegate.dispatchKeyShortcutEvent(event);
+        }
+
+        @Override
+        public boolean dispatchTrackballEvent(MotionEvent event) {
+            return delegate.dispatchTrackballEvent(event);
+        }
+
+        @Override
+        public boolean dispatchGenericMotionEvent(MotionEvent event) {
+            return delegate.dispatchGenericMotionEvent(event);
+        }
+
+        @Override
+        public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) {
+            return delegate.dispatchPopulateAccessibilityEvent(event);
+        }
+
+        @Override
+        public View onCreatePanelView(int featureId) {
+            return delegate.onCreatePanelView(featureId);
+        }
+
+        @Override
+        public boolean onCreatePanelMenu(int featureId, Menu menu) {
+            return delegate.onCreatePanelMenu(featureId, menu);
+        }
+
+        @Override
+        public boolean onPreparePanel(int featureId, View view, Menu menu) {
+            return delegate.onPreparePanel(featureId, view, menu);
+        }
+
+        @Override
+        public boolean onMenuOpened(int featureId, Menu menu) {
+            return delegate.onMenuOpened(featureId, menu);
+        }
+
+        @Override
+        public boolean onMenuItemSelected(int featureId, MenuItem item) {
+            return delegate.onMenuItemSelected(featureId, item);
+        }
+
+        @Override
+        public void onWindowAttributesChanged(WindowManager.LayoutParams attrs) {
+            delegate.onWindowAttributesChanged(attrs);
+        }
+
+        @Override
+        public void onContentChanged() {
+            delegate.onContentChanged();
+        }
+
+        @Override
+        public void onWindowFocusChanged(boolean hasFocus) {
+            delegate.onWindowFocusChanged(hasFocus);
+        }
+
+        @Override
+        public void onAttachedToWindow() {
+            delegate.onAttachedToWindow();
+        }
+
+        @Override
+        public void onDetachedFromWindow() {
+            delegate.onDetachedFromWindow();
+        }
+
+        @Override
+        public void onPanelClosed(int featureId, Menu menu) {
+            delegate.onPanelClosed(featureId, menu);
+        }
+
+        @Override
+        public boolean onSearchRequested() {
+            return delegate.onSearchRequested();
+        }
+
+        @Override
+        public boolean onSearchRequested(SearchEvent searchEvent) {
+            return delegate.onSearchRequested(searchEvent);
+        }
+
+        @Override
+        public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+            return delegate.onWindowStartingActionMode(callback);
+        }
+
+        @Override
+        public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) {
+            return delegate.onWindowStartingActionMode(callback, type);
+        }
+
+        @Override
+        public void onActionModeStarted(ActionMode mode) {
+            delegate.onActionModeStarted(mode);
+        }
+
+        @Override
+        public void onActionModeFinished(ActionMode mode) {
+            delegate.onActionModeFinished(mode);
+        }
+
+        @Override
+        public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> data, Menu menu,
+                                               int deviceId) {
+            delegate.onProvideKeyboardShortcuts(data, menu, deviceId);
+        }
+
+        @Override
+        public void onPointerCaptureChanged(boolean hasCapture) {
+            delegate.onPointerCaptureChanged(hasCapture);
+        }
     }
 
     // ------------------------------------------------------------------ capture / play
@@ -410,6 +816,10 @@ public final class CubeDissolve {
     }
 
     public static void play(Activity activity, Bitmap bitmap) {
+        play(activity, bitmap, null);
+    }
+
+    public static void play(Activity activity, Bitmap bitmap, Target target) {
         if (activity == null || bitmap == null || bitmap.isRecycled()) {
             recycle(bitmap);
             return;
@@ -433,23 +843,32 @@ public final class CubeDissolve {
             int spread = clamp(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD), 0, 100);
             float density = activity.getResources().getDisplayMetrics().density;
             boolean dust = dustEnabled(activity);
+            // Suction only makes sense when we know where the transition started. With it off,
+            // "every screen" on but an unknown entry point, or an old touch, keep the old burst.
+            boolean suction = target != null && suckEnabled(activity);
+            float targetX = target == null ? width * 0.5f : target.x * width;
+            float targetY = target == null ? height * 0.5f : target.y * height;
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             String info;
             if (dust) {
                 DustView effect = new DustView(activity, bitmap, width, height, duration,
-                        Math.max(5f, sizeDp * density * 0.3f), spread / 100f);
+                        Math.max(5f, sizeDp * density * 0.3f), spread / 100f,
+                        suction, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "dust " + width + "x" + height + " particles=" + effect.particles()
-                        + " duration=" + duration;
+                        + " duration=" + duration
+                        + (suction ? " suck=" + target : "");
             } else {
                 CubeView effect = new CubeView(activity, bitmap, width, height, duration,
-                        Math.max(8f, sizeDp * density), spread / 100f);
+                        Math.max(8f, sizeDp * density), spread / 100f,
+                        suction, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "cubes " + width + "x" + height + " cells=" + effect.cells()
-                        + " duration=" + duration;
+                        + " duration=" + duration
+                        + (suction ? " suck=" + target : "");
             }
             lastPlayInfo = "added " + info;
             log("play " + info);
@@ -467,10 +886,12 @@ public final class CubeDissolve {
         if (bitmap == null) {
             return;
         }
+        // The Studio page has its own top-left back button, so the preview can show the suction.
+        final Target target = suckEnabled(activity) ? backTarget(activity) : null;
         activity.getWindow().getDecorView().postDelayed(new Runnable() {
             @Override
             public void run() {
-                play(activity, bitmap);
+                play(activity, bitmap, target);
             }
         }, 90L);
     }
@@ -523,6 +944,10 @@ public final class CubeDissolve {
         return bootLoaded ? bootAll : prefs(context).getBoolean(KEY_ALL, true);
     }
 
+    static boolean suckEnabled(Context context) {
+        return bootLoaded ? bootSuck : prefs(context).getBoolean(KEY_SUCK, true);
+    }
+
     /** True when a toggle was changed after startup, so Messenger has to restart to apply it. */
     public static boolean restartPending(Context context) {
         if (!bootLoaded) {
@@ -533,7 +958,8 @@ public final class CubeDissolve {
                 || preferences.getBoolean(KEY_ENTER, true) != bootEnter
                 || preferences.getBoolean(KEY_EXIT, true) != bootExit
                 || preferences.getBoolean(KEY_DUST, true) != bootDust
-                || preferences.getBoolean(KEY_ALL, true) != bootAll;
+                || preferences.getBoolean(KEY_ALL, true) != bootAll
+                || preferences.getBoolean(KEY_SUCK, true) != bootSuck;
     }
 
     private static int clamp(int value, int min, int max) {
@@ -554,7 +980,8 @@ public final class CubeDissolve {
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
                 .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))
                 .append(" all=").append(preferences.getBoolean(KEY_ALL, true))
-                .append(" dust=").append(preferences.getBoolean(KEY_DUST, true)).append('\n');
+                .append(" dust=").append(preferences.getBoolean(KEY_DUST, true))
+                .append(" suck=").append(preferences.getBoolean(KEY_SUCK, true)).append('\n');
         builder.append("duration=").append(preferences.getInt(KEY_DURATION, DEFAULT_DURATION))
                 .append(" size=").append(preferences.getInt(KEY_SIZE, DEFAULT_SIZE))
                 .append(" spread=").append(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD)).append('\n');
@@ -564,6 +991,7 @@ public final class CubeDissolve {
         builder.append("snapshot: ")
                 .append(bitmap == null ? "none" : bitmap.getWidth() + "x" + bitmap.getHeight())
                 .append(" age=").append(age < 0 ? "-" : age + "ms")
+                .append(" target=").append(lastTarget == null ? "-" : lastTarget)
                 .append(" class=").append(lastClass).append('\n');
         builder.append("copy: ").append(copyInFlight ? "in-flight" : "idle")
                 .append(" error=").append(copyError.length() == 0 ? "-" : copyError).append('\n');
@@ -602,18 +1030,25 @@ public final class CubeDissolve {
         private final float[] vy;
         private final float[] sizes;
         private final float[] delays;
+        private final float[] spins;
         private final int[] colors;
+        private final boolean suction;
+        private final float targetX;
+        private final float targetY;
         private long start;
         private boolean finished;
 
         DustView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread) {
+                 float cellPx, float spread, boolean suction, float targetX, float targetY) {
             super(context);
             this.sharp = bitmap;
             this.baseWidth = Math.max(1, width);
             this.baseHeight = Math.max(1, height);
             this.duration = Math.max(120L, duration);
             this.spread = Math.max(0f, Math.min(1f, spread));
+            this.suction = suction;
+            this.targetX = targetX;
+            this.targetY = targetY;
             this.full.set(0, 0, baseWidth, baseHeight);
             this.soft = Bitmap.createScaledBitmap(bitmap,
                     Math.max(2, bitmap.getWidth() / 10), Math.max(2, bitmap.getHeight() / 10), true);
@@ -630,6 +1065,7 @@ public final class CubeDissolve {
             float[] dy = new float[capacity];
             float[] size = new float[capacity];
             float[] delay = new float[capacity];
+            float[] spin = new float[capacity];
             int[] color = new int[capacity];
             int found = 0;
             float minDim = Math.min(baseWidth, baseHeight);
@@ -661,7 +1097,9 @@ public final class CubeDissolve {
                 dx[found] = (float) Math.cos(angle) * distance;
                 dy[found] = (float) Math.sin(angle) * distance;
                 size[found] = cell * (0.55f + 0.55f * r3);
-                delay[found] = r1 * 0.30f;
+                delay[found] = r1 * (suction ? 0.22f : 0.30f);
+                // Each grain curls around the target in its own direction, like a small vortex.
+                spin[found] = (r2 < 0.5f ? -1f : 1f) * (0.45f + 1.15f * r3);
                 color[found] = argb;
                 found++;
             }
@@ -672,6 +1110,7 @@ public final class CubeDissolve {
             this.vy = dy;
             this.sizes = size;
             this.delays = delay;
+            this.spins = spin;
             this.colors = color;
             setWillNotDraw(false);
             setClickable(false);
@@ -703,37 +1142,68 @@ public final class CubeDissolve {
             }
             float progress = Math.min(1f, (now - start) / (float) duration);
 
-            float sharpAlpha = 1f - smooth(Math.min(1f, progress / 0.30f));
+            float sharpAlpha = 1f - smooth(Math.min(1f,
+                    progress / (suction ? 0.20f : 0.30f)));
             if (sharpAlpha > 0.01f) {
                 imagePaint.setAlpha((int) (255f * sharpAlpha));
                 canvas.drawBitmap(sharp, null, full, imagePaint);
             }
-            float blurIn = smooth(Math.min(1f, progress / 0.22f));
-            float blurOut = 1f - smooth(Math.max(0f, (progress - 0.45f) / 0.55f));
-            float blurAlpha = blurIn * blurOut;
-            if (blurAlpha > 0.01f) {
-                imagePaint.setAlpha((int) (255f * blurAlpha));
-                canvas.drawBitmap(soft, null, full, imagePaint);
+            if (!suction) {
+                float blurIn = smooth(Math.min(1f, progress / 0.22f));
+                float blurOut = 1f - smooth(Math.max(0f, (progress - 0.45f) / 0.55f));
+                float blurAlpha = blurIn * blurOut;
+                if (blurAlpha > 0.01f) {
+                    imagePaint.setAlpha((int) (255f * blurAlpha));
+                    canvas.drawBitmap(soft, null, full, imagePaint);
+                }
             }
 
+            float minDim = Math.min(baseWidth, baseHeight);
             for (int i = 0; i < count; i++) {
                 float delay = delays[i];
                 float local = progress <= delay ? 0f : (progress - delay) / (1f - delay);
                 if (local <= 0f) {
                     continue;
                 }
-                float eased = local * local;
-                float alpha = 1f - local;
-                alpha *= alpha;
-                if (alpha < 0.02f) {
-                    continue;
+                float cx;
+                float cy;
+                float size;
+                float alpha;
+                if (suction) {
+                    // Accelerating inward spiral: the screenshot breaks up and is swallowed by
+                    // the pressed chat row (or the back button).
+                    float q = local * local;
+                    alpha = 1f - smooth(Math.max(0f, (q - 0.55f) / 0.45f));
+                    if (alpha < 0.02f) {
+                        continue;
+                    }
+                    size = sizes[i] * (1f - 0.90f * q);
+                    if (size < 0.6f) {
+                        continue;
+                    }
+                    float dx = px[i] - targetX;
+                    float dy = py[i] - targetY;
+                    float distance = (float) Math.hypot(dx, dy);
+                    float angle = (float) Math.atan2(dy, dx) + spins[i] * q;
+                    float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
+                            * spread * 0.045f * minDim * (1f - q);
+                    float radius = distance * (1f - q) + pop;
+                    cx = targetX + (float) Math.cos(angle) * radius;
+                    cy = targetY + (float) Math.sin(angle) * radius;
+                } else {
+                    float eased = local * local;
+                    alpha = 1f - local;
+                    alpha *= alpha;
+                    if (alpha < 0.02f) {
+                        continue;
+                    }
+                    size = sizes[i] * (1f - 0.8f * eased);
+                    if (size < 0.6f) {
+                        continue;
+                    }
+                    cx = px[i] + vx[i] * eased;
+                    cy = py[i] + vy[i] * eased - baseHeight * 0.03f * eased;
                 }
-                float size = sizes[i] * (1f - 0.8f * eased);
-                if (size < 0.6f) {
-                    continue;
-                }
-                float cx = px[i] + vx[i] * eased;
-                float cy = py[i] + vy[i] * eased - baseHeight * 0.03f * eased;
                 int color = colors[i];
                 dustPaint.setColor(color);
                 dustPaint.setAlpha((int) (Color.alpha(color) * alpha));
@@ -804,11 +1274,14 @@ public final class CubeDissolve {
         private final int rows;
         private final long duration;
         private final float spread;
+        private final boolean suction;
+        private final float targetX;
+        private final float targetY;
         private long start;
         private boolean finished;
 
         CubeView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread) {
+                 float cellPx, float spread, boolean suction, float targetX, float targetY) {
             super(context);
             this.bitmap = bitmap;
             this.baseWidth = Math.max(1, width);
@@ -817,6 +1290,9 @@ public final class CubeDissolve {
             this.bitmapHeight = bitmap.getHeight();
             this.duration = Math.max(80L, duration);
             this.spread = Math.max(0f, Math.min(1f, spread));
+            this.suction = suction;
+            this.targetX = targetX;
+            this.targetY = targetY;
             // Keep the cube count around 500 regardless of screen size and slider value.
             float minCell = (float) Math.sqrt((double) this.baseWidth * this.baseHeight / 520.0);
             float cell = Math.max(cellPx, minCell);
@@ -853,6 +1329,7 @@ public final class CubeDissolve {
             float globalScale = 1f + 0.03f * progress;
             float cellWidth = (float) baseWidth / cols;
             float cellHeight = (float) baseHeight / rows;
+            float minDim = Math.min(baseWidth, baseHeight);
 
             for (int row = 0; row < rows; row++) {
                 int srcTop = row * bitmapHeight / rows;
@@ -860,7 +1337,7 @@ public final class CubeDissolve {
                 if (srcBottom <= srcTop) {
                     continue;
                 }
-                float centerY = (row + 0.5f) * cellHeight;
+                float centerY0 = (row + 0.5f) * cellHeight;
                 for (int col = 0; col < cols; col++) {
                     int srcLeft = col * bitmapWidth / cols;
                     int srcRight = (col + 1) * bitmapWidth / cols;
@@ -870,30 +1347,58 @@ public final class CubeDissolve {
                     int seed = hash(col, row);
                     float r1 = (seed & 0xFFFF) / 65535f;
                     float r2 = ((seed >>> 16) & 0xFFFF) / 65535f;
-                    float delay = r1 * 0.30f;
+                    float delay = r1 * (suction ? 0.20f : 0.30f);
                     float local = progress <= delay ? 0f : (progress - delay) / (1f - delay);
                     if (local > 1f) {
                         local = 1f;
                     }
                     float eased = local * local;
-                    int alpha = (int) (255f * (1f - eased));
-                    if (alpha <= 2) {
-                        continue;
+                    int alpha;
+                    float centerX;
+                    float centerY;
+                    float scale;
+                    if (suction) {
+                        // Blocks let go, curl around each other and accelerate into the target.
+                        alpha = (int) (255f * (1f - smooth(
+                                Math.max(0f, (eased - 0.55f) / 0.45f))));
+                        if (alpha <= 2) {
+                            continue;
+                        }
+                        scale = 1f - 0.92f * eased;
+                        centerX = (col + 0.5f) * cellWidth;
+                        centerY = centerY0;
+                        float dx = centerX - targetX;
+                        float dy = centerY - targetY;
+                        float distance = (float) Math.hypot(dx, dy);
+                        float twist = (r2 < 0.5f ? -1f : 1f) * (0.35f + 1.1f * r1);
+                        float angle = (float) Math.atan2(dy, dx) + twist * eased;
+                        float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
+                                * spread * 0.035f * minDim * (1f - eased);
+                        float radius = distance * (1f - eased) + pop;
+                        centerX = targetX + (float) Math.cos(angle) * radius;
+                        centerY = targetY + (float) Math.sin(angle) * radius;
+                    } else {
+                        alpha = (int) (255f * (1f - eased));
+                        if (alpha <= 2) {
+                            continue;
+                        }
+                        centerX = (col + 0.5f) * cellWidth;
+                        centerY = centerY0;
+                        float directionX = centerX / baseWidth - 0.5f;
+                        float directionY = centerY / baseHeight - 0.5f;
+                        float angle = (float) Math.atan2(directionY, directionX)
+                                + (r2 - 0.5f) * 1.1f;
+                        float distance = spread * eased * (0.14f + 0.16f * r2) * baseWidth;
+                        centerX += (float) Math.cos(angle) * distance;
+                        centerY += (float) Math.sin(angle) * distance
+                                - baseHeight * 0.03f * eased;
+                        scale = (1f - 0.45f * eased) * globalScale;
                     }
                     src.set(srcLeft, srcTop, srcRight, srcBottom);
-
-                    float centerX = (col + 0.5f) * cellWidth;
-                    float directionX = centerX / baseWidth - 0.5f;
-                    float directionY = centerY / baseHeight - 0.5f;
-                    float angle = (float) Math.atan2(directionY, directionX) + (r2 - 0.5f) * 1.1f;
-                    float distance = spread * eased * (0.14f + 0.16f * r2) * baseWidth;
-                    float dx = (float) Math.cos(angle) * distance;
-                    float dy = (float) Math.sin(angle) * distance - baseHeight * 0.03f * eased;
-                    float scale = (1f - 0.45f * eased) * globalScale;
                     float halfWidth = cellWidth * 0.5f * scale;
                     float halfHeight = cellHeight * 0.5f * scale;
-                    dst.set(centerX - halfWidth + dx, centerY - halfHeight + dy,
-                            centerX + halfWidth + dx, centerY + halfHeight + dy);
+                    dst.set(centerX - halfWidth, centerY - halfHeight,
+                            centerX + halfWidth, centerY + halfHeight);
                     paint.setAlpha(alpha);
                     canvas.drawBitmap(bitmap, src, dst, paint);
                 }
@@ -928,6 +1433,10 @@ public final class CubeDissolve {
             if (!bitmap.isRecycled()) {
                 bitmap.recycle();
             }
+        }
+
+        private static float smooth(float value) {
+            return value * value * (3f - 2f * value);
         }
 
         private static int hash(int x, int y) {

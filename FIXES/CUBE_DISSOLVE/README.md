@@ -2,8 +2,11 @@
 
 Adds a snapshot-based "cube dissolve" transition between the chat list and a chat:
 
-- opening a chat: the chat list image is sliced into cubes, the cubes fly apart and fade, revealing the chat;
-- leaving a chat: the chat image dissolves the same way, revealing the chat list.
+- opening a chat: the chat list image is sliced into dust/cubes that curl into **the row that was
+  pressed**, revealing the chat underneath;
+- leaving a chat: the chat image dissolves into **the top-left back button**, revealing the chat
+  list underneath;
+- with **Suck into the tap point** off, the fragments simply burst outwards like the earlier build.
 
 It is built on **`v1.0.0-vault`** (`MessengerLM-1.0.0-vault-panic-arm64-v8a.apk`, SHA-256
 `33ae618d65d01b860d538f9d4efff4a5db4b52fb45bb95d536984460a9874cfc`) and does not include the
@@ -21,6 +24,7 @@ app):
 |---|---|---|
 | Enable the transition effect | on | `cube_enabled` |
 | Telegram style (dust) | on | `cube_dust` |
+| Suck into the tap point | on | `cube_suck` |
 | Every screen | on | `cube_all` |
 | When opening a chat | on | `cube_enter` |
 | When leaving a chat | on | `cube_exit` |
@@ -30,8 +34,9 @@ app):
 | Preview effect | — | — |
 | Restore defaults | — | — |
 
-The five switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
-`bootDust`/`bootAll`), so — like the built-in features — changing one takes effect after restarting Messenger.
+The six switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
+`bootDust`/`bootAll`/`bootSuck`), so — like the built-in features — changing one takes effect after
+restarting Messenger.
 `CubeDissolve.restartPending()` compares the current values with that snapshot; the Studio page shows
 a "restart needed" note plus a toast, and `SettingsActivity.updateRestartRow` counts it, which lights
 up the usual **Restart needed** bar. The sliders are read at play time, so they apply immediately.
@@ -48,20 +53,25 @@ No host activity is patched for the transition itself:
 1. `CubeDissolve.install(Application)` is called from `ChatVault.init` (already hooked into
    `MessengerApplication.onCreate` in the vault build). It registers
    `Application.ActivityLifecycleCallbacks`.
-2. `onActivityPaused` snapshots the window of the chat list
+2. While the list/chat is resumed, a pass-through `Window.Callback` records the last `ACTION_DOWN`
+   (the callback is restored in `onActivityPaused`). On the list that is the chat row; on the chat
+   it is the back button. If the chat is left with a system back gesture, the view tree is scanned
+   for a small top-left button (content description `back`/`up`/`quay lại`, or a small clickable
+   view) and a corner estimate is the last resort.
+3. `onActivityPaused` snapshots the window of the chat list
    (`com.facebook.messenger.neue.MainActivity`) or a chat (`*ThreadViewActivity`) with
    `PixelCopy.request(Window, Bitmap, …)` into a downscaled `ARGB_8888` bitmap (max 1280 px), then
-   remembers the class name. `PixelCopy` is used instead of `decor.draw()` because Messenger draws
-   avatars and photos as hardware bitmaps, which throw
+   remembers the class name and the suction target. `PixelCopy` is used instead of `decor.draw()`
+   because Messenger draws avatars and photos as hardware bitmaps, which throw
    `IllegalArgumentException: Software rendering doesn't support hardware bitmaps` on a software
    `Canvas` — that was why the effect silently never ran while the Studio preview did.
-3. `onActivityResumed` of the other side replays it, driven by `postInvalidateOnAnimation()`:
-   - default **Telegram "dust" style** (`KEY_DUST`): the sharp snapshot fades out, a 1/10-scale copy
-     is stretched back up as a cheap blur, and ~1,400 particles sampled from the snapshot drift
-     outwards, shrink and fade (the delete-message "vaporize" look);
+4. `onActivityResumed` of the other side replays it, driven by `postInvalidateOnAnimation()`:
+   - default **Telegram "dust" style** (`KEY_DUST`): the sharp snapshot fades out and ~1,400
+     particles sampled from the snapshot break away, spiral and accelerate into the target while
+     shrinking and fading (with `KEY_SUCK` off they drift outwards instead, like the old build);
    - optional **cube style**: the bitmap is cut into a grid of ~500 cells, each with its own delay,
-     radial direction, translation, scale and alpha.
-4. The snapshot is recycled when the animation ends, when it is replaced, or when it is not replayed
+     spin, translation, scale and alpha, pulled into the same target.
+5. The snapshot is recycled when the animation ends, when it is replaced, or when it is not replayed
    (older than 2.5 s in chat/list mode or 15 s in "every screen" mode, same direction, effect
    disabled, unrelated activity). In "every screen" mode a list dissolving into itself is skipped.
 
@@ -126,8 +136,12 @@ APK is untouched.
   transition and ~3 MB transient allocation.
 - With **Every screen** off the effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening
   a chat from a notification or another entry point without the list in between does not animate.
+- The suction target for opening a chat exists only when the chat was opened by a tap on the row.
+  Notifications, deep links and keyboard shortcuts have no finger position, so the fragments use the
+  old outward burst. For a system back gesture the top-left button is scanned; on builds where
+  Litho does not expose it as a `View`, a 30dp/28dp corner estimate is used.
 - The Studio page has a **Diagnostics** panel (`process`, `installed`, `pause`, `resume`, `decision`,
-  snapshot size/age, `PixelCopy` error, play info) plus a 64-entry event history (`create`/`start`/`pause`/
+  snapshot size/age/target, `PixelCopy` error, play info) plus a 64-entry event history (`create`/`start`/`pause`/
   `resume`/`stop`/`destroy` per activity, copy results, play decision). The history survives a Studio
   visit, so the last chat transition can still be inspected without `adb`.
 

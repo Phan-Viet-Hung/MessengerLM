@@ -169,8 +169,8 @@ public final class CubeDissolveStudio {
         titles.setPadding(ui.dp(8), 0, 0, 0);
         titles.addView(ui.title("Cube dissolve", 21));
         titles.addView(ui.text(vietnamese
-                        ? "Tan biến khi mở chat và khi thoát về danh sách"
-                        : "Dissolves when opening a chat and when leaving it",
+                        ? "Vỡ khối và bị hút vào chỗ vừa ấn"
+                        : "Breaks apart and is pulled into the tap point",
                 12, ui.muted, false));
         header.addView(titles, new LinearLayout.LayoutParams(0, -2, 1.0f));
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
@@ -188,8 +188,8 @@ public final class CubeDissolveStudio {
         LinearLayout main = panel(ui, content,
                 vietnamese ? "Hiệu ứng" : "Effect",
                 vietnamese
-                        ? "Chụp màn hình cũ, làm mờ rồi vỡ thành hạt bụi bay ra (kiểu Telegram xoá tin nhắn)."
-                        : "Snapshots the old screen, blurs it and breaks it into dust (like Telegram's delete animation).");
+                        ? "Chụp màn hình cũ, vỡ thành hạt bụi hoặc khối, rồi hút vào chỗ vừa ấn (kiểu Telegram xoá tin nhắn)."
+                        : "Snapshots the old screen, breaks it into dust or cubes, then pulls it into the tap point (like Telegram's delete animation).");
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ENABLED,
                 vietnamese ? "Bật hiệu ứng chuyển cảnh" : "Enable the transition effect",
                 vietnamese ? "Tắt để quay lại chuyển cảnh mặc định." : "Turn off to use the default transition.",
@@ -199,6 +199,12 @@ public final class CubeDissolveStudio {
                 vietnamese
                         ? "Bật: mờ dần rồi tan thành hạt bụi. Tắt: vỡ thành các khối vuông lớn."
                         : "On: fade and dissolve into dust. Off: break into large cubes.",
+                true, restartNotice);
+        toggleRow(ui, main, prefs, CubeDissolve.KEY_SUCK,
+                vietnamese ? "Hút vào điểm chạm" : "Suck into the tap point",
+                vietnamese
+                        ? "Mở chat: hút vào dòng vừa ấn. Thoát chat: hút vào nút quay lại ở góc trên bên trái. Tắt: hạt/khối chỉ bay ra như cũ."
+                        : "Opening a chat: pulled into the row you pressed. Leaving: pulled into the top-left back button. Off: fragments only drift outwards.",
                 true, restartNotice);
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ALL,
                 vietnamese ? "Mọi màn hình" : "Every screen",
@@ -212,11 +218,13 @@ public final class CubeDissolveStudio {
                 vietnamese ? "Có thể bật riêng từng chiều." : "Each direction can be enabled separately.");
         toggleRow(ui, directions, prefs, CubeDissolve.KEY_ENTER,
                 vietnamese ? "Khi mở chat" : "When opening a chat",
-                vietnamese ? "Danh sách chat tan biến để lộ đoạn chat." : "The chat list dissolves to reveal the chat.",
+                vietnamese ? "Danh sách chat vỡ ra và hút vào dòng vừa ấn để lộ đoạn chat."
+                        : "The chat list breaks up and is pulled into the row you pressed.",
                 true, restartNotice);
         toggleRow(ui, directions, prefs, CubeDissolve.KEY_EXIT,
                 vietnamese ? "Khi thoát chat" : "When leaving a chat",
-                vietnamese ? "Đoạn chat tan biến để lộ danh sách chat." : "The chat dissolves to reveal the chat list.",
+                vietnamese ? "Đoạn chat vỡ ra và hút vào nút quay lại để lộ danh sách chat."
+                        : "The chat breaks up and is pulled into the back button.",
                 true, restartNotice);
 
         LinearLayout tuning = panel(ui, content,
@@ -251,6 +259,7 @@ public final class CubeDissolveStudio {
                         .putBoolean(CubeDissolve.KEY_ENTER, true)
                         .putBoolean(CubeDissolve.KEY_EXIT, true)
                         .putBoolean(CubeDissolve.KEY_DUST, true)
+                        .putBoolean(CubeDissolve.KEY_SUCK, true)
                         .putBoolean(CubeDissolve.KEY_ALL, true)
                         .putInt(CubeDissolve.KEY_DURATION, CubeDissolve.DEFAULT_DURATION)
                         .putInt(CubeDissolve.KEY_SIZE, CubeDissolve.DEFAULT_SIZE)
