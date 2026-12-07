@@ -851,18 +851,20 @@ public final class CubeDissolve {
             if (width < 32 || height < 32) {
                 return;
             }
-            float now = SystemClock.uptimeMillis();
-            boolean topLeft = x <= width * 0.32f && y <= height * 0.22f;
-            if (chatOpen && !topLeft) {
-                log("tap capture skipped (in chat, not top-left)");
-                return;
+            long now = SystemClock.uptimeMillis();
+            if (chatOpen) {
+                // Inside a chat any tap is a potential back-button exit; always capture so the exit
+                // has a fresh outgoing snapshot without depending on a hard-coded corner region.
+                lastTapCaptureAt = now;
+                pendingEnter = false;
+            } else {
+                if (now - lastTapCaptureAt < 350L) {
+                    log("tap capture skipped (throttled)");
+                    return;
+                }
+                lastTapCaptureAt = now;
+                pendingEnter = true;
             }
-            if (!chatOpen && now - lastTapCaptureAt < 350L) {
-                log("tap capture skipped (throttled)");
-                return;
-            }
-            lastTapCaptureAt = SystemClock.uptimeMillis();
-            pendingEnter = !chatOpen;
             float scale = Math.min(1f, 1280f / Math.max(width, height));
             int bitmapWidth = Math.max(1, Math.round(width * scale));
             int bitmapHeight = Math.max(1, Math.round(height * scale));
