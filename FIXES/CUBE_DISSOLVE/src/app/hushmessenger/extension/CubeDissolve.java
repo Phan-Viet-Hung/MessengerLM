@@ -754,6 +754,7 @@ public final class CubeDissolve {
             @Override
             public void run() {
                 if (snapshot.isRecycled()) {
+                    log("chat exit abandoned (snapshot recycled)");
                     return;
                 }
                 if (!activity.hasWindowFocus()) {
@@ -840,6 +841,7 @@ public final class CubeDissolve {
             return;
         }
         if (tapInFlight) {
+            log("tap capture skipped (in flight)");
             return;
         }
         try {
@@ -852,11 +854,11 @@ public final class CubeDissolve {
             float now = SystemClock.uptimeMillis();
             boolean topLeft = x <= width * 0.32f && y <= height * 0.22f;
             if (chatOpen && !topLeft) {
-                // Inside a chat only the top-left back button can navigate back to the list.
+                log("tap capture skipped (in chat, not top-left)");
                 return;
             }
             if (!chatOpen && now - lastTapCaptureAt < 350L) {
-                // Scrolling or repeated taps are not navigation taps.
+                log("tap capture skipped (throttled)");
                 return;
             }
             lastTapCaptureAt = SystemClock.uptimeMillis();
