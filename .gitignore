@@ -12,3 +12,6 @@ id_ed25519
 !FIXES/NOTIFICATIONS/SIGNING/messengerlm-noclone.jks
 # Local VCS
 .git
+# Python cache from patch scripts
+__pycache__/
+*.pyc
