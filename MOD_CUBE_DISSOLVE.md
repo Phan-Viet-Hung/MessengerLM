@@ -5,11 +5,17 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r12-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r13-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `677c09f3c5e5256f09b59c0db786dbf841dfd705991e9c93dac3a8271bdd027a`
+- SHA-256: `31917d90fd9682f701e94971a7c16104046e19aff18a8eb34cf4d6725377561b`
+
+## Bản r13 — hiệu ứng thu hồi (recovery dissolve)
+
+- Thêm toggle **Thu hồi / Recovery** trong Studio (`cube_recover`): blocks/hạt bay **ra ngoài** rồi **tụ lại
+  vào đích** (ghép lại thành màn hình đã thu hồi), thay cho motion "suck vào đích" — kiểu undo của Messenger.
+- Giữ nguyên hiệu ứng hiện tại (suck/vũ trụ) cho người dùng bật **Hút vào điểm chạm**.
 
 ## Bản r12 — capture thoát chat không còn giới hạn vùng top-left
 
