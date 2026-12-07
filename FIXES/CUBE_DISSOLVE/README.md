@@ -45,9 +45,12 @@ No host activity is patched for the transition itself:
    avatars and photos as hardware bitmaps, which throw
    `IllegalArgumentException: Software rendering doesn't support hardware bitmaps` on a software
    `Canvas` — that was why the effect silently never ran while the Studio preview did.
-3. `onActivityResumed` of the other side replays it: the bitmap is cut into a grid of ~500 cells and
-   each cell is drawn with its own delay, radial direction, translation, scale and alpha, driven by
-   `postInvalidateOnAnimation()`.
+3. `onActivityResumed` of the other side replays it, driven by `postInvalidateOnAnimation()`:
+   - default **Telegram "dust" style** (`KEY_DUST`): the sharp snapshot fades out, a 1/10-scale copy
+     is stretched back up as a cheap blur, and ~1,400 particles sampled from the snapshot drift
+     outwards, shrink and fade (the delete-message "vaporize" look);
+   - optional **cube style**: the bitmap is cut into a grid of ~500 cells, each with its own delay,
+     radial direction, translation, scale and alpha.
 4. The snapshot is recycled when the animation ends, when it is replaced, or when it is not replayed
    (older than 2.5 s, same direction, effect disabled, non-list/non-chat activity).
 
@@ -69,7 +72,7 @@ package.
 
 ## Files
 
-- `src/app/hushmessenger/extension/CubeDissolve.java` — lifecycle hook, snapshot, cube view, settings.
+- `src/app/hushmessenger/extension/CubeDissolve.java` — lifecycle hook, snapshot, dust/cube views, settings.
 - `src/app/hushmessenger/extension/CubeDissolveStudio.java` — feature tile + Studio page.
 - `src-vault/app/hushmessenger/extension/ChatVault.java` — the exact `v1.0.0-vault` `ChatVault`
   (commit `553d8721`) with one added line, `CubeDissolve.install(application);`.
@@ -100,7 +103,7 @@ APK is untouched.
 ## Known limits
 
 - The effect is a screenshot transition, not a real shared-element morph: the chat list stays static
-  underneath and the cubes are 2D slices.
+  underneath and the particles/cubes are 2D slices.
 - On a slow first draw the chat can appear after the cubes are gone (short white flash). Lower the
   duration or disable one direction.
 - A video chat-list background (`SurfaceView`) is not captured by `PixelCopy(Window)`, so that area

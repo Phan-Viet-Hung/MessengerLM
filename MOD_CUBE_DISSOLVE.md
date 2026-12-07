@@ -9,7 +9,16 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `19f93ffacab8f96c7d4b1ee41380b1173c48a3e79da042416c80b2cbbc82bb94`
+- SHA-256: `6b7f4946df995fb12dc08f6c761166132512169a60a72fb6aed97fd2ca3c4fc0`
+
+## Bản r3 — kiểu Telegram
+
+Hiệu ứng mặc định giờ giống animation **xoá tin nhắn của Telegram** ("dust/vaporize"): nội dung cũ
+mờ dần rồi vỡ thành ~1.400 hạt bụi nhỏ bay ra và tan, để lộ màn hình mới bên dưới. Kiểu khối vuông
+cũ vẫn giữ, tắt mục **Kiểu Telegram (hạt bụi)** là dùng lại.
+
+Bản này cũng thêm **nhật ký sự kiện** vào mục Chẩn đoán (xem phần Giới hạn) để kiểm tra được trên
+máy thật.
 
 ## Bật / chỉnh hiệu ứng
 
@@ -19,10 +28,11 @@ Bên trong có:
 
 | Mục | Mặc định | Ý nghĩa |
 |---|---|---|
-| Bật Cube dissolve | Bật | Tắt là quay lại chuyển cảnh mặc định |
-| Khi mở chat | Bật | Danh sách chat vỡ khối để lộ đoạn chat |
-| Khi thoát chat | Bật | Đoạn chat vỡ khối để lộ danh sách chat |
-| Thời gian | 380 ms | 150–700 ms |
+| Bật hiệu ứng chuyển cảnh | Bật | Tắt là quay lại chuyển cảnh mặc định |
+| Kiểu Telegram (hạt bụi) | Bật | Bật: mờ dần rồi tan thành hạt bụi như Telegram xoá tin nhắn. Tắt: vỡ thành khối vuông lớn |
+| Khi mở chat | Bật | Danh sách chat tan biến để lộ đoạn chat |
+| Khi thoát chat | Bật | Đoạn chat tan biến để lộ danh sách chat |
+| Thời gian | 460 ms | 200–900 ms |
 | Kích thước khối | 26 dp | 12–48 dp |
 | Độ tản | 55% | 0–100% |
 | Xem thử hiệu ứng | — | Chạy thử ngay trên màn hình Studio |
@@ -34,8 +44,9 @@ Mọi thay đổi có hiệu lực ngay, không cần khởi động lại Messe
 ## Cách hoạt động
 
 - Chụp màn hình cũ (danh sách chat hoặc đoạn chat) ngay khi chuyển màn hình.
-- Băm ảnh thành lưới khoảng 500 khối vuông.
-- Mỗi khối bay ra theo hướng riêng, nhỏ dần và mờ dần, để lộ màn hình mới đã vẽ sẵn bên dưới.
+- Kiểu mặc định (Telegram): ảnh sắc nét mờ dần, bản mờ phủ lên rồi tắt, đồng thời khoảng 1.400
+  hạt bụi nhỏ (lấy màu từ chính ảnh) bay ra, nhỏ dần và tan.
+- Kiểu khối vuông (tuỳ chọn): băm ảnh thành lưới khoảng 500 khối, mỗi khối bay theo hướng riêng.
 - Ảnh chụp được giải phóng khi hiệu ứng kết thúc.
 
 Không sửa Activity của Messenger; chỉ thêm 2 hook trong `SettingsActivity` của Studio (thẻ tính
@@ -46,8 +57,8 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 
 ## Giới hạn cần biết
 
-- Đây là hiệu ứng **ảnh chụp**, không phải morph 3D thật: nền danh sách đứng yên, khối là các lát
-  ảnh 2D.
+- Đây là hiệu ứng **ảnh chụp**, không phải morph 3D thật: nền danh sách đứng yên, hạt/khối là các
+  lát ảnh 2D.
 - Máy chậm có thể thấy **nháy trắng** nếu đoạn chat lâu vẽ xong sau khi khối đã tan. Giảm thời gian
   hoặc tắt một chiều nếu bị.
 - Hiệu ứng chỉ chạy khi đi **MainActivity ↔ màn hình chat**. Mở chat từ thông báo hoặc từ màn hình
@@ -55,9 +66,9 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 - Ảnh chụp lấy trên main thread lúc `onPause`: thêm vài ms mỗi lần chuyển và ~3 MB bộ nhớ tạm.
 - Ảnh chụp dùng `PixelCopy` (không dùng `decor.draw()`) vì Messenger vẽ avatar/ảnh bằng hardware
   bitmap — `draw()` sẽ ném lỗi và hiệu ứng im lặng không chạy.
-- Trang **Cube dissolve** có mục **Chẩn đoán** (đã cài hook, màn hình pause/resume, quyết định chạy,
-  kích thước/thời điểm ảnh chụp, lỗi `PixelCopy`). Mở chat → quay lại → mở Studio → **Làm mới** để
-  kiểm tra mà không cần `adb`.
+- Trang **Cube dissolve** có mục **Chẩn đoán** kèm **nhật ký sự kiện** (create/start/pause/resume/
+  stop/destroy của từng Activity, kết quả `PixelCopy`, quyết định chạy, số hạt). Mở chat → quay lại →
+  mở Studio → **Làm mới** để kiểm tra mà không cần `adb`.
 
 ## Đã kiểm tra
 

@@ -167,11 +167,17 @@ public final class CubeDissolveStudio {
         LinearLayout main = panel(ui, content,
                 vietnamese ? "Hiệu ứng" : "Effect",
                 vietnamese
-                        ? "Chụp màn hình cũ, băm thành khối vuông rồi tản ra, để lộ màn hình mới."
-                        : "Snapshots the old screen, slices it into cubes and blows them apart.");
+                        ? "Chụp màn hình cũ, làm mờ rồi vỡ thành hạt bụi bay ra (kiểu Telegram xoá tin nhắn)."
+                        : "Snapshots the old screen, blurs it and breaks it into dust (like Telegram's delete animation).");
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ENABLED,
-                vietnamese ? "Bật Cube dissolve" : "Enable Cube dissolve",
+                vietnamese ? "Bật hiệu ứng chuyển cảnh" : "Enable the transition effect",
                 vietnamese ? "Tắt để quay lại chuyển cảnh mặc định." : "Turn off to use the default transition.",
+                true);
+        toggleRow(ui, main, prefs, CubeDissolve.KEY_DUST,
+                vietnamese ? "Kiểu Telegram (hạt bụi)" : "Telegram style (dust)",
+                vietnamese
+                        ? "Bật: mờ dần rồi tan thành hạt bụi. Tắt: vỡ thành các khối vuông lớn."
+                        : "On: fade and dissolve into dust. Off: break into large cubes.",
                 true);
 
         LinearLayout directions = panel(ui, content,
@@ -191,7 +197,7 @@ public final class CubeDissolveStudio {
                 vietnamese ? "Thay đổi được ngay, không cần khởi động lại."
                         : "Changes apply immediately, no restart needed.");
         slider(ui, tuning, prefs, CubeDissolve.KEY_DURATION,
-                vietnamese ? "Thời gian" : "Duration", 150, 700,
+                vietnamese ? "Thời gian" : "Duration", 200, 900,
                 CubeDissolve.DEFAULT_DURATION, " ms", vietnamese);
         slider(ui, tuning, prefs, CubeDissolve.KEY_SIZE,
                 vietnamese ? "Kích thước khối" : "Cube size", 12, 48,
@@ -217,6 +223,7 @@ public final class CubeDissolveStudio {
                         .putBoolean(CubeDissolve.KEY_ENABLED, true)
                         .putBoolean(CubeDissolve.KEY_ENTER, true)
                         .putBoolean(CubeDissolve.KEY_EXIT, true)
+                        .putBoolean(CubeDissolve.KEY_DUST, true)
                         .putInt(CubeDissolve.KEY_DURATION, CubeDissolve.DEFAULT_DURATION)
                         .putInt(CubeDissolve.KEY_SIZE, CubeDissolve.DEFAULT_SIZE)
                         .putInt(CubeDissolve.KEY_SPREAD, CubeDissolve.DEFAULT_SPREAD)
