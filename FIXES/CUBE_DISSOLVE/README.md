@@ -38,9 +38,13 @@ No host activity is patched for the transition itself:
 1. `CubeDissolve.install(Application)` is called from `ChatVault.init` (already hooked into
    `MessengerApplication.onCreate` in the vault build). It registers
    `Application.ActivityLifecycleCallbacks`.
-2. `onActivityPaused` snapshots the decor view of the chat list
-   (`com.facebook.messenger.neue.MainActivity`) or a chat (`*ThreadViewActivity`) into a downscaled
-   `ARGB_8888` bitmap (max 1280 px), then remembers the class name.
+2. `onActivityPaused` snapshots the window of the chat list
+   (`com.facebook.messenger.neue.MainActivity`) or a chat (`*ThreadViewActivity`) with
+   `PixelCopy.request(Window, Bitmap, …)` into a downscaled `ARGB_8888` bitmap (max 1280 px), then
+   remembers the class name. `PixelCopy` is used instead of `decor.draw()` because Messenger draws
+   avatars and photos as hardware bitmaps, which throw
+   `IllegalArgumentException: Software rendering doesn't support hardware bitmaps` on a software
+   `Canvas` — that was why the effect silently never ran while the Studio preview did.
 3. `onActivityResumed` of the other side replays it: the bitmap is cut into a grid of ~500 cells and
    each cell is drawn with its own delay, radial direction, translation, scale and alpha, driven by
    `postInvalidateOnAnimation()`.
@@ -99,14 +103,15 @@ APK is untouched.
   underneath and the cubes are 2D slices.
 - On a slow first draw the chat can appear after the cubes are gone (short white flash). Lower the
   duration or disable one direction.
-- A video chat-list background (`SurfaceView`) is not captured by `View.draw`, so that area can be
-  black in the snapshot. The vault base has no video background feature, so this only matters if
-  another build adds one.
+- A video chat-list background (`SurfaceView`) is not captured by `PixelCopy(Window)`, so that area
+  can be black in the snapshot. The vault base has no video background feature, so this only matters
+  if another build adds one.
 - The snapshot is taken on the main thread during `onPause`; expect a few extra milliseconds per
   transition and ~3 MB transient allocation.
 - The effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening a chat from a notification
   or another entry point without the list in between does not animate.
-- After three failures the effect disables itself (`cube_enabled=false`) and logs to `MessengerLM`.
+- The Studio page has a **Diagnostics** panel (`installed`, `pause`, `resume`, `decision`, snapshot
+  size/age, `PixelCopy` error, play info) so the transition can be verified without `adb`.
 
 ## Verification (static only)
 

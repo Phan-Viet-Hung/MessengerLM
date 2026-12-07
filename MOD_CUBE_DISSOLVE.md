@@ -9,7 +9,7 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `1df3cecd207fbf04c2c10121ee4cf8486c28ef5ab2c546ea7e1296a6340c417e`
+- SHA-256: `19f93ffacab8f96c7d4b1ee41380b1173c48a3e79da042416c80b2cbbc82bb94`
 
 ## Bật / chỉnh hiệu ứng
 
@@ -26,6 +26,7 @@ Bên trong có:
 | Kích thước khối | 26 dp | 12–48 dp |
 | Độ tản | 55% | 0–100% |
 | Xem thử hiệu ứng | — | Chạy thử ngay trên màn hình Studio |
+| Chẩn đoán | — | Trạng thái hook chuyển cảnh (để kiểm tra khi hiệu ứng không chạy) |
 | Khôi phục mặc định | — | Đưa các giá trị về mặc định |
 
 Mọi thay đổi có hiệu lực ngay, không cần khởi động lại Messenger.
@@ -52,7 +53,11 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 - Hiệu ứng chỉ chạy khi đi **MainActivity ↔ màn hình chat**. Mở chat từ thông báo hoặc từ màn hình
   khác thì không có hiệu ứng.
 - Ảnh chụp lấy trên main thread lúc `onPause`: thêm vài ms mỗi lần chuyển và ~3 MB bộ nhớ tạm.
-- Nếu hiệu ứng lỗi 3 lần, nó tự tắt (`cube_enabled=false`) và ghi log `MessengerLM`.
+- Ảnh chụp dùng `PixelCopy` (không dùng `decor.draw()`) vì Messenger vẽ avatar/ảnh bằng hardware
+  bitmap — `draw()` sẽ ném lỗi và hiệu ứng im lặng không chạy.
+- Trang **Cube dissolve** có mục **Chẩn đoán** (đã cài hook, màn hình pause/resume, quyết định chạy,
+  kích thước/thời điểm ảnh chụp, lỗi `PixelCopy`). Mở chat → quay lại → mở Studio → **Làm mới** để
+  kiểm tra mà không cần `adb`.
 
 ## Đã kiểm tra
 

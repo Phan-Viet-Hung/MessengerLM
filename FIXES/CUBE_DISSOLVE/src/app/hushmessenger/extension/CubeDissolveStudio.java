@@ -7,6 +7,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Typeface;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -230,6 +231,26 @@ public final class CubeDissolveStudio {
                         ? "Lưu ý: hiệu ứng dùng ảnh chụp màn hình. Máy chậm có thể thấy nháy trắng nếu đoạn chat lâu vẽ xong; giảm thời gian hoặc tắt một chiều nếu bị."
                         : "Note: the effect uses a screenshot. On slow devices the chat may not be drawn yet, so a short white flash can appear; lower the duration or disable one direction.",
                 12, ui.muted, false), 12);
+
+        // Diagnostics ----------------------------------------------------
+        LinearLayout diagnosticsPanel = panel(ui, content,
+                vietnamese ? "Chẩn đoán" : "Diagnostics",
+                vietnamese
+                        ? "Mở một đoạn chat rồi quay lại, sau đó bấm Làm mới để xem hook có chạy không."
+                        : "Open a chat, come back, then tap Refresh to see whether the hook ran.");
+        final TextView diagnosticsText =
+                ui.text(CubeDissolve.diagnostics(activity), 11, ui.muted, false);
+        diagnosticsText.setTypeface(Typeface.MONOSPACE);
+        diagnosticsText.setTextIsSelectable(true);
+        diagnosticsPanel.addView(diagnosticsText, new LinearLayout.LayoutParams(-1, -2));
+        Button refresh = ui.button(vietnamese ? "Làm mới" : "Refresh");
+        refresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                diagnosticsText.setText(CubeDissolve.diagnostics(activity));
+            }
+        });
+        ui.add(diagnosticsPanel, refresh, 8);
 
         // Attach ---------------------------------------------------------
         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
