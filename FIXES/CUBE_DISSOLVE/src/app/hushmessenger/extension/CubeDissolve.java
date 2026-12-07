@@ -66,6 +66,8 @@ public final class CubeDissolve {
     public static final String KEY_ALL = "cube_all";
     /** Suck the fragments into the place that was tapped (chat row / back button). */
     public static final String KEY_SUCK = "cube_suck";
+    /** Suction shape: 0 = spiral (xoáy), 1 = square (vuông / thẳng vào đích). */
+    public static final String KEY_SUCK_SHAPE = "cube_suck_shape";
 
     public static final int DEFAULT_DURATION = 460;
     public static final int DEFAULT_SIZE = 26;
@@ -698,9 +700,8 @@ public final class CubeDissolve {
             return;
         }
         // Resuming because the app came back / a dialog closed is not a list -> chat navigation.
-        if (!fromList && !tapInFlight) {
+        if (!fromList) {
             log("chat resume (not from list)");
-            return;
         }
         if (chatResumedAt - lastPlayAt < 350L) {
             return;
@@ -730,6 +731,7 @@ public final class CubeDissolve {
             return;
         }
         chatOpen = false;
+        pendingEnter = false;
         if (!enabled(activity) || !exitEnabled(activity)) {
             return;
         }
@@ -741,7 +743,8 @@ public final class CubeDissolve {
         }
         Bitmap bitmap = takeTap(pausedAt, TOUCH_MAX_AGE_MS * 2);
         if (bitmap == null) {
-            log("chat pause no snapshot");
+            log("chat pause no snapshot -> capturing outgoing screen");
+            captureForExit(activity, target, pausedAt);
             return;
         }
         final Bitmap snapshot = bitmap;
@@ -771,6 +774,59 @@ public final class CubeDissolve {
                 play(activity, snapshot, target);
             }
         }, 200L);
+    }
+
+    /**
+     * Fallback for leaving a chat without a recorded tap (system back handled by the fragment
+     * manager): capture the outgoing screen straight from the window and dissolve into the back
+     * button position.
+     */
+    private static void captureForExit(final Activity activity, final Target target, final long pausedAt) {
+        final long token = ++tapToken;
+        final Activity host = activity;
+        final Target hostTarget = target;
+        try {
+            View decor = host.getWindow().getDecorView();
+            int width = decor.getWidth();
+            int height = decor.getHeight();
+            if (width < 32 || height < 32) {
+                log("chat exit no decor " + width + "x" + height);
+                return;
+            }
+            float scale = Math.min(1f, 1280f / Math.max(width, height));
+            final Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int) Math.round(width * scale)),
+                    Math.max(1, (int) Math.round(height * scale)), Bitmap.Config.ARGB_8888);
+            bitmap.eraseColor(Color.BLACK);
+            PixelCopy.request(host.getWindow(), bitmap,
+                    new PixelCopy.OnPixelCopyFinishedListener() {
+                        @Override
+                        public void onPixelCopyFinished(int result) {
+                            if (token != tapToken) {
+                                recycle(bitmap);
+                                return;
+                            }
+                            if (result != PixelCopy.SUCCESS) {
+                                recycle(bitmap);
+                                log("chat exit copy fail code=" + result);
+                                return;
+                            }
+                            if (chatResumedAt > pausedAt
+                                    || SystemClock.uptimeMillis() - lastPlayAt < 350L) {
+                                recycle(bitmap);
+                                return;
+                            }
+                            if (!host.hasWindowFocus()) {
+                                recycle(bitmap);
+                                return;
+                            }
+                            log("chat exit (fallback copy) " + simple(host)
+                                    + (hostTarget == null ? "" : " target=" + hostTarget));
+                            play(host, bitmap, hostTarget);
+                        }
+                    }, new Handler(Looper.getMainLooper()));
+        } catch (Throwable error) {
+            log("chat exit capture fail " + describe(error));
+        }
     }
 
     /** Starts a snapshot for the next chat transition; called on touch-down / after a scroll. */
@@ -1112,6 +1168,9 @@ public final class CubeDissolve {
             // Suction only makes sense when we know where the transition started. With it off,
             // "every screen" on but an unknown entry point, or an old touch, keep the old burst.
             boolean suction = target != null && suckEnabled(activity);
+            // 0 = spiral suction, 1 = square suction (straight into the target).
+            int suckShape = preferences.getInt(KEY_SUCK_SHAPE, 0);
+            boolean squareSuck = suckShape != 0;
             float targetX = target == null ? width * 0.5f : target.x * width;
             float targetY = target == null ? height * 0.5f : target.y * height;
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
@@ -1120,20 +1179,22 @@ public final class CubeDissolve {
             if (dust) {
                 DustView effect = new DustView(activity, bitmap, width, height, duration,
                         Math.max(5f, sizeDp * density * 0.3f), spread / 100f,
-                        suction, targetX, targetY);
+                        suction, squareSuck, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "dust " + width + "x" + height + " particles=" + effect.particles()
                         + " duration=" + duration
+                        + " shape=" + (suction ? (squareSuck ? "square" : "spiral") : "none")
                         + (suction ? " suck=" + target : "");
             } else {
                 CubeView effect = new CubeView(activity, bitmap, width, height, duration,
                         Math.max(8f, sizeDp * density), spread / 100f,
-                        suction, targetX, targetY);
+                        suction, squareSuck, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "cubes " + width + "x" + height + " cells=" + effect.cells()
                         + " duration=" + duration
+                        + " shape=" + (suction ? (squareSuck ? "square" : "spiral") : "none")
                         + (suction ? " suck=" + target : "");
             }
             lastPlayInfo = "added " + info;
@@ -1300,13 +1361,14 @@ public final class CubeDissolve {
         private final float[] spins;
         private final int[] colors;
         private final boolean suction;
+        private final boolean squareSuck;
         private final float targetX;
         private final float targetY;
         private long start;
         private boolean finished;
 
         DustView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread, boolean suction, float targetX, float targetY) {
+                 float cellPx, float spread, boolean suction, boolean squareSuck, float targetX, float targetY) {
             super(context);
             this.sharp = bitmap;
             this.baseWidth = Math.max(1, width);
@@ -1314,6 +1376,7 @@ public final class CubeDissolve {
             this.duration = Math.max(120L, duration);
             this.spread = Math.max(0f, Math.min(1f, spread));
             this.suction = suction;
+            this.squareSuck = suction && squareSuck;
             this.targetX = targetX;
             this.targetY = targetY;
             this.full.set(0, 0, baseWidth, baseHeight);
@@ -1438,7 +1501,8 @@ public final class CubeDissolve {
                 float alpha;
                 if (suction) {
                     // Accelerating inward spiral: the screenshot breaks up and is swallowed by
-                    // the pressed chat row (or the back button).
+                    // the pressed chat row (or the back button). "Square" suction pulls straight
+                    // into the target without circling, like a block being pressed into place.
                     float q = local * local;
                     alpha = 1f - smooth(Math.max(0f, (q - 0.55f) / 0.45f));
                     if (alpha < 0.02f) {
@@ -1451,7 +1515,7 @@ public final class CubeDissolve {
                     float dx = px[i] - targetX;
                     float dy = py[i] - targetY;
                     float distance = (float) Math.hypot(dx, dy);
-                    float angle = (float) Math.atan2(dy, dx) + spins[i] * q;
+                    float angle = (float) Math.atan2(dy, dx) + (squareSuck ? 0f : spins[i] * q);
                     float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
                             * spread * 0.045f * minDim * (1f - q);
                     float radius = distance * (1f - q) + pop;
@@ -1542,13 +1606,14 @@ public final class CubeDissolve {
         private final long duration;
         private final float spread;
         private final boolean suction;
+        private final boolean squareSuck;
         private final float targetX;
         private final float targetY;
         private long start;
         private boolean finished;
 
         CubeView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread, boolean suction, float targetX, float targetY) {
+                 float cellPx, float spread, boolean suction, boolean squareSuck, float targetX, float targetY) {
             super(context);
             this.bitmap = bitmap;
             this.baseWidth = Math.max(1, width);
@@ -1558,6 +1623,7 @@ public final class CubeDissolve {
             this.duration = Math.max(80L, duration);
             this.spread = Math.max(0f, Math.min(1f, spread));
             this.suction = suction;
+            this.squareSuck = suction && squareSuck;
             this.targetX = targetX;
             this.targetY = targetY;
             // Keep the cube count around 500 regardless of screen size and slider value.
@@ -1637,7 +1703,8 @@ public final class CubeDissolve {
                         float dx = centerX - targetX;
                         float dy = centerY - targetY;
                         float distance = (float) Math.hypot(dx, dy);
-                        float twist = (r2 < 0.5f ? -1f : 1f) * (0.35f + 1.1f * r1);
+                        // "Square" suction pulls straight into the target instead of circling.
+                        float twist = squareSuck ? 0f : (r2 < 0.5f ? -1f : 1f) * (0.35f + 1.1f * r1);
                         float angle = (float) Math.atan2(dy, dx) + twist * eased;
                         float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
                                 * spread * 0.035f * minDim * (1f - eased);

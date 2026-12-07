@@ -7,6 +7,8 @@ Adds a snapshot-based "cube dissolve" transition between the chat list and a cha
 - leaving a chat: the chat image dissolves into **the top-left back button**, revealing the chat
   list underneath;
 - with **Suck into the tap point** off, the fragments simply burst outwards like the earlier build.
+- the **Suction shape** control (spiral / square) was added in the Studio page (`cube_suck_shape`);
+  square pulls the dust/cubes straight into the target instead of circling.
 
 It is built on **`v1.0.0-vault`** (`MessengerLM-1.0.0-vault-panic-arm64-v8a.apk`, SHA-256
 `33ae618d65d01b860d538f9d4efff4a5db4b52fb45bb95d536984460a9874cfc`) and does not include the
@@ -29,6 +31,7 @@ app):
 | Enable the transition effect | on | `cube_enabled` |
 | Telegram style (dust) | on | `cube_dust` |
 | Suck into the tap point | on | `cube_suck` |
+| Suction shape (spiral / square) | on (spiral) | `cube_suck_shape` |
 | Every screen | on | `cube_all` |
 | When opening a chat | on | `cube_enter` |
 | When leaving a chat | on | `cube_exit` |
@@ -41,6 +44,7 @@ app):
 The six switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
 `bootDust`/`bootAll`/`bootSuck`), so — like the built-in features — changing one takes effect after
 restarting Messenger.
+The **Suction shape** switch is read live in `CubeDissolve.play()`, so it applies immediately.
 `CubeDissolve.restartPending()` compares the current values with that snapshot; the Studio page shows
 a "restart needed" note plus a toast, and `SettingsActivity.updateRestartRow` counts it, which lights
 up the usual **Restart needed** bar. The sliders are read at play time, so they apply immediately.

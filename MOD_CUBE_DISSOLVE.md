@@ -5,11 +5,19 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r8-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r9-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `0a9afc429a012b4b6e43e9cda2fdffc1e4697877dec1ecb12809434f14d12838`
+- SHA-256: `ce5e1266b3031bd5b5c75aab3532dc43807ec8171ba55167c383aa811a1c4a8f`
+
+## Bản r9 — hút vuông + khôi phục thoát/chat cũ
+
+- Thêm kiểu hút **vuông** (`cube_suck_shape`, mặc định xoáy/spiral như trước): các hạt bụi/khối sau
+  khi vỡ sẽ **tụ thẳng vào đích** thay vì xoáy. Đổi trong **MessengerLM Studio → Cube dissolve**.
+- Ghi nhận lại **Khi thoát chat** bằng fallback: nếu không có snapshot từ chạm (vd. back bằng hệ thống
+  hoặc luồng chưa ghi nhận được), bản vẽ lại ảnh hiện tại và hút vào nút quay lại trên đầu.
+- Tắt **Hút vào điểm chạm** để quay về kiểu hạt/khối bay toả như bản r7.
 
 ## Bản r8 — hút cho cả đoạn chat trong MessengerLM Studio
 

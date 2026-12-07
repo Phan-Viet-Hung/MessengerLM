@@ -206,6 +206,30 @@ public final class CubeDissolveStudio {
                         ? "Mở chat: hút vào dòng vừa ấn. Thoát chat: hút vào nút quay lại ở góc trên bên trái. Tắt: hạt/khối chỉ bay ra như cũ."
                         : "Opening a chat: pulled into the row you pressed. Leaving: pulled into the top-left back button. Off: fragments only drift outwards.",
                 true, restartNotice);
+        LinearLayout shapeRow = ui.row();
+        shapeRow.setGravity(16);
+        LinearLayout shapeLabels = ui.column();
+        shapeLabels.addView(ui.text(vietnamese ? "Kiểu hút" : "Suction shape", 15, ui.text, false));
+        shapeLabels.addView(ui.text(vietnamese
+                        ? "Bật: hút xoáy. Tắt: hút vuông thẳng vào đích."
+                        : "On: spiral suction. Off: square suction, straight into the target.",
+                12, ui.muted, false));
+        shapeRow.addView(shapeLabels, new LinearLayout.LayoutParams(0, -2, 1.0f));
+        final Switch shapeSwitch = ui.toggle(CubeDissolve.KEY_SUCK_SHAPE,
+                vietnamese ? "Hút xoáy / hút vuông" : "Suck: spiral / square",
+                vietnamese
+                        ? "Hút vuông: khối/hạt tụ thẳng vào đích sau khi vỡ."
+                        : "Square: the dust/cubes pull straight into the target after breaking.",
+                prefs.getInt(CubeDissolve.KEY_SUCK_SHAPE, 0) != 0);
+        shapeRow.addView(shapeSwitch);
+        shapeSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putInt(CubeDissolve.KEY_SUCK_SHAPE, isChecked ? 1 : 0).apply();
+                restartNotice.run();
+            }
+        });
+        ui.add(main, shapeRow, 8);
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ALL,
                 vietnamese ? "Mọi màn hình" : "Every screen",
                 vietnamese
