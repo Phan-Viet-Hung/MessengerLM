@@ -68,6 +68,8 @@ public final class CubeDissolve {
     public static final String KEY_SUCK = "cube_suck";
     /** Suction shape: 0 = spiral (xoáy), 1 = square (vuông / thẳng vào đích). */
     public static final String KEY_SUCK_SHAPE = "cube_suck_shape";
+    /** Recovery dissolve: blocks scatter outward then reassemble into the target. */
+    public static final String KEY_RECOVER = "cube_recover";
 
     public static final int DEFAULT_DURATION = 460;
     public static final int DEFAULT_SIZE = 26;
@@ -1177,6 +1179,8 @@ public final class CubeDissolve {
             // 0 = spiral suction, 1 = square suction (straight into the target).
             int suckShape = preferences.getInt(KEY_SUCK_SHAPE, 0);
             boolean squareSuck = suckShape != 0;
+            // Recovery dissolve: blocks scatter outward then reassemble into the target.
+            boolean recover = preferences.getBoolean(KEY_RECOVER, false);
             float targetX = target == null ? width * 0.5f : target.x * width;
             float targetY = target == null ? height * 0.5f : target.y * height;
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
@@ -1185,23 +1189,23 @@ public final class CubeDissolve {
             if (dust) {
                 DustView effect = new DustView(activity, bitmap, width, height, duration,
                         Math.max(5f, sizeDp * density * 0.3f), spread / 100f,
-                        suction, squareSuck, targetX, targetY);
+                        suction, squareSuck, recover, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "dust " + width + "x" + height + " particles=" + effect.particles()
                         + " duration=" + duration
                         + " shape=" + (suction ? (squareSuck ? "square" : "spiral") : "none")
-                        + (suction ? " suck=" + target : "");
+                        + (suction ? " recover=" + recover : "") + (suction ? " suck=" + target : "");
             } else {
                 CubeView effect = new CubeView(activity, bitmap, width, height, duration,
                         Math.max(8f, sizeDp * density), spread / 100f,
-                        suction, squareSuck, targetX, targetY);
+                        suction, squareSuck, recover, targetX, targetY);
                 root.addView(effect, params);
                 effect.start();
                 info = "cubes " + width + "x" + height + " cells=" + effect.cells()
                         + " duration=" + duration
                         + " shape=" + (suction ? (squareSuck ? "square" : "spiral") : "none")
-                        + (suction ? " suck=" + target : "");
+                        + (suction ? " recover=" + recover : "") + (suction ? " suck=" + target : "");
             }
             lastPlayInfo = "added " + info;
             lastPlayAt = SystemClock.uptimeMillis();
@@ -1368,13 +1372,15 @@ public final class CubeDissolve {
         private final int[] colors;
         private final boolean suction;
         private final boolean squareSuck;
+        private final boolean recover;
         private final float targetX;
         private final float targetY;
         private long start;
         private boolean finished;
 
         DustView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread, boolean suction, boolean squareSuck, float targetX, float targetY) {
+                 float cellPx, float spread, boolean suction, boolean squareSuck, boolean recover,
+                 float targetX, float targetY) {
             super(context);
             this.sharp = bitmap;
             this.baseWidth = Math.max(1, width);
@@ -1383,6 +1389,7 @@ public final class CubeDissolve {
             this.spread = Math.max(0f, Math.min(1f, spread));
             this.suction = suction;
             this.squareSuck = suction && squareSuck;
+            this.recover = suction && recover;
             this.targetX = targetX;
             this.targetY = targetY;
             this.full.set(0, 0, baseWidth, baseHeight);
@@ -1507,8 +1514,8 @@ public final class CubeDissolve {
                 float alpha;
                 if (suction) {
                     // Accelerating inward spiral: the screenshot breaks up and is swallowed by
-                    // the pressed chat row (or the back button). "Square" suction pulls straight
-                    // into the target without circling, like a block being pressed into place.
+                    // the pressed chat row (or the back button). "Recovery" instead scatters the
+                    // blocks outward and then reassembles them into the target.
                     float q = local * local;
                     alpha = 1f - smooth(Math.max(0f, (q - 0.55f) / 0.45f));
                     if (alpha < 0.02f) {
@@ -1522,9 +1529,12 @@ public final class CubeDissolve {
                     float dy = py[i] - targetY;
                     float distance = (float) Math.hypot(dx, dy);
                     float angle = (float) Math.atan2(dy, dx) + (squareSuck ? 0f : spins[i] * q);
+                    float scatter = smooth(clamp01(local / 0.5f));
+                    float converge = smooth(clamp01((local - 0.5f) / 0.5f));
+                    float radius = distance * (1f - 0.92f * converge) + distance * 0.55f * scatter * (1f - converge);
                     float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
                             * spread * 0.045f * minDim * (1f - q);
-                    float radius = distance * (1f - q) + pop;
+                    radius = radius + pop;
                     cx = targetX + (float) Math.cos(angle) * radius;
                     cy = targetY + (float) Math.sin(angle) * radius;
                 } else {
@@ -1613,13 +1623,15 @@ public final class CubeDissolve {
         private final float spread;
         private final boolean suction;
         private final boolean squareSuck;
+        private final boolean recover;
         private final float targetX;
         private final float targetY;
         private long start;
         private boolean finished;
 
         CubeView(Context context, Bitmap bitmap, int width, int height, long duration,
-                 float cellPx, float spread, boolean suction, boolean squareSuck, float targetX, float targetY) {
+                 float cellPx, float spread, boolean suction, boolean squareSuck, boolean recover,
+                 float targetX, float targetY) {
             super(context);
             this.bitmap = bitmap;
             this.baseWidth = Math.max(1, width);
@@ -1630,6 +1642,7 @@ public final class CubeDissolve {
             this.spread = Math.max(0f, Math.min(1f, spread));
             this.suction = suction;
             this.squareSuck = suction && squareSuck;
+            this.recover = suction && recover;
             this.targetX = targetX;
             this.targetY = targetY;
             // Keep the cube count around 500 regardless of screen size and slider value.
@@ -1712,9 +1725,13 @@ public final class CubeDissolve {
                         // "Square" suction pulls straight into the target instead of circling.
                         float twist = squareSuck ? 0f : (r2 < 0.5f ? -1f : 1f) * (0.35f + 1.1f * r1);
                         float angle = (float) Math.atan2(dy, dx) + twist * eased;
+                        // Recovery: scatter outward then reassemble into the target.
+                        float scatter = smooth(clamp01(eased / 0.5f));
+                        float converge = smooth(clamp01((eased - 0.5f) / 0.5f));
+                        float radius = distance * (1f - 0.92f * converge) + distance * 0.55f * scatter * (1f - converge);
                         float pop = (float) Math.sin(Math.PI * Math.min(1f, local / 0.30f))
                                 * spread * 0.035f * minDim * (1f - eased);
-                        float radius = distance * (1f - eased) + pop;
+                        radius = radius + pop;
                         centerX = targetX + (float) Math.cos(angle) * radius;
                         centerY = targetY + (float) Math.sin(angle) * radius;
                     } else {

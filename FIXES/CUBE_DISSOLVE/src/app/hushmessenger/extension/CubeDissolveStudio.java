@@ -230,6 +230,30 @@ public final class CubeDissolveStudio {
             }
         });
         ui.add(main, shapeRow, 8);
+
+        LinearLayout recoverRow = ui.row();
+        recoverRow.setGravity(16);
+        LinearLayout recoverLabels = ui.column();
+        recoverLabels.addView(ui.text(vietnamese ? "Hiệu ứng thu hồi" : "Recovery dissolve", 15, ui.text, false));
+        recoverLabels.addView(ui.text(vietnamese
+                        ? "Tan khối ra rồi ghép lại thành chữ đã thu hồi (kiểu undo của Messenger)."
+                        : "Blocks scatter outward and reassemble into the recovered text (Messenger undo).",
+                12, ui.muted, false));
+        recoverRow.addView(recoverLabels, new LinearLayout.LayoutParams(0, -2, 1.0f));
+        final Switch recoverSwitch = ui.toggle(CubeDissolve.KEY_RECOVER,
+                vietnamese ? "Thu hồi / Recovery" : "Recover / undo",
+                vietnamese ? "Bật: khối tan ra rồi tụ lại thành màn hình đã thu hồi."
+                        : "On: blocks fly apart and reassemble into the recovered screen.",
+                prefs.getBoolean(CubeDissolve.KEY_RECOVER, false));
+        recoverRow.addView(recoverSwitch);
+        recoverSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean(CubeDissolve.KEY_RECOVER, isChecked).apply();
+                restartNotice.run();
+            }
+        });
+        ui.add(main, recoverRow, 8);
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ALL,
                 vietnamese ? "Mọi màn hình" : "Every screen",
                 vietnamese
