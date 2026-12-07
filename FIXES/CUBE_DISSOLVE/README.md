@@ -21,6 +21,7 @@ app):
 |---|---|---|
 | Enable the transition effect | on | `cube_enabled` |
 | Telegram style (dust) | on | `cube_dust` |
+| Every screen | on | `cube_all` |
 | When opening a chat | on | `cube_enter` |
 | When leaving a chat | on | `cube_exit` |
 | Duration (200–900 ms) | 460 | `cube_duration` |
@@ -29,8 +30,8 @@ app):
 | Preview effect | — | — |
 | Restore defaults | — | — |
 
-The four switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
-`bootDust`), so — like the built-in features — changing one takes effect after restarting Messenger.
+The five switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
+`bootDust`/`bootAll`), so — like the built-in features — changing one takes effect after restarting Messenger.
 `CubeDissolve.restartPending()` compares the current values with that snapshot; the Studio page shows
 a "restart needed" note plus a toast, and `SettingsActivity.updateRestartRow` counts it, which lights
 up the usual **Restart needed** bar. The sliders are read at play time, so they apply immediately.
@@ -42,6 +43,8 @@ from the mod menu's `Settings` store.
 
 No host activity is patched for the transition itself:
 
+0. With **Every screen** on (default), any activity change is animated, not just
+   `MainActivity` ↔ `*ThreadViewActivity`; the two direction switches then only matter when it is off.
 1. `CubeDissolve.install(Application)` is called from `ChatVault.init` (already hooked into
    `MessengerApplication.onCreate` in the vault build). It registers
    `Application.ActivityLifecycleCallbacks`.
@@ -120,10 +123,10 @@ APK is untouched.
   if another build adds one.
 - The snapshot is taken on the main thread during `onPause`; expect a few extra milliseconds per
   transition and ~3 MB transient allocation.
-- The effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening a chat from a notification
-  or another entry point without the list in between does not animate.
-- The Studio page has a **Diagnostics** panel (`installed`, `pause`, `resume`, `decision`, snapshot
-  size/age, `PixelCopy` error, play info) plus a 64-entry event history (`create`/`start`/`pause`/
+- With **Every screen** off the effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening
+  a chat from a notification or another entry point without the list in between does not animate.
+- The Studio page has a **Diagnostics** panel (`process`, `installed`, `pause`, `resume`, `decision`,
+  snapshot size/age, `PixelCopy` error, play info) plus a 64-entry event history (`create`/`start`/`pause`/
   `resume`/`stop`/`destroy` per activity, copy results, play decision). The history survives a Studio
   visit, so the last chat transition can still be inspected without `adb`.
 

@@ -9,7 +9,16 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `45aa24db34a861ae593b3099d18cd91155d0c647f0c4f1ed7f90e679ef20ecf4`
+- SHA-256: `105b94b982ad980b326a366c89cfaa11dbf26caaf41ce146f6696b134dcf5833`
+
+## Bản r5 — chạy cho mọi màn hình
+
+Mặc định hiệu ứng giờ chạy cho **mọi lần chuyển màn hình** trong Messenger (chat, xem ảnh, cài đặt,
+Studio...), không chỉ chat ↔ danh sách chat. Nhờ vậy nếu máy bạn mở chat bằng cách khác thì vẫn thấy
+hiệu ứng. Tắt mục **Mọi màn hình** để quay lại chỉ chat ↔ danh sách.
+
+Phần **Chẩn đoán** giờ ghi **tên process**, cờ `all`/`dust`, và ghi lại **mọi** lần pause/resume kèm
+tên Activity (trước đây màn hình lạ bị bỏ qua, nên không biết chat có mở hay không).
 
 ## Bản r4 — bật/tắt giống các tính năng khác
 
@@ -36,6 +45,7 @@ Bên trong có:
 | Mục | Mặc định | Ý nghĩa |
 |---|---|---|
 | Bật hiệu ứng chuyển cảnh | Bật | Tắt là quay lại chuyển cảnh mặc định. Cần khởi động lại Messenger |
+| Mọi màn hình | Bật | Chạy cho mọi lần chuyển màn hình. Cần khởi động lại Messenger |
 | Kiểu Telegram (hạt bụi) | Bật | Bật: mờ dần rồi tan thành hạt bụi như Telegram xoá tin nhắn. Tắt: vỡ thành khối vuông lớn. Cần khởi động lại Messenger |
 | Khi mở chat | Bật | Danh sách chat tan biến để lộ đoạn chat. Cần khởi động lại Messenger |
 | Khi thoát chat | Bật | Đoạn chat tan biến để lộ danh sách chat. Cần khởi động lại Messenger |
@@ -75,7 +85,7 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 - Ảnh chụp dùng `PixelCopy` (không dùng `decor.draw()`) vì Messenger vẽ avatar/ảnh bằng hardware
   bitmap — `draw()` sẽ ném lỗi và hiệu ứng im lặng không chạy.
 - Trang **Cube dissolve** có mục **Chẩn đoán** kèm **nhật ký sự kiện** (create/start/pause/resume/
-  stop/destroy của từng Activity, kết quả `PixelCopy`, quyết định chạy, số hạt). Mở chat → quay lại →
+  stop/destroy của từng Activity, kết quả `PixelCopy`, quyết định chạy, số hạt) và tên process. Mở chat → quay lại →
   mở Studio → **Làm mới** để kiểm tra mà không cần `adb`.
 
 ## Đã kiểm tra

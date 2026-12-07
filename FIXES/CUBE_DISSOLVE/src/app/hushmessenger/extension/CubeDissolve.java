@@ -49,6 +49,7 @@ public final class CubeDissolve {
     public static final String KEY_SIZE = "cube_size";
     public static final String KEY_SPREAD = "cube_spread";
     public static final String KEY_DUST = "cube_dust";
+    public static final String KEY_ALL = "cube_all";
 
     public static final int DEFAULT_DURATION = 460;
     public static final int DEFAULT_SIZE = 26;
@@ -94,6 +95,8 @@ public final class CubeDissolve {
     private static boolean bootEnter = true;
     private static boolean bootExit = true;
     private static boolean bootDust = true;
+    private static boolean bootAll = true;
+    private static String appProcess = "?";
 
     private static void log(String event) {
         history[historyNext % history.length] =
@@ -121,6 +124,11 @@ public final class CubeDissolve {
         bootEnter = boot.getBoolean(KEY_ENTER, true);
         bootExit = boot.getBoolean(KEY_EXIT, true);
         bootDust = boot.getBoolean(KEY_DUST, true);
+        bootAll = boot.getBoolean(KEY_ALL, true);
+        try {
+            appProcess = application.getProcessName();
+        } catch (Throwable ignored) {
+        }
         bootLoaded = true;
         installed = true;
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
@@ -180,15 +188,19 @@ public final class CubeDissolve {
     // ------------------------------------------------------------------ lifecycle
 
     private static void snapshot(Activity activity) {
-        if (activity == null || !enabled(activity)) {
+        if (activity == null) {
             return;
         }
         boolean thread = isThread(activity);
-        if (!thread && !isList(activity)) {
+        boolean list = isList(activity);
+        lastPauseInfo = name(activity) + " thread=" + thread + " list=" + list;
+        log("pause " + simple(activity) + (thread ? " thread" : list ? " list" : ""));
+        if (!enabled(activity)) {
             return;
         }
-        lastPauseInfo = name(activity) + " thread=" + thread;
-        log("pause " + simple(activity) + " thread=" + thread);
+        if (!thread && !list && !allScreens(activity)) {
+            return;
+        }
         startCapture(activity, thread);
     }
 
@@ -275,10 +287,13 @@ public final class CubeDissolve {
         }
         boolean thread = isThread(activity);
         boolean list = isList(activity);
-        if (!thread && !list) {
-            // Unrelated screen (Studio, permission dialog...). Keep the pending snapshot so the
-            // last real chat transition stays visible in diagnostics; the age check drops it later.
-            log("ignore " + simple(activity));
+        boolean all = allScreens(activity);
+        lastResumeInfo = name(activity) + " thread=" + thread + " list=" + list;
+        if (!thread && !list && !all) {
+            // Unrelated screen and "every screen" is off. Keep the pending snapshot so the last
+            // real chat transition stays visible in diagnostics; the age check drops it later.
+            lastDecision = "ignored screen";
+            log("resume " + simple(activity) + " -> ignored screen");
             return;
         }
 
@@ -291,8 +306,6 @@ public final class CubeDissolve {
         lastThread = false;
         lastAt = 0L;
 
-        lastResumeInfo = name(activity) + " thread=" + thread;
-
         String decision;
         if (bitmap == null || bitmap.isRecycled()) {
             decision = "no snapshot";
@@ -300,6 +313,8 @@ public final class CubeDissolve {
             decision = "stale " + age + "ms";
         } else if (!enabled(activity)) {
             decision = "disabled";
+        } else if (all) {
+            decision = "played";
         } else if (thread == previousThread) {
             decision = "same kind previous=" + shortName(previous);
         } else if (thread && !isListName(previous)) {
@@ -497,6 +512,10 @@ public final class CubeDissolve {
         return bootLoaded ? bootDust : prefs(context).getBoolean(KEY_DUST, true);
     }
 
+    static boolean allScreens(Context context) {
+        return bootLoaded ? bootAll : prefs(context).getBoolean(KEY_ALL, true);
+    }
+
     /** True when a toggle was changed after startup, so Messenger has to restart to apply it. */
     public static boolean restartPending(Context context) {
         if (!bootLoaded) {
@@ -506,7 +525,8 @@ public final class CubeDissolve {
         return preferences.getBoolean(KEY_ENABLED, true) != bootEnabled
                 || preferences.getBoolean(KEY_ENTER, true) != bootEnter
                 || preferences.getBoolean(KEY_EXIT, true) != bootExit
-                || preferences.getBoolean(KEY_DUST, true) != bootDust;
+                || preferences.getBoolean(KEY_DUST, true) != bootDust
+                || preferences.getBoolean(KEY_ALL, true) != bootAll;
     }
 
     private static int clamp(int value, int min, int max) {
@@ -522,9 +542,12 @@ public final class CubeDissolve {
         long age = lastAt == 0L ? -1L : SystemClock.uptimeMillis() - lastAt;
         StringBuilder builder = new StringBuilder(512);
         builder.append("installed=").append(installed).append('\n');
+        builder.append("process=").append(appProcess).append('\n');
         builder.append("enabled=").append(preferences.getBoolean(KEY_ENABLED, true))
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
-                .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true)).append('\n');
+                .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))
+                .append(" all=").append(preferences.getBoolean(KEY_ALL, true))
+                .append(" dust=").append(preferences.getBoolean(KEY_DUST, true)).append('\n');
         builder.append("duration=").append(preferences.getInt(KEY_DURATION, DEFAULT_DURATION))
                 .append(" size=").append(preferences.getInt(KEY_SIZE, DEFAULT_SIZE))
                 .append(" spread=").append(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD)).append('\n');

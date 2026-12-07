@@ -200,6 +200,12 @@ public final class CubeDissolveStudio {
                         ? "Bật: mờ dần rồi tan thành hạt bụi. Tắt: vỡ thành các khối vuông lớn."
                         : "On: fade and dissolve into dust. Off: break into large cubes.",
                 true, restartNotice);
+        toggleRow(ui, main, prefs, CubeDissolve.KEY_ALL,
+                vietnamese ? "Mọi màn hình" : "Every screen",
+                vietnamese
+                        ? "Bật: chạy cho mọi lần chuyển màn hình (chat, ảnh, cài đặt...). Tắt: chỉ chat ↔ danh sách chat."
+                        : "On: animate every screen change (chat, media, settings...). Off: only chat ↔ chat list.",
+                true, restartNotice);
 
         LinearLayout directions = panel(ui, content,
                 vietnamese ? "Áp dụng cho" : "Apply to",
@@ -245,6 +251,7 @@ public final class CubeDissolveStudio {
                         .putBoolean(CubeDissolve.KEY_ENTER, true)
                         .putBoolean(CubeDissolve.KEY_EXIT, true)
                         .putBoolean(CubeDissolve.KEY_DUST, true)
+                        .putBoolean(CubeDissolve.KEY_ALL, true)
                         .putInt(CubeDissolve.KEY_DURATION, CubeDissolve.DEFAULT_DURATION)
                         .putInt(CubeDissolve.KEY_SIZE, CubeDissolve.DEFAULT_SIZE)
                         .putInt(CubeDissolve.KEY_SPREAD, CubeDissolve.DEFAULT_SPREAD)
