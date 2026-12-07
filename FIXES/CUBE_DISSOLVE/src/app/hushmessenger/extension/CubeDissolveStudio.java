@@ -20,6 +20,7 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
@@ -118,6 +119,24 @@ public final class CubeDissolveStudio {
         final SettingsText text = activity.text;
         final boolean vietnamese = text != null && text.isVietnamese();
         final SharedPreferences prefs = CubeDissolve.prefs(activity);
+        final TextView restartHint = ui.text(vietnamese
+                        ? "Cần khởi động lại Messenger để áp dụng thay đổi."
+                        : "Restart Messenger to apply the change.",
+                12, ui.accent, false);
+        restartHint.setVisibility(CubeDissolve.restartPending(activity) ? View.VISIBLE : View.GONE);
+        final Runnable restartNotice = new Runnable() {
+            @Override
+            public void run() {
+                boolean pending = CubeDissolve.restartPending(activity);
+                restartHint.setVisibility(pending ? View.VISIBLE : View.GONE);
+                if (pending) {
+                    Toast.makeText(activity, vietnamese
+                                    ? "Đã lưu. Khởi động lại Messenger để áp dụng."
+                                    : "Saved. Restart Messenger to apply.",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        };
 
         FrameLayout page = new FrameLayout(activity);
         page.setTag("cube_dissolve_page");
@@ -150,8 +169,8 @@ public final class CubeDissolveStudio {
         titles.setPadding(ui.dp(8), 0, 0, 0);
         titles.addView(ui.title("Cube dissolve", 21));
         titles.addView(ui.text(vietnamese
-                        ? "Vỡ khối khi mở chat và khi thoát về danh sách"
-                        : "Cube dissolve when opening a chat and when leaving it",
+                        ? "Tan biến khi mở chat và khi thoát về danh sách"
+                        : "Dissolves when opening a chat and when leaving it",
                 12, ui.muted, false));
         header.addView(titles, new LinearLayout.LayoutParams(0, -2, 1.0f));
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
@@ -164,6 +183,8 @@ public final class CubeDissolveStudio {
         scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1.0f));
 
+        ui.add(content, restartHint, 4);
+
         LinearLayout main = panel(ui, content,
                 vietnamese ? "Hiệu ứng" : "Effect",
                 vietnamese
@@ -172,25 +193,25 @@ public final class CubeDissolveStudio {
         toggleRow(ui, main, prefs, CubeDissolve.KEY_ENABLED,
                 vietnamese ? "Bật hiệu ứng chuyển cảnh" : "Enable the transition effect",
                 vietnamese ? "Tắt để quay lại chuyển cảnh mặc định." : "Turn off to use the default transition.",
-                true);
+                true, restartNotice);
         toggleRow(ui, main, prefs, CubeDissolve.KEY_DUST,
                 vietnamese ? "Kiểu Telegram (hạt bụi)" : "Telegram style (dust)",
                 vietnamese
                         ? "Bật: mờ dần rồi tan thành hạt bụi. Tắt: vỡ thành các khối vuông lớn."
                         : "On: fade and dissolve into dust. Off: break into large cubes.",
-                true);
+                true, restartNotice);
 
         LinearLayout directions = panel(ui, content,
                 vietnamese ? "Áp dụng cho" : "Apply to",
                 vietnamese ? "Có thể bật riêng từng chiều." : "Each direction can be enabled separately.");
         toggleRow(ui, directions, prefs, CubeDissolve.KEY_ENTER,
                 vietnamese ? "Khi mở chat" : "When opening a chat",
-                vietnamese ? "Danh sách chat vỡ khối để lộ đoạn chat." : "The chat list dissolves to reveal the chat.",
-                true);
+                vietnamese ? "Danh sách chat tan biến để lộ đoạn chat." : "The chat list dissolves to reveal the chat.",
+                true, restartNotice);
         toggleRow(ui, directions, prefs, CubeDissolve.KEY_EXIT,
                 vietnamese ? "Khi thoát chat" : "When leaving a chat",
-                vietnamese ? "Đoạn chat vỡ khối để lộ danh sách chat." : "The chat dissolves to reveal the chat list.",
-                true);
+                vietnamese ? "Đoạn chat tan biến để lộ danh sách chat." : "The chat dissolves to reveal the chat list.",
+                true, restartNotice);
 
         LinearLayout tuning = panel(ui, content,
                 vietnamese ? "Tinh chỉnh" : "Tuning",
@@ -304,7 +325,8 @@ public final class CubeDissolveStudio {
     }
 
     private static void toggleRow(SettingsUi ui, LinearLayout panel, final SharedPreferences prefs,
-                                  final String key, String title, String description, boolean fallback) {
+                                  final String key, String title, String description, boolean fallback,
+                                  final Runnable afterChange) {
         LinearLayout row = ui.row();
         row.setGravity(16);
         LinearLayout labels = ui.column();
@@ -326,6 +348,9 @@ public final class CubeDissolveStudio {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 prefs.edit().putBoolean(key, isChecked).apply();
+                if (afterChange != null) {
+                    afterChange.run();
+                }
             }
         });
         ui.add(panel, row, 8);

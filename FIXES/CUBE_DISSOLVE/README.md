@@ -19,14 +19,21 @@ app):
 
 | Control | Default | Key |
 |---|---|---|
-| Enable Cube dissolve | on | `cube_enabled` |
+| Enable the transition effect | on | `cube_enabled` |
+| Telegram style (dust) | on | `cube_dust` |
 | When opening a chat | on | `cube_enter` |
 | When leaving a chat | on | `cube_exit` |
-| Duration (150–700 ms) | 380 | `cube_duration` |
-| Cube size (12–48 dp) | 26 | `cube_size` |
+| Duration (200–900 ms) | 460 | `cube_duration` |
+| Particle/cube size (12–48 dp) | 26 | `cube_size` |
 | Scatter (0–100 %) | 55 | `cube_spread` |
 | Preview effect | — | — |
 | Restore defaults | — | — |
+
+The four switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootEnter`/`bootExit`/
+`bootDust`), so — like the built-in features — changing one takes effect after restarting Messenger.
+`CubeDissolve.restartPending()` compares the current values with that snapshot; the Studio page shows
+a "restart needed" note plus a toast, and `SettingsActivity.updateRestartRow` counts it, which lights
+up the usual **Restart needed** bar. The sliders are read at play time, so they apply immediately.
 
 Preferences live in the existing `hushmessenger` shared preferences file, so they are independent
 from the mod menu's `Settings` store.
@@ -65,6 +72,8 @@ loading time instead of delaying the launch.
   `CubeDissolveStudio.addTile(this)`.
 - `onBackPressed`: call `CubeDissolveStudio.closeIfOpen(this)` first and return when the Cube
   dissolve page was open.
+- `updateRestartRow`: after `RestartWaiting.count(…)`, OR in `CubeDissolve.restartPending(this)` so
+  the restart bar also reports pending Cube dissolve toggles.
 
 `CubeDissolveStudio.addTile` uses reflection only for the private `categoryList` field; the rest uses
 the package-private `SettingsUi` / `SettingsText` API from the same `app.hushmessenger.extension`
@@ -78,7 +87,7 @@ package.
   (commit `553d8721`) with one added line, `CubeDissolve.install(application);`.
 - `src-stub/` — compile-only stubs for `SettingsActivity`, `SettingsUi`, `SettingsText`,
   `StudioControls`; never shipped.
-- `patches/apply_patches.py` — the two `SettingsActivity` hooks.
+- `patches/apply_patches.py` — the three `SettingsActivity` hooks.
 - `patches/build.sh` — end-to-end rebuild.
 
 The later releases' `ChatVault` changes (error log, Studio vault list API) are intentionally not
@@ -114,13 +123,15 @@ APK is untouched.
 - The effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening a chat from a notification
   or another entry point without the list in between does not animate.
 - The Studio page has a **Diagnostics** panel (`installed`, `pause`, `resume`, `decision`, snapshot
-  size/age, `PixelCopy` error, play info) so the transition can be verified without `adb`.
+  size/age, `PixelCopy` error, play info) plus a 64-entry event history (`create`/`start`/`pause`/
+  `resume`/`stop`/`destroy` per activity, copy results, play decision). The history survives a Studio
+  visit, so the last chat transition can still be inspected without `adb`.
 
 ## Verification (static only)
 
 - `javac -source 8 -target 8` against `android.jar` + stubs.
 - `d8 --min-api 28`.
-- `DexTool asm` classes17; `check_dex.py` → `classes=136 methods=1819 fields=686`, class set
+- `DexTool asm` classes17; `check_dex.py` → `classes=136 methods=1820 fields=686`, class set
   unchanged.
 - `apksigner verify` → `Verifies`, v3 only, `CN=MessengerLM Non-Clone`.
 - `aapt2 dump badging` → `com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`.

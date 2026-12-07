@@ -88,6 +88,13 @@ public final class CubeDissolve {
     private static int historyNext;
     private static long historyStart = SystemClock.elapsedRealtime();
 
+    /** Toggle values read once at startup: like the other features, changing them needs a restart. */
+    private static boolean bootLoaded;
+    private static boolean bootEnabled = true;
+    private static boolean bootEnter = true;
+    private static boolean bootExit = true;
+    private static boolean bootDust = true;
+
     private static void log(String event) {
         history[historyNext % history.length] =
                 ((SystemClock.elapsedRealtime() - historyStart) / 100) / 10f + "s " + event;
@@ -109,6 +116,12 @@ public final class CubeDissolve {
         if (application == null || installed) {
             return;
         }
+        SharedPreferences boot = prefs(application);
+        bootEnabled = boot.getBoolean(KEY_ENABLED, true);
+        bootEnter = boot.getBoolean(KEY_ENTER, true);
+        bootExit = boot.getBoolean(KEY_EXIT, true);
+        bootDust = boot.getBoolean(KEY_DUST, true);
+        bootLoaded = true;
         installed = true;
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
@@ -291,9 +304,9 @@ public final class CubeDissolve {
             decision = "same kind previous=" + shortName(previous);
         } else if (thread && !isListName(previous)) {
             decision = "previous not list: " + shortName(previous);
-        } else if (!thread && !prefs(activity).getBoolean(KEY_EXIT, true)) {
+        } else if (!thread && !exitEnabled(activity)) {
             decision = "exit disabled";
-        } else if (thread && !prefs(activity).getBoolean(KEY_ENTER, true)) {
+        } else if (thread && !enterEnabled(activity)) {
             decision = "enter disabled";
         } else {
             decision = "played";
@@ -397,7 +410,7 @@ public final class CubeDissolve {
             int sizeDp = clamp(preferences.getInt(KEY_SIZE, DEFAULT_SIZE), 10, 56);
             int spread = clamp(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD), 0, 100);
             float density = activity.getResources().getDisplayMetrics().density;
-            boolean dust = preferences.getBoolean(KEY_DUST, true);
+            boolean dust = dustEnabled(activity);
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             String info;
@@ -469,7 +482,31 @@ public final class CubeDissolve {
     }
 
     static boolean enabled(Context context) {
-        return prefs(context).getBoolean(KEY_ENABLED, true);
+        return bootLoaded ? bootEnabled : prefs(context).getBoolean(KEY_ENABLED, true);
+    }
+
+    static boolean enterEnabled(Context context) {
+        return bootLoaded ? bootEnter : prefs(context).getBoolean(KEY_ENTER, true);
+    }
+
+    static boolean exitEnabled(Context context) {
+        return bootLoaded ? bootExit : prefs(context).getBoolean(KEY_EXIT, true);
+    }
+
+    static boolean dustEnabled(Context context) {
+        return bootLoaded ? bootDust : prefs(context).getBoolean(KEY_DUST, true);
+    }
+
+    /** True when a toggle was changed after startup, so Messenger has to restart to apply it. */
+    public static boolean restartPending(Context context) {
+        if (!bootLoaded) {
+            return false;
+        }
+        SharedPreferences preferences = prefs(context);
+        return preferences.getBoolean(KEY_ENABLED, true) != bootEnabled
+                || preferences.getBoolean(KEY_ENTER, true) != bootEnter
+                || preferences.getBoolean(KEY_EXIT, true) != bootExit
+                || preferences.getBoolean(KEY_DUST, true) != bootDust;
     }
 
     private static int clamp(int value, int min, int max) {

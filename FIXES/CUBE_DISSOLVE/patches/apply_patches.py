@@ -38,7 +38,30 @@ def main():
           '\n'
           '    iget-object v2, v0, Lapp/hushmessenger/extension/SettingsActivity;->installedControls:Ljava/util/List;\n')
 
-    # 2. Back: close the Cube dissolve page before the normal Studio history.
+    # 2. "Restart needed" bar: toggles are read once at startup, so count a pending
+    #    Cube dissolve change like the built-in features do.
+    patch(studio,
+          '    invoke-static {v1, v0, v2}, Lapp/hushmessenger/extension/RestartWaiting;->count(Landroid/content/SharedPreferences;Ljava/util/Collection;Ljava/util/Map;)I\n'
+          '\n'
+          '    move-result v0\n'
+          '\n'
+          '    iget-object v1, p0, Lapp/hushmessenger/extension/SettingsActivity;->restartRow:Landroid/widget/LinearLayout;\n',
+          '    invoke-static {v1, v0, v2}, Lapp/hushmessenger/extension/RestartWaiting;->count(Landroid/content/SharedPreferences;Ljava/util/Collection;Ljava/util/Map;)I\n'
+          '\n'
+          '    move-result v0\n'
+          '\n'
+          '    invoke-static {p0}, Lapp/hushmessenger/extension/CubeDissolve;->restartPending(Landroid/content/Context;)Z\n'
+          '\n'
+          '    move-result v1\n'
+          '\n'
+          '    if-eqz v1, :cube_dissolve_restart\n'
+          '\n'
+          '    add-int/lit8 v0, v0, 0x1\n'
+          '\n'
+          '    :cube_dissolve_restart\n'
+          '    iget-object v1, p0, Lapp/hushmessenger/extension/SettingsActivity;->restartRow:Landroid/widget/LinearLayout;\n')
+
+    # 3. Back: close the Cube dissolve page before the normal Studio history.
     patch(studio,
           '.method public onBackPressed()V\n'
           '    .locals 2\n'

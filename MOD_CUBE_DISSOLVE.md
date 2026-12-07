@@ -9,7 +9,14 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `6b7f4946df995fb12dc08f6c761166132512169a60a72fb6aed97fd2ca3c4fc0`
+- SHA-256: `45aa24db34a861ae593b3099d18cd91155d0c647f0c4f1ed7f90e679ef20ecf4`
+
+## Bản r4 — bật/tắt giống các tính năng khác
+
+4 công tắc (bật hiệu ứng, kiểu Telegram, mở chat, thoát chat) giờ được đọc **một lần lúc Messenger
+khởi động**, giống các tính năng khác trong Studio. Đổi công tắc sẽ hiện dòng nhắc trong trang và
+thanh **Cần khởi động lại** ở màn hình Settings; khởi động lại Messenger là áp dụng. Hai thanh trượt
+thời gian/kích thước/độ tản vẫn đổi được ngay.
 
 ## Bản r3 — kiểu Telegram
 
@@ -28,18 +35,19 @@ Bên trong có:
 
 | Mục | Mặc định | Ý nghĩa |
 |---|---|---|
-| Bật hiệu ứng chuyển cảnh | Bật | Tắt là quay lại chuyển cảnh mặc định |
-| Kiểu Telegram (hạt bụi) | Bật | Bật: mờ dần rồi tan thành hạt bụi như Telegram xoá tin nhắn. Tắt: vỡ thành khối vuông lớn |
-| Khi mở chat | Bật | Danh sách chat tan biến để lộ đoạn chat |
-| Khi thoát chat | Bật | Đoạn chat tan biến để lộ danh sách chat |
+| Bật hiệu ứng chuyển cảnh | Bật | Tắt là quay lại chuyển cảnh mặc định. Cần khởi động lại Messenger |
+| Kiểu Telegram (hạt bụi) | Bật | Bật: mờ dần rồi tan thành hạt bụi như Telegram xoá tin nhắn. Tắt: vỡ thành khối vuông lớn. Cần khởi động lại Messenger |
+| Khi mở chat | Bật | Danh sách chat tan biến để lộ đoạn chat. Cần khởi động lại Messenger |
+| Khi thoát chat | Bật | Đoạn chat tan biến để lộ danh sách chat. Cần khởi động lại Messenger |
 | Thời gian | 460 ms | 200–900 ms |
-| Kích thước khối | 26 dp | 12–48 dp |
+| Kích thước hạt/khối | 26 dp | 12–48 dp |
 | Độ tản | 55% | 0–100% |
 | Xem thử hiệu ứng | — | Chạy thử ngay trên màn hình Studio |
 | Chẩn đoán | — | Trạng thái hook chuyển cảnh (để kiểm tra khi hiệu ứng không chạy) |
 | Khôi phục mặc định | — | Đưa các giá trị về mặc định |
 
-Mọi thay đổi có hiệu lực ngay, không cần khởi động lại Messenger.
+4 công tắc ở trên cần **khởi động lại Messenger** mới áp dụng (giống các tính năng khác).
+Ba thanh trượt thời gian / kích thước / độ tản áp dụng ngay.
 
 ## Cách hoạt động
 
@@ -49,8 +57,8 @@ Mọi thay đổi có hiệu lực ngay, không cần khởi động lại Messe
 - Kiểu khối vuông (tuỳ chọn): băm ảnh thành lưới khoảng 500 khối, mỗi khối bay theo hướng riêng.
 - Ảnh chụp được giải phóng khi hiệu ứng kết thúc.
 
-Không sửa Activity của Messenger; chỉ thêm 2 hook trong `SettingsActivity` của Studio (thẻ tính
-năng + nút Back) và đăng ký lifecycle callback từ `ChatVault.init`.
+Không sửa Activity của Messenger; chỉ thêm 3 hook trong `SettingsActivity` của Studio (thẻ tính
+năng, nút Back, thanh "Cần khởi động lại") và đăng ký lifecycle callback từ `ChatVault.init`.
 
 Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), chỉ thêm dòng
 `CubeDissolve.install(application);`; không kèm error log hay các thay đổi của release sau.
