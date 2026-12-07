@@ -17,6 +17,10 @@ later chat-list glass / Studio sections.
 `MessengerLM Studio` → **Tính năng / Features** → **Nhóm tính năng / Feature groups** → new tile
 **Cube dissolve**.
 
+> Changelog: bản **r8** mở rộng hook chuyển cảnh sang chat fragment nằm trong `MainActivity` (đang bị
+> bỏ sót khi không có activity pause), nên hiệu ứng hút vào điểm chạm giờ chạy được cho cả chat mở/đóng
+> thông thường; bản **r7** vẫn giữ cho các Activity chat (`MsysThreadViewActivity`).
+
 The tile opens a native Studio page (same panels, buttons, switches and sliders as the rest of the
 app):
 
@@ -136,6 +140,10 @@ APK is untouched.
   transition and ~3 MB transient allocation.
 - With **Every screen** off the effect only runs for `MainActivity` ↔ `*ThreadViewActivity`. Opening
   a chat from a notification or another entry point without the list in between does not animate.
+- Normal chats open as a `*ThreadViewFragment` **inside** `MainActivity`, not as
+  `*ThreadViewActivity`. The fragment lifecycle hooks (`onChatResumed` / `onChatPaused`) now cover
+  both the msys (`X/1oH`) and legacy (`X/1o7`) fragments, so the chat list → chat and chat → list
+  transitions animate even though the activity itself never pauses.
 - The suction target for opening a chat exists only when the chat was opened by a tap on the row.
   Notifications, deep links and keyboard shortcuts have no finger position, so the fragments use the
   old outward burst. For a system back gesture the top-left button is scanned; on builds where

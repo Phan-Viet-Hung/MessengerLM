@@ -27,6 +27,7 @@ import android.view.MotionEvent;
 import android.view.PixelCopy;
 import android.view.SearchEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
@@ -38,15 +39,16 @@ import java.util.List;
 /**
  * "Cube dissolve" transition between the chat list and a chat.
  *
- * <p>Messenger draws the chat list in {@code com.facebook.messenger.neue.MainActivity} and every
- * chat in {@code com.facebook.messaging.msys.thread.fragment.MsysThreadViewActivity}. A real
- * shared-element morph between the two windows is not possible without touching the Litho row
- * internals, so this implementation snapshots the outgoing window, slices it into a grid of cubes
- * and blows the cubes apart while the incoming window is already drawn underneath.</p>
+ * <p>Messenger draws the chat list in {@code com.facebook.messenger.neue.MainActivity} and shows a
+ * chat as a {@code MsysThreadViewFragment} inside that same activity. A real shared-element morph
+ * between the two screens is not possible without touching the Litho row internals, so this
+ * implementation snapshots the outgoing window, slices it into a grid of cubes and blows the cubes
+ * apart while the incoming window is already drawn underneath.</p>
  *
- * <p>The snapshot is taken in {@link Application.ActivityLifecycleCallbacks#onActivityPaused}
- * with {@link PixelCopy} (which can read hardware bitmaps) and replayed in
- * {@code onActivityResumed} of the next activity, so no host activity has to be patched.</p>
+ * <p>The snapshot is taken with {@link PixelCopy} (which can read hardware bitmaps) either when the
+ * host activity leaves (Settings / Studio / notification deep links) or when the chat fragment
+ * pauses after a tap on the row / back button, and it is replayed in {@code onActivityResumed} of
+ * the next activity or from the fragment lifecycle hooks.</p>
  */
 public final class CubeDissolve {
 
@@ -93,6 +95,30 @@ public final class CubeDissolve {
     private static float touchYNorm;
     private static long touchAt;
 
+    /**
+     * Screenshot grabbed when a gesture starts. The chat list and a chat are two fragments of
+     * MainActivity in this build, so the activity never pauses: the snapshot has to be taken at
+     * the tap that opens/closes the chat instead.
+     */
+    private static Bitmap tapBitmap;
+    private static Target tapTarget;
+    private static long tapAt;
+    private static long tapToken;
+    private static boolean tapInFlight;
+    /** The pending snapshot came from a tap on the chat list, so it should open a chat. */
+    private static boolean pendingEnter;
+    /** The chat fragment is showing; only top-left touches can close it. */
+    private static boolean chatOpen;
+    /** Throttles list captures so scrolling does not request a full-window copy per frame. */
+    private static long lastTapCaptureAt;
+
+    /** A chat fragment resumed while the tap snapshot was still being copied. */
+    private static java.lang.ref.WeakReference<Activity> waitingChat =
+            new java.lang.ref.WeakReference<Activity>(null);
+
+    /** When a chat fragment last resumed; a pause followed by a resume is a chat switch, not an exit. */
+    private static long chatResumedAt;
+
     /** A PixelCopy request is still running; the next resumed activity waits for it. */
     private static boolean copyInFlight;
     private static long copyToken;
@@ -106,6 +132,7 @@ public final class CubeDissolve {
     private static String lastResumeInfo = "";
     private static String lastDecision = "none";
     private static String lastPlayInfo = "";
+    private static long lastPlayAt;
     private static String copyError = "";
     private static int failures;
     private static int copyOk;
@@ -223,6 +250,8 @@ public final class CubeDissolve {
         if (activity == null) {
             return;
         }
+        // The activity is leaving; a tap snapshot is only for fragment transitions inside it.
+        discardTap();
         boolean thread = isThread(activity);
         boolean list = isList(activity);
         lastPauseInfo = name(activity) + " thread=" + thread + " list=" + list;
@@ -645,23 +674,260 @@ public final class CubeDissolve {
         }
     }
 
+    /** A scroll is not a navigation tap; drop the touch so the back button is not guessed from it. */
+    private static void forgetTouch() {
+        touchAt = 0L;
+    }
+
+    // ------------------------------------------------------------------ chat fragment
+
+    /**
+     * Called from the chat fragment's {@code onResume}. A chat is a fragment over MainActivity in
+     * this build, so no activity pause ever happens: the outgoing screenshot is the one taken by
+     * the tap that opened the chat.
+     */
+    public static void onChatResumed(final Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        chatOpen = true;
+        chatResumedAt = SystemClock.uptimeMillis();
+        final boolean fromList = pendingEnter;
+        pendingEnter = false;
+        if (!enabled(activity) || !enterEnabled(activity)) {
+            return;
+        }
+        // Resuming because the app came back / a dialog closed is not a list -> chat navigation.
+        if (!fromList && !tapInFlight) {
+            log("chat resume (not from list)");
+            return;
+        }
+        if (chatResumedAt - lastPlayAt < 350L) {
+            return;
+        }
+        if (tapInFlight) {
+            waitingChat = new java.lang.ref.WeakReference<Activity>(activity);
+            log("chat resume (tap copy in flight)");
+            return;
+        }
+        Target target = tapTarget;
+        Bitmap bitmap = takeTap(chatResumedAt, MAX_AGE_MS);
+        if (bitmap == null) {
+            log("chat resume no snapshot");
+            return;
+        }
+        log("chat enter " + simple(activity) + (target == null ? "" : " target=" + target));
+        play(activity, bitmap, target);
+    }
+
+    /**
+     * Called from the chat fragment's {@code onPause}. A pause also happens when a dialog opens
+     * or the app goes to the background, so the snapshot is replayed only after the activity
+     * still has focus and no other chat resumed in the meantime.
+     */
+    public static void onChatPaused(final Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        chatOpen = false;
+        if (!enabled(activity) || !exitEnabled(activity)) {
+            return;
+        }
+        final long pausedAt = SystemClock.uptimeMillis();
+        final Target target = suckEnabled(activity) ? backTarget(activity) : null;
+        if (tapInFlight) {
+            log("chat pause (tap copy in flight)");
+            return;
+        }
+        Bitmap bitmap = takeTap(pausedAt, TOUCH_MAX_AGE_MS * 2);
+        if (bitmap == null) {
+            log("chat pause no snapshot");
+            return;
+        }
+        final Bitmap snapshot = bitmap;
+        activity.getWindow().getDecorView().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (snapshot.isRecycled()) {
+                    return;
+                }
+                if (!activity.hasWindowFocus()) {
+                    log("chat exit abandoned (no focus)");
+                    recycle(snapshot);
+                    return;
+                }
+                if (chatResumedAt > pausedAt) {
+                    log("chat exit abandoned (another chat)");
+                    recycle(snapshot);
+                    return;
+                }
+                if (SystemClock.uptimeMillis() - lastPlayAt < 350L) {
+                    log("chat exit abandoned (already playing)");
+                    recycle(snapshot);
+                    return;
+                }
+                log("chat exit " + simple(activity)
+                        + (target == null ? "" : " target=" + target));
+                play(activity, snapshot, target);
+            }
+        }, 200L);
+    }
+
+    /** Starts a snapshot for the next chat transition; called on touch-down / after a scroll. */
+    private static void startTapCapture(Activity activity, float x, float y) {
+        if (activity == null || !enabled(activity)) {
+            return;
+        }
+        if (!isList(activity) && !isThread(activity)) {
+            return;
+        }
+        if (tapInFlight) {
+            return;
+        }
+        try {
+            View decor = activity.getWindow().getDecorView();
+            int width = decor.getWidth();
+            int height = decor.getHeight();
+            if (width < 32 || height < 32) {
+                return;
+            }
+            float now = SystemClock.uptimeMillis();
+            boolean topLeft = x <= width * 0.32f && y <= height * 0.22f;
+            if (chatOpen && !topLeft) {
+                // Inside a chat only the top-left back button can navigate back to the list.
+                return;
+            }
+            if (!chatOpen && now - lastTapCaptureAt < 350L) {
+                // Scrolling or repeated taps are not navigation taps.
+                return;
+            }
+            lastTapCaptureAt = SystemClock.uptimeMillis();
+            pendingEnter = !chatOpen;
+            float scale = Math.min(1f, 1280f / Math.max(width, height));
+            int bitmapWidth = Math.max(1, Math.round(width * scale));
+            int bitmapHeight = Math.max(1, Math.round(height * scale));
+            final Bitmap bitmap = Bitmap.createBitmap(bitmapWidth, bitmapHeight,
+                    Bitmap.Config.ARGB_8888);
+            bitmap.eraseColor(Color.BLACK);
+            final long token = ++tapToken;
+            final long startedAt = SystemClock.uptimeMillis();
+            tapInFlight = true;
+            tapAt = startedAt;
+            tapTarget = new Target(x / width, y / height, "screen tap");
+            if (tapBitmap != null && tapBitmap != bitmap) {
+                recycle(tapBitmap);
+                tapBitmap = null;
+            }
+            PixelCopy.request(activity.getWindow(), bitmap,
+                    new PixelCopy.OnPixelCopyFinishedListener() {
+                        @Override
+                        public void onPixelCopyFinished(int result) {
+                            if (token != tapToken) {
+                                recycle(bitmap);
+                                return;
+                            }
+                            tapInFlight = false;
+                            if (result != PixelCopy.SUCCESS) {
+                                recycle(bitmap);
+                                log("tap copy fail code=" + result);
+                                return;
+                            }
+                            Activity waiting = waitingChat.get();
+                            waitingChat = new java.lang.ref.WeakReference<Activity>(null);
+                            if (waiting != null && !waiting.isFinishing()) {
+                                Target target = tapTarget;
+                                tapTarget = null;
+                                tapAt = 0L;
+                                log("chat enter (copy done)");
+                                play(waiting, bitmap, target);
+                                return;
+                            }
+                            if (tapBitmap != null && tapBitmap != bitmap) {
+                                recycle(tapBitmap);
+                            }
+                            tapBitmap = bitmap;
+                        }
+                    }, new Handler(Looper.getMainLooper()));
+        } catch (Throwable error) {
+            tapInFlight = false;
+            log("tap capture fail " + describe(error));
+        }
+    }
+
+    /** Takes the pending tap snapshot when it is recent enough; the caller reads tapTarget first. */
+    private static Bitmap takeTap(long now, long maxAge) {
+        Bitmap bitmap = tapBitmap;
+        long at = tapAt;
+        tapBitmap = null;
+        tapTarget = null;
+        tapAt = 0L;
+        if (bitmap == null) {
+            return null;
+        }
+        if (now - at > maxAge) {
+            recycle(bitmap);
+            return null;
+        }
+        return bitmap;
+    }
+
+    /** Drops a pending tap snapshot when MainActivity itself is leaving the screen. */
+    private static void discardTap() {
+        ++tapToken;
+        tapInFlight = false;
+        tapAt = 0L;
+        tapTarget = null;
+        pendingEnter = false;
+        waitingChat = new java.lang.ref.WeakReference<Activity>(null);
+        if (tapBitmap != null) {
+            recycle(tapBitmap);
+            tapBitmap = null;
+        }
+        chatOpen = false;
+    }
+
     /** Window callback wrapper: records ACTION_DOWN, forwards everything unchanged. */
     private static final class TouchRecorder implements Window.Callback {
 
         private final Activity activity;
         private final Window window;
         final Window.Callback delegate;
+        private final int slop;
+        private float downX;
+        private float downY;
+        private boolean moved;
 
         TouchRecorder(Activity activity, Window window, Window.Callback delegate) {
             this.activity = activity;
             this.window = window;
             this.delegate = delegate;
+            this.slop = ViewConfiguration.get(activity).getScaledTouchSlop();
         }
 
         @Override
         public boolean dispatchTouchEvent(MotionEvent event) {
-            if (event != null && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                noteTouch(activity, event.getX(), event.getY());
+            if (event != null) {
+                int action = event.getActionMasked();
+                if (action == MotionEvent.ACTION_DOWN) {
+                    moved = false;
+                    downX = event.getX();
+                    downY = event.getY();
+                    noteTouch(activity, downX, downY);
+                    startTapCapture(activity, downX, downY);
+                } else if (action == MotionEvent.ACTION_MOVE) {
+                    if (!moved && (Math.abs(event.getX() - downX) > slop
+                            || Math.abs(event.getY() - downY) > slop)) {
+                        // A scroll is not a tap on the chat row / back button.
+                        moved = true;
+                        forgetTouch();
+                    }
+                } else if (action == MotionEvent.ACTION_UP
+                        || action == MotionEvent.ACTION_CANCEL) {
+                    if (moved) {
+                        // Keep the snapshot in step with the scrolled position.
+                        startTapCapture(activity, event.getX(), event.getY());
+                    }
+                }
             }
             return delegate.dispatchTouchEvent(event);
         }
@@ -871,6 +1137,7 @@ public final class CubeDissolve {
                         + (suction ? " suck=" + target : "");
             }
             lastPlayInfo = "added " + info;
+            lastPlayAt = SystemClock.uptimeMillis();
             log("play " + info);
         } catch (Throwable error) {
             lastPlayInfo = "failed " + describe(error);

@@ -82,5 +82,35 @@ def main():
           '    const-string v0, "controls"\n')
 
 
+    # 4. Chat fragment lifecycle: a chat is a fragment over MainActivity, so the
+    #    activity never pauses when it opens or closes. The msys and legacy thread
+    #    fragments are hooked directly instead (classes9).
+    chat_fragment('dis/classes9/X/1oH.smali', 'onResume', 2, 3, 'v2')
+    chat_fragment('dis/classes9/X/1oH.smali', 'onPause', 2, 3, 'v2')
+    chat_fragment('dis/classes9/X/1o7.smali', 'onResume', 13, 14, 'v13')
+    chat_fragment('dis/classes9/X/1o7.smali', 'onPause', 5, 6, 'v5')
+
+
+def chat_fragment(path, method, old_locals, new_locals, register):
+    """Add an onChatResumed / onChatPaused call to a thread fragment's lifecycle."""
+    callback = 'onChatResumed' if method == 'onResume' else 'onChatPaused'
+    header = ('.method public %s()V\n'
+              '    .locals %d\n' % (method, old_locals))
+    new_header = ('.method public %s()V\n'
+                  '    .locals %d\n' % (method, new_locals))
+    anchor = ('    invoke-super {p0}, Landroidx/fragment/app/Fragment;->%s()V\n'
+              '\n' % method)
+    hook = (anchor +
+            '    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()'
+            'Landroidx/fragment/app/FragmentActivity;\n'
+            '    move-result-object %s\n'
+            '    invoke-static {%s}, Lapp/hushmessenger/extension/CubeDissolve;->%s'
+            '(Landroid/app/Activity;)V\n'
+            '\n' % (register, register, callback))
+
+    patch(path, header, new_header)
+    patch(path, anchor, hook)
+
+
 if __name__ == '__main__':
     main()

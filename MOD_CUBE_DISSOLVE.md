@@ -5,11 +5,31 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r8-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `831347e83035cfae950898ed15ae5fd5c19b2c1b73b729f7320dd51d78fae6bb`
+- SHA-256: `0a9afc429a012b4b6e43e9cda2fdffc1e4697877dec1ecb12809434f14d12838`
+
+## Bản r8 — hút cho cả đoạn chat trong MessengerLM Studio
+
+Bản r7 hút đúng điểm chạm nhưng chỉ chạy được khi **chat là một Activity riêng** (`MsysThreadViewActivity`,
+được dùng khi mở từ thông báo / deep link / search). Chat mở thông thường từ danh sách trong
+`MainActivity` dưới dạng `MsysThreadViewFragment` (biến thể `X/1oH`) nằm **trong chính** MainActivity,
+nên vòng đời Activity của chat không bao giờ chạy → hiệu ứng bị bỏ sót hoàn toàn.
+
+Bản r8 hook thêm `CubeDissolve.onChatResumed` / `CubeDissolve.onChatPaused` vào hai fragment thread
+(`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) qua `Fragment.getActivity()`:
+
+- **Mở chat** (danh sách → đoạn chat): hiểu đây là fragment transition, lấy snapshot chụp ở chỗ vừa
+  chạm vào dòng (qua `Window.Callback` wrapper có từ bản r7) rồi hút vào đúng điểm đó.
+- **Thoát chat** (đoạn chat → danh sách): lấy snapshot tại nút back trong đoạn chat, hút vào nút quay
+  lại trên đầu (top-left), giữ nguyên logic tự dò vuốt back hệ thống.
+
+Overlay được thêm vào decor của **MainActivity**, nên chat (dùng fragment) vẫn vẽ phía sau → hủy để lộ.
+Activity lifecycle callback của MainActivity vẫn giữ nguyên cho các màn hình Activity khác.
+
+Tắt **Hút vào điểm chạm** để quay về kiểu hạt/khối bay toả như bản r7.
 
 ## Bản r7 — hút vào chỗ vừa ấn
 
