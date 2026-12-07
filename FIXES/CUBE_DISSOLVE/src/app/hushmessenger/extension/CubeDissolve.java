@@ -692,17 +692,19 @@ public final class CubeDissolve {
         if (activity == null) {
             return;
         }
-        chatOpen = true;
-        chatResumedAt = SystemClock.uptimeMillis();
-        final boolean fromList = pendingEnter;
+        // Only a list -> chat navigation enters here with a pending snapshot. Resumes that are not
+        // from a list tap (app return, dialog close, list resuming back from a chat) are ignored,
+        // and onChatPaused already clears the flag when a chat is dismissed.
+        final boolean openingChat = pendingEnter;
         pendingEnter = false;
         if (!enabled(activity) || !enterEnabled(activity)) {
             return;
         }
-        // Resuming because the app came back / a dialog closed is not a list -> chat navigation.
-        if (!fromList) {
-            log("chat resume (not from list)");
+        if (!openingChat) {
+            return;
         }
+        chatOpen = true;
+        chatResumedAt = SystemClock.uptimeMillis();
         if (chatResumedAt - lastPlayAt < 350L) {
             return;
         }

@@ -5,11 +5,19 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r9-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r10-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `ce5e1266b3031bd5b5c75aab3532dc43807ec8171ba55167c383aa811a1c4a8f`
+- SHA-256: `9a7d9b8d7ca8c1931f46278fab95be2c9d363040488e33173eed3e2f1f357542`
+
+## Bản r10 — thoát chat + mở lại đúng đoạn chat
+
+- **Thoát chat**: khi rời khỏi đoạn chat (back vào danh sách chat) phải có animation hút vào nút quay
+  lại trên đầu; có fallback capture nếu không còn snapshot từ chạm.
+- **Mở lại cùng đoạn chat**: luồng resume giờ chỉ coi là mở chat khi có tap trên danh sách đang chờ
+  (flag `pendingEnter`), nên thoát chat xong không còn bị mắc kẹt `chatOpen` — từ đó ấn vào đúng đoạn
+  chat trước đó sẽ được replay đúng.
 
 ## Bản r9 — hút vuông + khôi phục thoát/chat cũ
 
