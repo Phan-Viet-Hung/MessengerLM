@@ -5,11 +5,21 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r11-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r12-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `b2d1596fd4067e0179dcf137499fbe3a27394eb060bd47f06b4200bd6ca2664d`
+- SHA-256: `677c09f3c5e5256f09b59c0db786dbf841dfd705991e9c93dac3a8271bdd027a`
+
+## Bản r12 — capture thoát chat không còn giới hạn vùng top-left
+
+- Trong lúc đang mở chat, mọi chạm đều capture ảnh xuất (exit); chỉ tap trên danh sách mới mang tính
+  mở chat. Bỏ vùng top-left cứng định để nút back luôn có snapshot.
+
+## Bản r11 — log đầy đủ cho thoát/mở chat
+
+- Thêm log vào `startTapCapture` (skip in-flight / in-chat-not-top-left / throttled) và vào luồng thoát
+  (snapshot recycled / no focus / another chat / already playing / play).
 
 ## Bản r10 — thoát chat + mở lại đúng đoạn chat
 
