@@ -58,6 +58,9 @@ public final class CubeDissolve {
     /** Snapshot older than this is not replayed; it means the app was simply backgrounded. */
     private static final long MAX_AGE_MS = 2500L;
 
+    /** With "every screen" on, a cold chat can take several seconds to resume: allow more time. */
+    private static final long MAX_AGE_ALL_MS = 15000L;
+
     private static boolean installed;
 
     /** Ready-to-replay snapshot, kept strongly until it is consumed or replaced. */
@@ -307,12 +310,16 @@ public final class CubeDissolve {
         lastAt = 0L;
 
         String decision;
+        long maxAge = all ? MAX_AGE_ALL_MS : MAX_AGE_MS;
         if (bitmap == null || bitmap.isRecycled()) {
             decision = "no snapshot";
-        } else if (age > MAX_AGE_MS) {
+        } else if (age > maxAge) {
             decision = "stale " + age + "ms";
         } else if (!enabled(activity)) {
             decision = "disabled";
+        } else if (all && list && name(activity).equals(previous)) {
+            // Same list screen again (app start, config change): dissolving it into itself is noise.
+            decision = "same screen";
         } else if (all) {
             decision = "played";
         } else if (thread == previousThread) {

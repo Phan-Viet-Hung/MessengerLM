@@ -62,7 +62,8 @@ No host activity is patched for the transition itself:
    - optional **cube style**: the bitmap is cut into a grid of ~500 cells, each with its own delay,
      radial direction, translation, scale and alpha.
 4. The snapshot is recycled when the animation ends, when it is replaced, or when it is not replayed
-   (older than 2.5 s, same direction, effect disabled, non-list/non-chat activity).
+   (older than 2.5 s in chat/list mode or 15 s in "every screen" mode, same direction, effect
+   disabled, unrelated activity). In "every screen" mode a list dissolving into itself is skipped.
 
 Because the incoming activity is already drawn underneath, the effect also hides part of the chat
 loading time instead of delaying the launch.

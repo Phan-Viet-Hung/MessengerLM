@@ -9,7 +9,16 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `105b94b982ad980b326a366c89cfaa11dbf26caaf41ce146f6696b134dcf5833`
+- SHA-256: `3352b57cb9159a75f0452c9c9a8971bcc6faca08deecc7a54f0375c79fa1a752`
+
+## Bản r6 — mở chat chậm vẫn chạy
+
+Khi bật **Mọi màn hình**, ảnh chụp được giữ tới **15 giây** thay vì 2,5 giây. Lý do: chat lạnh của
+Messenger có thể mất 3–10 giây mới hiện, trước đây ảnh bị coi là "cũ" và bị bỏ ngay trước khi kịp
+chạy hiệu ứng.
+
+Ngoài ra bỏ qua trường hợp danh sách chat tự tan vào chính nó (lúc mở app hoặc xoay màn hình), nên
+không còn vệt nhoè thừa khi khởi động.
 
 ## Bản r5 — chạy cho mọi màn hình
 
