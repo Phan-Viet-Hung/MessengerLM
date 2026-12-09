@@ -106,6 +106,14 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   `exitPlayedAt` guard so the animation never runs twice, and a pause whose window no longer has
   focus (Home, another app, the Studio) is ignored — leaving the app is not a chat dismissal.
   Both hooked fragments pause for the same transition, so a second pause within 80 ms is skipped.
+- **Settling pauses (r16)**: Messenger also pauses the thread fragment while the list → chat
+  transaction settles. A pause within 800 ms of the chat becoming visible, or of the enter dissolve
+  starting, is treated as settling and is ignored. `play()` also supersedes any effect still on
+  screen, so two dissolves can never stack.
+- **Capture ownership (r16)**: only the owner of the in-flight tap capture clears `tapInFlight`
+  (a superseded copy used to leave it stuck and silence every later dissolve), and the PixelCopy
+  exit fallback uses its own sequence instead of invalidating the tap token. A snapshot taken on
+  the wrong screen (list vs chat) is dropped unless it is less than 800 ms old.
 
 ### Studio hooks (the only smali changes)
 
@@ -158,6 +166,8 @@ APK is untouched.
   underneath and the particles/cubes are 2D slices.
 - On a slow first draw the chat can appear after the cubes are gone (short white flash). Lower the
   duration or disable one direction.
+- Leaving a chat within 800 ms of opening it does not animate: that window is reserved for the
+  settling pause Messenger emits during the list → chat transaction.
 - A video chat-list background (`SurfaceView`) is not captured by `PixelCopy(Window)`, so that area
   can be black in the snapshot. The vault base has no video background feature, so this only matters
   if another build adds one.

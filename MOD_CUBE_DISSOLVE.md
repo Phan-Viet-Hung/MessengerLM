@@ -5,11 +5,30 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r15-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r16-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `b7f5b75d6c8efb9a87bb0ccd58861b4202b02c494294f7c6f398097da249bd8a`
+- SHA-256: `98e5e0e4d775a44d9fb7588ecfe5edb7e0b26462b62be8c5fa4adb632771056b`
+
+## Bản r16 — chặn exit giả khi vừa mở chat + sửa `tapInFlight` kẹt
+
+Áp bản vá `CubeDissolve_fix.zip` (kèm ngưỡng nâng từ 600 lên 800 ms theo đúng log thực tế):
+
+- **Exit giả khi vừa mở chat**: Messenger pause thread fragment ngay trong lúc transition
+  list → chat còn đang settle; trước đây pause đó replay snapshot thành exit (chat tan ra lộ list).
+  Giờ pause trong **800 ms** kể từ lúc chat hiện ra, hoặc trong 800 ms kể từ lúc enter chạy, bị bỏ
+  qua (`chat exit skipped (chat just opened, …)`).
+- **Không chồng 2 animation**: `play()` huỷ effect trước khi thêm effect mới; exit bị bỏ nếu enter
+  còn đang chạy (kèm margin `duration + 120 ms`); replay trùng cùng một bitmap bị bỏ.
+- **`tapInFlight` kẹt vĩnh viễn**: callback của capture cũ return sớm khi token bị thay mà không hạ
+  cờ, nên mọi tap sau đó bị bỏ ("tap capture skipped (in flight)"). Thêm `tapCaptureToken` (chỉ chủ
+  sở hữu mới hạ cờ) và `exitCopySeq` riêng cho PixelCopy dự phòng.
+- **Snapshot sai màn hình**: `takeTap` phân biệt ảnh chụp trong chat và ngoài list (`tapFromChat`);
+  ảnh sai màn hình bị bỏ trừ khi vừa chụp < 800 ms.
+- **Enter lần 2 vào đúng chat**: đọc `wasChatOpen` trước khi bật `chatOpen`; nếu trước đó không có
+  chat và vừa có tap trong 1,5 s thì đó chắc chắn là tap mở chat (`recentTapSnapshot`).
+- Chẩn đoán thêm dòng `chat: open=… visible=… enter=… effect=…`.
 
 ## Bản r15 — không chạy hiệu ứng thoát khi rời app / mở Studio
 
