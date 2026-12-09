@@ -5,11 +5,28 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r13-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r14-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `31917d90fd9682f701e94971a7c16104046e19aff18a8eb34cf4d6725377561b`
+- SHA-256: `111826b1f95730334c11385d15f86cdc551c3732c7574c829d8a21ec9342a467`
+
+## Bản r14 — sửa thời điểm thoát chat + mở lại cùng chat
+
+- **Thoát chat** (`CubeDissolve.onChatPaused`): chụp **đồng bộ** màn hình chat ngay lúc pause
+  (`decor.draw()`), rồi chạy hiệu ứng ở **frame kế tiếp** thay vì `postDelayed(200ms)`. Bỏ điều kiện
+  `hasWindowFocus()` vốn có thể huỷ hiệu ứng. Nếu `draw()` gặp hardware bitmap (avatar/ảnh bo tròn)
+  thì tự chuyển sang `PixelCopy` và chạy ngay khi copy xong.
+- **Thêm toggle "Chạy ngay khi bấm nút quay lại"** (`cube_exit_mode`, mặc định tắt, áp dụng ngay):
+  bật thì hiệu ứng chạy ngay tại `ACTION_UP` của nút back (trước khi fragment bị pop); tắt thì chờ
+  `onPause`. Dùng để so sánh hai cách trên máy.
+- **Mở lại cùng một chat**: tách throttle capture của danh sách (`lastListCaptureAt`) khỏi capture
+  trong chat, reset khi thoát chat; bỏ chặn 350 ms ở `onChatResumed`; thêm tín hiệu dự phòng
+  `lastListCaptureAt` khi `pendingEnter` bị xoá giữa fragment transaction. `chatOpen` được bật ở mọi
+  lần chat resume (kể cả khi hiệu ứng bị tắt) để đường thoát luôn biết đang trong chat.
+- Mọi nhánh return sớm của enter/exit đều ghi log rõ ràng vào **Chẩn đoán**.
+- `cube_recover` trả về mặc định `false` (giá trị `true` là phần dư của r13); hiệu ứng thu hồi thật
+  sẽ được nối ở bản sau.
 
 ## Bản r13 — hiệu ứng thu hồi (recovery dissolve)
 
@@ -177,8 +194,9 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
   một `View` riêng. Khi đó bản dựng dùng ước lượng góc trên trái; nếu bạn bấm đúng nút thì luôn
   dùng đúng toạ độ ngón tay.
 - Ảnh chụp lấy trên main thread lúc `onPause`: thêm vài ms mỗi lần chuyển và ~3 MB bộ nhớ tạm.
-- Ảnh chụp dùng `PixelCopy` (không dùng `decor.draw()`) vì Messenger vẽ avatar/ảnh bằng hardware
-  bitmap — `draw()` sẽ ném lỗi và hiệu ứng im lặng không chạy.
+- Ảnh chụp khi thoát chat được **vẽ đồng bộ** (`decor.draw()`) ngay trong `onPause`, nên đúng là
+  màn hình chat chứ không phải danh sách chat đã hiện ra; nếu `draw()` gặp hardware bitmap thì tự
+  chuyển sang `PixelCopy` và chạy ngay khi copy xong.
 - Trang **Cube dissolve** có mục **Chẩn đoán** kèm **nhật ký sự kiện** (create/start/pause/resume/
   stop/destroy của từng Activity, kết quả `PixelCopy`, quyết định chạy, số hạt) và tên process. Mở chat → quay lại →
   mở Studio → **Làm mới** để kiểm tra mà không cần `adb`.
