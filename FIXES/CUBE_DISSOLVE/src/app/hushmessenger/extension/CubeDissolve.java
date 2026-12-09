@@ -70,6 +70,11 @@ public final class CubeDissolve {
     public static final String KEY_SUCK_SHAPE = "cube_suck_shape";
     /** Recovery dissolve: blocks scatter outward then reassemble into the target. */
     public static final String KEY_RECOVER = "cube_recover";
+    /**
+     * Exit trigger: 0 = animate from {@code onPause} with a synchronous screenshot (default),
+     * 1 = animate on the back-arrow tap itself. Applies immediately, no restart.
+     */
+    public static final String KEY_EXIT_MODE = "cube_exit_mode";
 
     public static final int DEFAULT_DURATION = 460;
     public static final int DEFAULT_SIZE = 26;
@@ -111,10 +116,19 @@ public final class CubeDissolve {
     private static boolean tapInFlight;
     /** The pending snapshot came from a tap on the chat list, so it should open a chat. */
     private static boolean pendingEnter;
-    /** The chat fragment is showing; only top-left touches can close it. */
+    /** The chat fragment is showing; taps inside it are exit candidates. */
     private static boolean chatOpen;
-    /** Throttles list captures so scrolling does not request a full-window copy per frame. */
+    /** Throttles in-chat captures so a scroll does not request a full-window copy per frame. */
     private static long lastTapCaptureAt;
+    /**
+     * Separate throttle for the chat list: sharing one timestamp with the in-chat captures made
+     * the list tap that re-opens the same chat get skipped, so the enter dissolve never fired.
+     */
+    private static long lastListCaptureAt;
+    /** When the exit dissolve was already started from the back tap, so the pause must not replay it. */
+    private static long exitPlayedAt;
+    /** The PixelCopy fallback for the exit screenshot is still running. */
+    private static boolean exitCopyInFlight;
 
     /** A chat fragment resumed while the tap snapshot was still being copied. */
     private static java.lang.ref.WeakReference<Activity> waitingChat =
@@ -136,6 +150,7 @@ public final class CubeDissolve {
     private static String lastResumeInfo = "";
     private static String lastDecision = "none";
     private static String lastPlayInfo = "";
+    private static String lastPlayKind = "";
     private static long lastPlayAt;
     private static String copyError = "";
     private static int failures;
@@ -516,6 +531,22 @@ public final class CubeDissolve {
                 && name(activity).equals(touchClass);
     }
 
+    /** The top-left strip that holds the chat back arrow (also used by the tap-driven exit). */
+    private static boolean inBackZone(Activity activity, float x, float y) {
+        try {
+            View decor = activity.getWindow().getDecorView();
+            int width = decor.getWidth();
+            int height = decor.getHeight();
+            if (width <= 0 || height <= 0) {
+                return false;
+            }
+            float top = Math.max(0.10f, statusBarNorm(activity) + 0.12f);
+            return x / width < 0.22f && y / height < top;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     /** Small clickable / labelled view in the top-left corner: the chat back button. */
     private static Target findBackView(Activity activity) {
         try {
@@ -694,20 +725,28 @@ public final class CubeDissolve {
         if (activity == null) {
             return;
         }
-        // Only a list -> chat navigation enters here with a pending snapshot. Resumes that are not
-        // from a list tap (app return, dialog close, list resuming back from a chat) are ignored,
-        // and onChatPaused already clears the flag when a chat is dismissed.
-        final boolean openingChat = pendingEnter;
+        final long resumedAt = SystemClock.uptimeMillis();
+        // A chat is on screen even when the dissolve is disabled: the exit path relies on this
+        // flag to know that a tap inside the thread could be the back arrow.
+        chatOpen = true;
+        chatResumedAt = resumedAt;
+        // Replay the tap snapshot only for a list -> chat navigation. The timestamp of the last
+        // list capture is used as a second signal because pendingEnter can be cleared by a pause
+        // that Messenger dispatches while the fragment transaction is still running.
+        final boolean recentListTap = lastListCaptureAt != 0L
+                && resumedAt - lastListCaptureAt < 1500L;
+        final boolean openingChat = pendingEnter || recentListTap;
         pendingEnter = false;
         if (!enabled(activity) || !enterEnabled(activity)) {
+            log("chat enter skipped (disabled)");
             return;
         }
         if (!openingChat) {
+            log("chat enter skipped (no list tap)");
             return;
         }
-        chatOpen = true;
-        chatResumedAt = SystemClock.uptimeMillis();
-        if (chatResumedAt - lastPlayAt < 350L) {
+        if (SystemClock.uptimeMillis() - lastPlayAt < 120L && "exit".equals(lastPlayKind)) {
+            log("chat enter skipped (exit still playing)");
             return;
         }
         if (tapInFlight) {
@@ -716,13 +755,14 @@ public final class CubeDissolve {
             return;
         }
         Target target = tapTarget;
-        Bitmap bitmap = takeTap(chatResumedAt, MAX_AGE_MS);
+        Bitmap bitmap = takeTap(resumedAt,
+                allScreens(activity) ? MAX_AGE_ALL_MS : MAX_AGE_MS);
         if (bitmap == null) {
             log("chat resume no snapshot");
             return;
         }
         log("chat enter " + simple(activity) + (target == null ? "" : " target=" + target));
-        play(activity, bitmap, target);
+        play(activity, bitmap, target, "enter");
     }
 
     /**
@@ -734,34 +774,42 @@ public final class CubeDissolve {
         if (activity == null) {
             return;
         }
+        final long pausedAt = SystemClock.uptimeMillis();
         chatOpen = false;
         pendingEnter = false;
+        // The list is visible again: the very next row tap must always be captured.
+        lastListCaptureAt = 0L;
+        lastTapCaptureAt = 0L;
         if (!enabled(activity) || !exitEnabled(activity)) {
+            log("chat exit skipped (disabled)");
             return;
         }
-        final long pausedAt = SystemClock.uptimeMillis();
+        if (exitPlayedAt != 0L && pausedAt - exitPlayedAt < 900L) {
+            log("chat exit skipped (already played on back tap)");
+            return;
+        }
         final Target target = suckEnabled(activity) ? backTarget(activity) : null;
-        if (tapInFlight) {
-            log("chat pause (tap copy in flight)");
-            return;
-        }
-        Bitmap bitmap = takeTap(pausedAt, TOUCH_MAX_AGE_MS * 2);
+        // The window still shows the chat at this point, so draw it synchronously. The old
+        // PixelCopy path could resolve after the fragment swap and animate the chat list instead,
+        // and the extra 200 ms delay made the effect start on the wrong screen.
+        Bitmap bitmap = takeTap(pausedAt, 1200L);
+        String source = "tap";
         if (bitmap == null) {
-            log("chat pause no snapshot -> capturing outgoing screen");
-            captureForExit(activity, target, pausedAt);
+            bitmap = captureLegacy(activity);
+            source = "sync";
+        }
+        if (bitmap == null) {
+            log("chat pause no sync snapshot, waiting for pixel copy");
+            captureForExitCopy(activity, target, pausedAt, "pause");
             return;
         }
         final Bitmap snapshot = bitmap;
-        activity.getWindow().getDecorView().postDelayed(new Runnable() {
+        final String from = source;
+        activity.getWindow().getDecorView().post(new Runnable() {
             @Override
             public void run() {
                 if (snapshot.isRecycled()) {
                     log("chat exit abandoned (snapshot recycled)");
-                    return;
-                }
-                if (!activity.hasWindowFocus()) {
-                    log("chat exit abandoned (no focus)");
-                    recycle(snapshot);
                     return;
                 }
                 if (chatResumedAt > pausedAt) {
@@ -769,29 +817,65 @@ public final class CubeDissolve {
                     recycle(snapshot);
                     return;
                 }
-                if (SystemClock.uptimeMillis() - lastPlayAt < 350L) {
+                if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
                     log("chat exit abandoned (already playing)");
                     recycle(snapshot);
                     return;
                 }
-                log("chat exit " + simple(activity)
+                log("chat exit (" + from + ") " + simple(activity)
                         + (target == null ? "" : " target=" + target));
-                play(activity, snapshot, target);
+                play(activity, snapshot, target, "exit");
             }
-        }, 200L);
+        });
+    }
+
+    /** Runs the exit dissolve on the back-arrow tap, before the fragment is popped. */
+    private static void playExitOnTap(Activity activity, float x, float y) {
+        if (!chatOpen || !enabled(activity) || !exitEnabled(activity)) {
+            return;
+        }
+        long now = SystemClock.uptimeMillis();
+        if (exitPlayedAt != 0L && now - exitPlayedAt < 900L) {
+            return;
+        }
+        Target target = null;
+        if (suckEnabled(activity)) {
+            View decor = activity.getWindow().getDecorView();
+            int width = Math.max(1, decor.getWidth());
+            int height = Math.max(1, decor.getHeight());
+            target = new Target(x / width, y / height, "back tap");
+        }
+        Bitmap bitmap = takeTap(now, 1500L);
+        String source = "tap";
+        if (bitmap == null) {
+            bitmap = captureLegacy(activity);
+            source = "sync";
+        }
+        if (bitmap == null) {
+            log("chat exit tap no sync snapshot, waiting for pixel copy");
+            captureForExitCopy(activity, target, now, "back tap");
+            return;
+        }
+        exitPlayedAt = now;
+        log("chat exit (back tap, " + source + ") "
+                + simple(activity) + (target == null ? "" : " target=" + target));
+        play(activity, bitmap, target, "exit");
     }
 
     /**
-     * Fallback for leaving a chat without a recorded tap (system back handled by the fragment
-     * manager): capture the outgoing screen straight from the window and dissolve into the back
-     * button position.
+     * PixelCopy fallback for the exit screenshot. Used only when the synchronous draw fails, which
+     * happens when the thread view contains a hardware bitmap (avatars / rounded images).
      */
-    private static void captureForExit(final Activity activity, final Target target, final long pausedAt) {
+    private static void captureForExitCopy(final Activity activity, final Target target,
+                                           final long pausedAt, final String reason) {
+        if (exitCopyInFlight) {
+            log("chat exit copy already running");
+            return;
+        }
         final long token = ++tapToken;
-        final Activity host = activity;
-        final Target hostTarget = target;
+        final Bitmap bitmap;
         try {
-            View decor = host.getWindow().getDecorView();
+            View decor = activity.getWindow().getDecorView();
             int width = decor.getWidth();
             int height = decor.getHeight();
             if (width < 32 || height < 32) {
@@ -799,39 +883,45 @@ public final class CubeDissolve {
                 return;
             }
             float scale = Math.min(1f, 1280f / Math.max(width, height));
-            final Bitmap bitmap = Bitmap.createBitmap(Math.max(1, (int) Math.round(width * scale)),
+            bitmap = Bitmap.createBitmap(Math.max(1, (int) Math.round(width * scale)),
                     Math.max(1, (int) Math.round(height * scale)), Bitmap.Config.ARGB_8888);
             bitmap.eraseColor(Color.BLACK);
-            PixelCopy.request(host.getWindow(), bitmap,
-                    new PixelCopy.OnPixelCopyFinishedListener() {
-                        @Override
-                        public void onPixelCopyFinished(int result) {
-                            if (token != tapToken) {
-                                recycle(bitmap);
-                                return;
-                            }
-                            if (result != PixelCopy.SUCCESS) {
-                                recycle(bitmap);
-                                log("chat exit copy fail code=" + result);
-                                return;
-                            }
-                            if (chatResumedAt > pausedAt
-                                    || SystemClock.uptimeMillis() - lastPlayAt < 350L) {
-                                recycle(bitmap);
-                                return;
-                            }
-                            if (!host.hasWindowFocus()) {
-                                recycle(bitmap);
-                                return;
-                            }
-                            log("chat exit (fallback copy) " + simple(host)
-                                    + (hostTarget == null ? "" : " target=" + hostTarget));
-                            play(host, bitmap, hostTarget);
-                        }
-                    }, new Handler(Looper.getMainLooper()));
         } catch (Throwable error) {
-            log("chat exit capture fail " + describe(error));
+            log("chat exit alloc fail " + describe(error));
+            return;
         }
+        exitCopyInFlight = true;
+        PixelCopy.request(activity.getWindow(), bitmap,
+                new PixelCopy.OnPixelCopyFinishedListener() {
+                    @Override
+                    public void onPixelCopyFinished(int result) {
+                        exitCopyInFlight = false;
+                        if (result != PixelCopy.SUCCESS) {
+                            recycle(bitmap);
+                            log("chat exit copy fail code=" + result);
+                            return;
+                        }
+                        if (token != tapToken) {
+                            recycle(bitmap);
+                            log("chat exit copy abandoned (superseded)");
+                            return;
+                        }
+                        if (chatResumedAt > pausedAt) {
+                            recycle(bitmap);
+                            log("chat exit copy abandoned (another chat)");
+                            return;
+                        }
+                        if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
+                            recycle(bitmap);
+                            log("chat exit copy abandoned (already playing)");
+                            return;
+                        }
+                        exitPlayedAt = SystemClock.uptimeMillis();
+                        log("chat exit (" + reason + ", copy) " + simple(activity)
+                                + (target == null ? "" : " target=" + target));
+                        play(activity, bitmap, target, "exit");
+                    }
+                }, new Handler(Looper.getMainLooper()));
     }
 
     /** Starts a snapshot for the next chat transition; called on touch-down / after a scroll. */
@@ -860,11 +950,11 @@ public final class CubeDissolve {
                 lastTapCaptureAt = now;
                 pendingEnter = false;
             } else {
-                if (now - lastTapCaptureAt < 350L) {
-                    log("tap capture skipped (throttled)");
+                if (now - lastListCaptureAt < 350L) {
+                    log("tap capture skipped (list throttled)");
                     return;
                 }
-                lastTapCaptureAt = now;
+                lastListCaptureAt = now;
                 pendingEnter = true;
             }
             float scale = Math.min(1f, 1280f / Math.max(width, height));
@@ -903,7 +993,7 @@ public final class CubeDissolve {
                                 tapTarget = null;
                                 tapAt = 0L;
                                 log("chat enter (copy done)");
-                                play(waiting, bitmap, target);
+                                play(waiting, bitmap, target, "enter");
                                 return;
                             }
                             if (tapBitmap != null && tapBitmap != bitmap) {
@@ -948,6 +1038,9 @@ public final class CubeDissolve {
             tapBitmap = null;
         }
         chatOpen = false;
+        lastListCaptureAt = 0L;
+        lastTapCaptureAt = 0L;
+        exitPlayedAt = 0L;
     }
 
     /** Window callback wrapper: records ACTION_DOWN, forwards everything unchanged. */
@@ -990,6 +1083,11 @@ public final class CubeDissolve {
                     if (moved) {
                         // Keep the snapshot in step with the scrolled position.
                         startTapCapture(activity, event.getX(), event.getY());
+                    } else if (action == MotionEvent.ACTION_UP
+                            && exitModeOnTap(activity)
+                            && inBackZone(activity, downX, downY)) {
+                        // Optional trigger: dissolve on the tap itself, before the fragment pops.
+                        playExitOnTap(activity, downX, downY);
                     }
                 }
             }
@@ -1120,7 +1218,11 @@ public final class CubeDissolve {
 
     // ------------------------------------------------------------------ capture / play
 
-    /** Software capture used only for the Studio preview and as a PixelCopy fallback. */
+    /**
+     * Software capture used for the Studio preview and for the synchronous exit screenshot. Drawing
+     * the decor on the main thread gives exactly the screen that is on display right now, so the
+     * exit animation cannot race with the fragment swap the way PixelCopy did.
+     */
     private static Bitmap captureLegacy(Activity activity) {
         try {
             View decor = activity.getWindow().getDecorView();
@@ -1133,6 +1235,7 @@ public final class CubeDissolve {
             int bitmapWidth = Math.max(1, Math.round(width * scale));
             int bitmapHeight = Math.max(1, Math.round(height * scale));
             Bitmap bitmap = Bitmap.createBitmap(bitmapWidth, bitmapHeight, Bitmap.Config.ARGB_8888);
+            bitmap.eraseColor(Color.BLACK);
             Canvas canvas = new Canvas(bitmap);
             canvas.scale(scale, scale);
             decor.draw(canvas);
@@ -1146,10 +1249,14 @@ public final class CubeDissolve {
     }
 
     public static void play(Activity activity, Bitmap bitmap) {
-        play(activity, bitmap, null);
+        play(activity, bitmap, null, "");
     }
 
     public static void play(Activity activity, Bitmap bitmap, Target target) {
+        play(activity, bitmap, target, "");
+    }
+
+    private static void play(Activity activity, Bitmap bitmap, Target target, String kind) {
         if (activity == null || bitmap == null || bitmap.isRecycled()) {
             recycle(bitmap);
             return;
@@ -1208,6 +1315,7 @@ public final class CubeDissolve {
                         + (suction ? " recover=" + recover : "") + (suction ? " suck=" + target : "");
             }
             lastPlayInfo = "added " + info;
+            lastPlayKind = kind;
             lastPlayAt = SystemClock.uptimeMillis();
             log("play " + info);
         } catch (Throwable error) {
@@ -1286,6 +1394,11 @@ public final class CubeDissolve {
         return bootLoaded ? bootSuck : prefs(context).getBoolean(KEY_SUCK, true);
     }
 
+    /** True when the exit dissolve runs on the back tap instead of on the fragment pause. */
+    static boolean exitModeOnTap(Context context) {
+        return prefs(context).getInt(KEY_EXIT_MODE, 0) != 0;
+    }
+
     /** True when a toggle was changed after startup, so Messenger has to restart to apply it. */
     public static boolean restartPending(Context context) {
         if (!bootLoaded) {
@@ -1322,7 +1435,9 @@ public final class CubeDissolve {
                 .append(" suck=").append(preferences.getBoolean(KEY_SUCK, true)).append('\n');
         builder.append("duration=").append(preferences.getInt(KEY_DURATION, DEFAULT_DURATION))
                 .append(" size=").append(preferences.getInt(KEY_SIZE, DEFAULT_SIZE))
-                .append(" spread=").append(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD)).append('\n');
+                .append(" spread=").append(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD))
+                .append(" exit-mode=").append(preferences.getInt(KEY_EXIT_MODE, 0) == 0
+                        ? "sync" : "tap").append('\n');
         builder.append("pause: ").append(lastPauseInfo).append('\n');
         builder.append("resume: ").append(lastResumeInfo).append('\n');
         builder.append("decision: ").append(lastDecision).append('\n');
@@ -1333,7 +1448,8 @@ public final class CubeDissolve {
                 .append(" class=").append(lastClass).append('\n');
         builder.append("copy: ").append(copyInFlight ? "in-flight" : "idle")
                 .append(" error=").append(copyError.length() == 0 ? "-" : copyError).append('\n');
-        builder.append("play: ").append(lastPlayInfo.length() == 0 ? "-" : lastPlayInfo).append('\n');
+        builder.append("play: ").append(lastPlayInfo.length() == 0 ? "-" : lastPlayInfo)
+                .append(" last=").append(lastPlayKind.length() == 0 ? "-" : lastPlayKind).append('\n');
         builder.append("failures=").append(failures).append('\n');
         builder.append("-- history --");
         int count = Math.min(historyNext, history.length);

@@ -35,6 +35,7 @@ app):
 | Every screen | on | `cube_all` |
 | When opening a chat | on | `cube_enter` |
 | When leaving a chat | on | `cube_exit` |
+| Exit runs on the back tap (`cube_exit_mode`) | off (sync on pause) | `cube_exit_mode` |
 | Duration (200–900 ms) | 460 | `cube_duration` |
 | Particle/cube size (12–48 dp) | 26 | `cube_size` |
 | Scatter (0–100 %) | 55 | `cube_spread` |
@@ -45,6 +46,8 @@ The six switches are read once in `CubeDissolve.install()` (`bootEnabled`/`bootE
 `bootDust`/`bootAll`/`bootSuck`), so — like the built-in features — changing one takes effect after
 restarting Messenger.
 The **Suction shape** switch is read live in `CubeDissolve.play()`, so it applies immediately.
+The **Exit runs on the back tap** (`cube_exit_mode`) switch is also read live: off = capture at
+`onPause` with a synchronous draw, on = run the dissolve on the back-arrow `ACTION_UP`.
 `CubeDissolve.restartPending()` compares the current values with that snapshot; the Studio page shows
 a "restart needed" note plus a toast, and `SettingsActivity.updateRestartRow` counts it, which lights
 up the usual **Restart needed** bar. The sliders are read at play time, so they apply immediately.
@@ -85,6 +88,22 @@ No host activity is patched for the transition itself:
 
 Because the incoming activity is already drawn underneath, the effect also hides part of the chat
 loading time instead of delaying the launch.
+
+### Chat fragments (r8+, timing reworked in r14)
+
+In this build a chat is a fragment over `MainActivity`, so the activity never pauses. The two thread
+fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) call
+`CubeDissolve.onChatResumed` / `onChatPaused` from their own `onResume` / `onPause` (classes9.dex).
+
+- **Enter**: the snapshot taken by the list tap is replayed when the chat resumes. The list capture
+  timestamp is a backup signal for `pendingEnter`, so a pause dispatched in the middle of the
+  fragment transaction cannot swallow the animation (this was the "re-opening the same chat has no
+  effect" bug).
+- **Exit**: `onChatPaused` first draws the chat synchronously (`decor.draw()`), which is the screen
+  that is still on display, and plays on the next frame. If the draw hits a hardware bitmap it falls
+  back to `PixelCopy` and plays as soon as the copy finishes. The optional `cube_exit_mode` switch
+  instead plays on the back-arrow `ACTION_UP`, before the fragment is popped. Both paths share an
+  `exitPlayedAt` guard so the animation never runs twice.
 
 ### Studio hooks (the only smali changes)
 

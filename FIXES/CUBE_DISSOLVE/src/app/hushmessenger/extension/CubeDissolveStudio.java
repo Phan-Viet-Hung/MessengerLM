@@ -274,6 +274,29 @@ public final class CubeDissolveStudio {
                 vietnamese ? "Đoạn chat vỡ ra và hút vào nút quay lại để lộ danh sách chat."
                         : "The chat breaks up and is pulled into the back button.",
                 true, restartNotice);
+        LinearLayout exitModeRow = ui.row();
+        exitModeRow.setGravity(16);
+        LinearLayout exitModeLabels = ui.column();
+        exitModeLabels.addView(ui.text(vietnamese
+                ? "Chạy ngay khi bấm nút quay lại" : "Animate on the back tap", 15, ui.text, false));
+        exitModeLabels.addView(ui.text(vietnamese
+                        ? "Bật: hiệu ứng chạy đúng lúc bấm nút quay lại. Tắt: chờ chat đóng rồi chạy với ảnh chụp đồng bộ."
+                        : "On: the dissolve runs on the tap itself. Off: it waits for the chat to close and uses a synchronous screenshot.",
+                12, ui.muted, false));
+        exitModeRow.addView(exitModeLabels, new LinearLayout.LayoutParams(0, -2, 1.0f));
+        final Switch exitModeSwitch = ui.toggle(CubeDissolve.KEY_EXIT_MODE,
+                vietnamese ? "Thoát chat: bấm nút / chờ đóng" : "Exit: tap / pause",
+                vietnamese ? "Áp dụng ngay, không cần khởi động lại."
+                        : "Applies immediately, no restart needed.",
+                prefs.getInt(CubeDissolve.KEY_EXIT_MODE, 0) != 0);
+        exitModeRow.addView(exitModeSwitch);
+        exitModeSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putInt(CubeDissolve.KEY_EXIT_MODE, isChecked ? 1 : 0).apply();
+            }
+        });
+        ui.add(directions, exitModeRow, 8);
 
         LinearLayout tuning = panel(ui, content,
                 vietnamese ? "Tinh chỉnh" : "Tuning",
