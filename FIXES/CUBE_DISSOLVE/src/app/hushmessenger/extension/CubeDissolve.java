@@ -138,12 +138,10 @@ public final class CubeDissolve {
      * A chat has to stay visible this long before its pause counts as a real exit. Messenger
      * pauses the thread fragment while the list -> chat transaction is still settling, and that
      * pause used to replay the snapshot as an exit dissolve straight on top of the enter one.
-     * The observed pause landed exactly at the end of the enter animation (606 ms), so 800 ms
-     * leaves a margin above the longest default duration.
      */
-    private static final long MIN_CHAT_VISIBLE_MS = 800L;
+    private static final long MIN_CHAT_VISIBLE_MS = 600L;
     /** No exit dissolve while the enter dissolve is still on screen. */
-    private static final long MIN_EXIT_AFTER_ENTER_MS = 800L;
+    private static final long MIN_EXIT_AFTER_ENTER_MS = 600L;
     /** When the enter dissolve last started. */
     private static long enterPlayedAt;
     /** The pending tap snapshot was captured with a chat on screen (so it is an exit snapshot). */
@@ -168,6 +166,23 @@ public final class CubeDissolve {
 
     /** When a chat fragment last resumed; a pause followed by a resume is a chat switch, not an exit. */
     private static long chatResumedAt;
+
+    /**
+     * When the host activity last resumed and which one it was. Messenger also resumes a cached
+     * thread fragment when the chat list comes back to the foreground (no chat on screen), and
+     * treating that as "a chat is open" left {@code chatOpen} raised on the list: the next row tap
+     * was then read as an in-chat tap, so the enter dissolve never fired on the second visit.
+     */
+    private static long activityResumedAt;
+    private static String activityResumedName = "";
+
+    /**
+     * The chat exit dissolve owns the screen until this timestamp. Messenger fires a burst of
+     * incidental activity resumes right after the thread fragment pops (intent handlers, thread
+     * settings); each of them used to play its own dissolve and supersede the exit one, which is
+     * why leaving a chat looked like it had no back animation at all.
+     */
+    private static long chatExitUntil;
 
     /** A PixelCopy request is still running; the next resumed activity waits for it. */
     private static boolean copyInFlight;
@@ -252,6 +267,8 @@ public final class CubeDissolve {
             @Override
             public void onActivityResumed(Activity activity) {
                 try {
+                    activityResumedAt = SystemClock.uptimeMillis();
+                    activityResumedName = name(activity);
                     // Watch touches on the two screens we animate so the dissolve can be pulled
                     // into the chat row that was pressed / the back button in the chat header.
                     observeTouches(activity);
@@ -299,6 +316,15 @@ public final class CubeDissolve {
 
     private static void snapshot(Activity activity) {
         if (activity == null) {
+            return;
+        }
+        if (SystemClock.uptimeMillis() < chatExitUntil) {
+            // The chat exit dissolve is already animating this transition. Storing the chat
+            // screenshot here made the next resume replay a stale chat picture on top of the
+            // list, which reads as "it jumped back to the chat and left again on its own".
+            log("pause " + simple(activity) + " (chat exit playing)");
+            discardTap();
+            stopObserving(activity);
             return;
         }
         // The activity is leaving; a tap snapshot is only for fragment transitions inside it.
@@ -405,6 +431,21 @@ public final class CubeDissolve {
 
     private static void replay(Activity activity) {
         if (activity == null) {
+            return;
+        }
+        if (SystemClock.uptimeMillis() < chatExitUntil) {
+            // A dissolve from the chat is still running and it is the right animation for this
+            // transition. Playing the stored snapshot here removed it from the screen ("no back
+            // effect when the thread closes") and replaced it with an unrelated burst.
+            Bitmap pending = lastBitmap;
+            lastBitmap = null;
+            lastTarget = null;
+            lastClass = "";
+            lastThread = false;
+            lastAt = 0L;
+            recycle(pending);
+            lastDecision = "chat exit playing";
+            log("resume " + simple(activity) + " -> skipped (chat exit playing)");
             return;
         }
         boolean thread = isThread(activity);
@@ -762,11 +803,17 @@ public final class CubeDissolve {
         // apart from a chat switch inside the thread screen.
         final boolean wasChatOpen = chatOpen;
         final long tapAge = tapAt == 0L ? -1L : resumedAt - tapAt;
-        // A chat is on screen even when the dissolve is disabled: the exit path relies on this
-        // flag to know that a tap inside the thread could be the back arrow.
-        chatOpen = true;
+        // Where the pending snapshot came from. A capture taken inside the thread must never be
+        // replayed as a list -> chat dissolve; that is what put a dissolve on screen every time
+        // Messenger re-resumed the cached thread fragment after a tap in the conversation.
+        final boolean tapOrigin = tapFromChat;
+        // Did the host activity resume in the same breath? Messenger resumes a cached thread
+        // fragment when the list comes back to the foreground, and that resume is not a
+        // navigation the user made.
+        final boolean hostJustResumed = activityResumedAt != 0L
+                && resumedAt - activityResumedAt < 350L
+                && name(activity).equals(activityResumedName);
         chatResumedAt = resumedAt;
-        chatVisibleAt = resumedAt;
         // A fresh enter cancels any exit bookkeeping from the previous screen.
         exitPlayedAt = 0L;
         lastPauseAt = 0L;
@@ -775,21 +822,35 @@ public final class CubeDissolve {
         // that Messenger dispatches while the fragment transaction is still running.
         final boolean recentListTap = lastListCaptureAt != 0L
                 && resumedAt - lastListCaptureAt < 1500L;
-        // No chat was on screen before this resume, so a tap captured in the last second and a
-        // half is the row that opened it. This is what the second visit to the same thread was
-        // missing: pendingEnter had been cleared and lastListCaptureAt was still reset by the
-        // pause, so the dissolve was skipped while another row (fresh capture) still worked.
-        final boolean recentTapSnapshot = !wasChatOpen && tapAge >= 0L && tapAge < 1500L;
+        // No chat was on screen before this resume, so a tap captured on the list in the last
+        // second and a half is the row that opened it. This is what the second visit to the same
+        // thread was missing: pendingEnter had been cleared and lastListCaptureAt was still reset
+        // by the pause, so the dissolve was skipped while another row still worked.
+        final boolean recentTapSnapshot = !wasChatOpen && !tapOrigin
+                && tapAge >= 0L && tapAge < 1500L;
         final boolean openingChat = pendingEnter || recentListTap || recentTapSnapshot;
         pendingEnter = false;
         if (!enabled(activity) || !enterEnabled(activity)) {
+            // A chat is on screen even when the dissolve is disabled: the exit path relies on this
+            // flag to know that a tap inside the thread could be the back arrow.
+            chatOpen = true;
+            chatVisibleAt = resumedAt;
             log("chat enter skipped (disabled)");
             return;
         }
         if (!openingChat) {
+            // Only keep the chat "open" when it really was: a cached fragment resuming right after
+            // the host activity came back must leave chatOpen down, otherwise the next row tap is
+            // read as an in-chat tap (no capture on the list) and the enter dissolve never fires.
+            chatOpen = wasChatOpen || !hostJustResumed;
+            if (chatOpen) {
+                chatVisibleAt = resumedAt;
+            }
             log("chat enter skipped (no list tap)");
             return;
         }
+        chatOpen = true;
+        chatVisibleAt = resumedAt;
         if (SystemClock.uptimeMillis() - lastPlayAt < 120L && "exit".equals(lastPlayKind)) {
             log("chat enter skipped (exit still playing)");
             return;
@@ -1159,7 +1220,9 @@ public final class CubeDissolve {
             recycle(tapBitmap);
             tapBitmap = null;
         }
-        chatOpen = false;
+        // chatOpen is owned by the thread fragment callbacks only: this runs on every activity
+        // pause, including the transparent activities Messenger opens over a chat, and clearing it
+        // there made the next in-chat tap look like a row tap on the list.
         lastListCaptureAt = 0L;
         lastTapCaptureAt = 0L;
         exitPlayedAt = 0L;
@@ -1418,8 +1481,8 @@ public final class CubeDissolve {
             long now = SystemClock.uptimeMillis();
             // Never let an exit dissolve ride on top of the enter dissolve that is still playing:
             // that is exactly the "it goes into the chat and immediately slides back" report.
-            // The observed stray pause landed at the very end of the enter animation, so keep a
-            // margin above the configured duration as well.
+            // The stray pause observed in the r15 log landed at 606 ms, i.e. exactly when the
+            // enter animation ended, so keep a small margin above the duration.
             if ("exit".equals(kind) && "enter".equals(lastPlayKind)
                     && now - lastPlayAt < Math.max(MIN_EXIT_AFTER_ENTER_MS, duration + 120L)) {
                 lastPlayInfo = "dropped exit on top of enter";
@@ -1479,6 +1542,13 @@ public final class CubeDissolve {
             lastPlayAt = now;
             if ("enter".equals(kind)) {
                 enterPlayedAt = now;
+                // A chat is opening again: the window that protects the exit dissolve is over.
+                chatExitUntil = 0L;
+            } else if ("exit".equals(kind)) {
+                // Keep this dissolve on screen until it finishes. Messenger resumes a handful of
+                // incidental activities right after the thread pops and each of them used to
+                // supersede it, so the back animation was never seen.
+                chatExitUntil = now + duration + 40L;
             }
             log("play " + info);
         } catch (Throwable error) {
@@ -1590,6 +1660,7 @@ public final class CubeDissolve {
         StringBuilder builder = new StringBuilder(512);
         builder.append("installed=").append(installed).append('\n');
         builder.append("process=").append(appProcess).append('\n');
+        builder.append("build=r3 exit-guard\n");
         builder.append("enabled=").append(preferences.getBoolean(KEY_ENABLED, true))
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
                 .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))
@@ -1615,6 +1686,9 @@ public final class CubeDissolve {
                 .append(" enter=").append(enterPlayedAt == 0L ? "-"
                         : (SystemClock.uptimeMillis() - enterPlayedAt) + "ms")
                 .append(" effect=").append(activeEffectKind.length() == 0 ? "-" : activeEffectKind)
+                .append(" exitWin=")
+                .append(chatExitUntil <= SystemClock.uptimeMillis() ? "-"
+                        : (chatExitUntil - SystemClock.uptimeMillis()) + "ms")
                 .append("\n");
         builder.append("copy: ").append(copyInFlight ? "in-flight" : "idle")
                 .append(" error=").append(copyError.length() == 0 ? "-" : copyError).append('\n');

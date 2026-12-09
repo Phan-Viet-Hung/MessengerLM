@@ -5,11 +5,36 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r16-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r17-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `98e5e0e4d775a44d9fb7588ecfe5edb7e0b26462b62be8c5fa4adb632771056b`
+- SHA-256: `12a5d807979ae60ea24663df29b4a06b2f2cced520a69b48f248b61ac7ad576c`
+
+## Bản r17 — mở lại chat lần 2, giữ hiệu ứng thoát khi thread đóng
+
+Áp bản vá `CubeDissolve_fix (1).zip` (vòng 3). Chẩn đoán có thêm dòng `build=r3 exit-guard`
+để biết đã nạp đúng bản.
+
+- **Mở lại cùng chat lần 2 không có hiệu ứng**: fragment chat còn trong cache được Messenger
+  resume lại khi list hiện về (`chat enter skipped (no list tap)`) nhưng code cũ vẫn bật
+  `chatOpen = true`. Tap vào row sau đó bị phân loại là tap **trong chat** → không ghi
+  `lastListCaptureAt`, xoá `pendingEnter` → enter bị bỏ. Giờ có `activityResumedAt` /
+  `activityResumedName`: resume fragment tới trong 350 ms sau khi chính activity host resume mà
+  trước đó chat đang đóng thì **không** bật `chatOpen`.
+- **Hiệu ứng thoát bị đá khỏi màn hình**: Messenger resume vài activity phụ
+  (`SecureSameTaskIntentHandlerActivity`) ngay sau khi thread pop; mỗi activity đó replay snapshot
+  và thay hiệu ứng thoát bằng một burst khác. Thêm cửa sổ `chatExitUntil = duration + 40 ms`:
+  trong lúc hiệu ứng thoát còn chạy, `replay()` và `snapshot()` bị bỏ qua, nên hiệu ứng vào nút
+  back hiện đủ.
+- **`chatOpen` bị hạ sai**: `discardTap()` chạy ở mọi activity pause (kể cả activity trong suốt mở
+  đè lên chat) và xoá `chatOpen`; giờ `chatOpen` chỉ do callback fragment chat quản lý.
+- **`chatVisibleAt` chỉ set khi chat thật sự hiện ra**, không set cho resume giả, nên exit không
+  còn bị chặn nhầm bởi "chat just opened".
+- `recentTapSnapshot` chỉ nhận snapshot chụp **ngoài list** (`!tapOrigin`) → tap trong chat rồi
+  fragment resume lại không còn phát enter sai.
+- Giữ margin `duration + 120 ms` ở `play()` cho trường hợp pause rơi đúng lúc enter vừa xong
+  (log r15: pause ở 606 ms, bằng đúng `duration`).
 
 ## Bản r16 — chặn exit giả khi vừa mở chat + sửa `tapInFlight` kẹt
 
