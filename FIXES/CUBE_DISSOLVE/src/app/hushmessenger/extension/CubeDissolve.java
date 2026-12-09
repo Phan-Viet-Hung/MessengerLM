@@ -129,6 +129,8 @@ public final class CubeDissolve {
     private static long exitPlayedAt;
     /** The PixelCopy fallback for the exit screenshot is still running. */
     private static boolean exitCopyInFlight;
+    /** Last onChatPaused timestamp; both hooked thread fragments pause together. */
+    private static long lastPauseAt;
 
     /** A chat fragment resumed while the tap snapshot was still being copied. */
     private static java.lang.ref.WeakReference<Activity> waitingChat =
@@ -158,7 +160,7 @@ public final class CubeDissolve {
     private static int copyFail;
 
     /** Ring buffer of transition events; survives a Studio visit so the chat run stays visible. */
-    private static final String[] history = new String[64];
+    private static final String[] history = new String[160];
     private static int historyNext;
     private static long historyStart = SystemClock.elapsedRealtime();
 
@@ -775,6 +777,15 @@ public final class CubeDissolve {
             return;
         }
         final long pausedAt = SystemClock.uptimeMillis();
+        log("chat pause " + simple(activity) + " open=" + chatOpen
+                + " focus=" + activity.hasWindowFocus()
+                + (tapAt == 0L ? "" : " tapAge=" + (pausedAt - tapAt) + "ms"));
+        if (lastPauseAt != 0L && pausedAt - lastPauseAt < 80L) {
+            // Both hooked thread fragments pause for the same transition.
+            log("chat pause duplicate");
+            return;
+        }
+        lastPauseAt = pausedAt;
         chatOpen = false;
         pendingEnter = false;
         // The list is visible again: the very next row tap must always be captured.
@@ -810,6 +821,12 @@ public final class CubeDissolve {
             public void run() {
                 if (snapshot.isRecycled()) {
                     log("chat exit abandoned (snapshot recycled)");
+                    return;
+                }
+                if (!exitModeOnTap(activity) && !activity.hasWindowFocus()) {
+                    // Home, another app or the Studio on top: the chat is not being dismissed.
+                    log("chat exit abandoned (window not focused)");
+                    recycle(snapshot);
                     return;
                 }
                 if (chatResumedAt > pausedAt) {
@@ -909,6 +926,11 @@ public final class CubeDissolve {
                         if (chatResumedAt > pausedAt) {
                             recycle(bitmap);
                             log("chat exit copy abandoned (another chat)");
+                            return;
+                        }
+                        if (!exitModeOnTap(activity) && !activity.hasWindowFocus()) {
+                            recycle(bitmap);
+                            log("chat exit copy abandoned (window not focused)");
                             return;
                         }
                         if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
@@ -1041,6 +1063,7 @@ public final class CubeDissolve {
         lastListCaptureAt = 0L;
         lastTapCaptureAt = 0L;
         exitPlayedAt = 0L;
+        lastPauseAt = 0L;
     }
 
     /** Window callback wrapper: records ACTION_DOWN, forwards everything unchanged. */
@@ -1692,6 +1715,7 @@ public final class CubeDissolve {
             if (parent != null) {
                 parent.removeView(this);
             }
+            log("effect done (dust)");
             release();
         }
 
@@ -1895,6 +1919,7 @@ public final class CubeDissolve {
             if (parent != null) {
                 parent.removeView(this);
             }
+            log("effect done (cubes)");
             if (!bitmap.isRecycled()) {
                 bitmap.recycle();
             }

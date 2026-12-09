@@ -5,11 +5,20 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r14-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r15-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `111826b1f95730334c11385d15f86cdc551c3732c7574c829d8a21ec9342a467`
+- SHA-256: `b7f5b75d6c8efb9a87bb0ccd58861b4202b02c494294f7c6f398097da249bd8a`
+
+## Bản r15 — không chạy hiệu ứng thoát khi rời app / mở Studio
+
+- `onChatPaused` bỏ qua khi cửa sổ MainActivity **không còn focus** (về Home, mở app khác, mở
+  Studio): trước đây rời app từ trong chat vẫn phát hiệu ứng thoát vào nút quay lại.
+- Chống gọi trùng: hai class fragment chat cùng pause cho một lần chuyển cảnh, nên lần thứ hai bị
+  bỏ qua trong 80 ms thay vì chụp thêm một ảnh.
+- Thêm log đầu mỗi lần pause (`open`, `focus`, `tapAge`) và log `effect done (dust/cubes)` để biết
+  hiệu ứng kết thúc đúng lúc nào; nới nhật ký từ 64 lên 160 dòng.
 
 ## Bản r14 — sửa thời điểm thoát chat + mở lại cùng chat
 

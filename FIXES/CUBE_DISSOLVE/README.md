@@ -103,7 +103,9 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   that is still on display, and plays on the next frame. If the draw hits a hardware bitmap it falls
   back to `PixelCopy` and plays as soon as the copy finishes. The optional `cube_exit_mode` switch
   instead plays on the back-arrow `ACTION_UP`, before the fragment is popped. Both paths share an
-  `exitPlayedAt` guard so the animation never runs twice.
+  `exitPlayedAt` guard so the animation never runs twice, and a pause whose window no longer has
+  focus (Home, another app, the Studio) is ignored — leaving the app is not a chat dismissal.
+  Both hooked fragments pause for the same transition, so a second pause within 80 ms is skipped.
 
 ### Studio hooks (the only smali changes)
 
