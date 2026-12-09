@@ -5,11 +5,33 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r17-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r18-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `12a5d807979ae60ea24663df29b4a06b2f2cced520a69b48f248b61ac7ad576c`
+- SHA-256: `54ebcb64ab7fb954c5935060fe8e8ef09864e1ba05e1961fdc6c226df72ac3c9`
+
+## Bản r18 — thoát đồng bộ, giữ tín hiệu tap trên list, nhận diện vuốt cạnh
+
+Áp bản vá `CubeDissolve_r4_fix.zip` (nhãn chẩn đoán `r4 sync-exit nav-preserve`).
+
+- **Thoát chat chạy đồng bộ trong `onChatPaused`**, không `post()` sang frame kế tiếp: trước đây
+  Messenger kịp chạy Fragment transaction / activity phụ và phủ lên overlay nên có lúc không thấy
+  hiệu ứng thoát.
+- **Không xoá tín hiệu tap trên list khi chat pause**: nếu `lastListCaptureAt` còn mới (<1,5 s),
+  pause không xoá `pendingEnter` / `lastListCaptureAt`. Messenger pause fragment chat cache trong
+  chính transaction mở chat tiếp theo; xoá ở đó làm lần vào lại chat bị bỏ. Bổ sung điều kiện
+  `lastListCaptureAt > enterPlayedAt` để tap của lần mở chat trước không replay lại thành enter sau
+  khi back nhanh.
+- **Hết hạn tín hiệu cũ**: `onChatResumed` xoá `lastListCaptureAt` / `pendingEnter` nếu cũ hơn 1,5 s.
+- **Vuốt cạnh (edge-back)**: `TouchRecorder` nhận diện cử chỉ ngang bắt đầu trong dải sát cạnh và
+  chạy hiệu ứng thoát ngay tại `ACTION_UP`, trước khi chuyển event cho Messenger. Nếu Android nuốt
+  cử chỉ (không giao event cho app) thì đường `onChatPaused` đồng bộ vẫn là dự phòng.
+- **Ảnh chụp lấy lúc `ACTION_DOWN`**, không chụp lại lúc `ACTION_UP` cho cử chỉ back (màn hình đã
+  bắt đầu đổi); riêng thao tác cuộn thì vẫn chụp lại để hiệu ứng thoát đúng vị trí cuộn.
+- Sửa lỗi biên dịch trong file vá: khối exit đồng bộ còn tham chiếu biến `snapshot` đã bị xoá
+  (đổi thành `bitmap`).
+- Giữ margin `duration + 120 ms` ở `play()` như r17.
 
 ## Bản r17 — mở lại chat lần 2, giữ hiệu ứng thoát khi thread đóng
 

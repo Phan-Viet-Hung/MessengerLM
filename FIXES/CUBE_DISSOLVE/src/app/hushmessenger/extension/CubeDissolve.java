@@ -799,6 +799,11 @@ public final class CubeDissolve {
             return;
         }
         final long resumedAt = SystemClock.uptimeMillis();
+        // Expire navigation evidence rather than letting an old row tap open a later chat.
+        if (lastListCaptureAt != 0L && resumedAt - lastListCaptureAt > 1500L) {
+            lastListCaptureAt = 0L;
+            pendingEnter = false;
+        }
         // Read the previous state before chatOpen is raised: it tells a list -> chat navigation
         // apart from a chat switch inside the thread screen.
         final boolean wasChatOpen = chatOpen;
@@ -873,8 +878,9 @@ public final class CubeDissolve {
 
     /**
      * Called from the chat fragment's {@code onPause}. A pause also happens when a dialog opens
-     * or the app goes to the background, so the snapshot is replayed only after the activity
-     * still has focus and no other chat resumed in the meantime.
+     * or the app goes to the background, so the snapshot is played only when the activity still
+     * has focus and no other chat resumed in the meantime. The effect is attached synchronously
+     * because posting it lets Messenger's navigation transaction cover the outgoing overlay.
      */
     public static void onChatPaused(final Activity activity) {
         if (activity == null) {
@@ -891,9 +897,21 @@ public final class CubeDissolve {
         }
         lastPauseAt = pausedAt;
         chatOpen = false;
-        pendingEnter = false;
-        // The list is visible again: the very next row tap must always be captured.
-        lastListCaptureAt = 0L;
+        // Do not erase a list-row tap here. Messenger can pause the cached thread fragment
+        // as part of the same Fragment transaction that opens the next chat. If this callback
+        // clears pendingEnter / lastListCaptureAt, the following onChatResumed() sees no evidence
+        // of the row tap and the second visit to the same thread is silently skipped.
+        final boolean recentListNavigation = lastListCaptureAt != 0L
+                && pausedAt >= lastListCaptureAt
+                && pausedAt - lastListCaptureAt < 1500L
+                // Only preserve a row tap that the still-running enter animation has not
+                // already consumed: a tap made before the current chat opened belongs to that
+                // visit, keeping it would replay the row dissolve after a quick back-press.
+                && (enterPlayedAt == 0L || lastListCaptureAt > enterPlayedAt);
+        if (!recentListNavigation) {
+            pendingEnter = false;
+            lastListCaptureAt = 0L;
+        }
         lastTapCaptureAt = 0L;
         if (!enabled(activity) || !exitEnabled(activity)) {
             log("chat exit skipped (disabled)");
@@ -934,42 +952,39 @@ public final class CubeDissolve {
             captureForExitCopy(activity, target, pausedAt, "pause");
             return;
         }
-        final Bitmap snapshot = bitmap;
-        final String from = source;
-        activity.getWindow().getDecorView().post(new Runnable() {
-            @Override
-            public void run() {
-                if (snapshot.isRecycled()) {
-                    log("chat exit abandoned (snapshot recycled)");
-                    return;
-                }
-                if (!exitModeOnTap(activity) && !activity.hasWindowFocus()) {
-                    // Home, another app or the Studio on top: the chat is not being dismissed.
-                    log("chat exit abandoned (window not focused)");
-                    recycle(snapshot);
-                    return;
-                }
-                if (chatResumedAt > pausedAt) {
-                    log("chat exit abandoned (another chat)");
-                    recycle(snapshot);
-                    return;
-                }
-                if (enterPlayedAt > pausedAt) {
-                    // The chat came back (or a new one opened) while the snapshot was pending.
-                    log("chat exit abandoned (enter played since)");
-                    recycle(snapshot);
-                    return;
-                }
-                if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
-                    log("chat exit abandoned (already playing)");
-                    recycle(snapshot);
-                    return;
-                }
-                log("chat exit (" + from + ") " + simple(activity)
-                        + (target == null ? "" : " target=" + target));
-                play(activity, snapshot, target, "exit");
-            }
-        });
+        // onPause is the last reliable point at which the chat's decor still belongs to the
+        // outgoing screen. Posting this work to the next UI-loop turn allowed Messenger's
+        // Fragment transaction / transparent helper Activity to win the race and cover the
+        // overlay. Start synchronously on the lifecycle callback instead.
+        if (bitmap.isRecycled()) {
+            log("chat exit abandoned (snapshot recycled)");
+            return;
+        }
+        if (!exitModeOnTap(activity) && !activity.hasWindowFocus()) {
+            // Home, another app or the Studio on top: the chat is not being dismissed.
+            log("chat exit abandoned (window not focused)");
+            recycle(bitmap);
+            return;
+        }
+        if (chatResumedAt > pausedAt) {
+            log("chat exit abandoned (another chat)");
+            recycle(bitmap);
+            return;
+        }
+        if (enterPlayedAt > pausedAt) {
+            log("chat exit abandoned (enter played since)");
+            recycle(bitmap);
+            return;
+        }
+        if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
+            log("chat exit abandoned (already playing)");
+            recycle(bitmap);
+            return;
+        }
+        log("chat exit (" + source + ") " + simple(activity)
+                + (target == null ? "" : " target=" + target));
+        exitPlayedAt = SystemClock.uptimeMillis();
+        play(activity, bitmap, target, "exit");
     }
 
     /** Runs the exit dissolve on the back-arrow tap, before the fragment is popped. */
@@ -1238,7 +1253,10 @@ public final class CubeDissolve {
         private final int slop;
         private float downX;
         private float downY;
+        private float lastX;
+        private float lastY;
         private boolean moved;
+        private boolean edgeBackGesture;
 
         TouchRecorder(Activity activity, Window window, Window.Callback delegate) {
             this.activity = activity;
@@ -1253,28 +1271,52 @@ public final class CubeDissolve {
                 int action = event.getActionMasked();
                 if (action == MotionEvent.ACTION_DOWN) {
                     moved = false;
+                    edgeBackGesture = false;
                     downX = event.getX();
                     downY = event.getY();
+                    lastX = downX;
+                    lastY = downY;
                     noteTouch(activity, downX, downY);
+                    // Capture at gesture start. Do not replace this with an ACTION_UP capture:
+                    // by then the Fragment may already have started showing the list.
                     startTapCapture(activity, downX, downY);
                 } else if (action == MotionEvent.ACTION_MOVE) {
-                    if (!moved && (Math.abs(event.getX() - downX) > slop
-                            || Math.abs(event.getY() - downY) > slop)) {
-                        // A scroll is not a tap on the chat row / back button.
+                    lastX = event.getX();
+                    lastY = event.getY();
+                    float dx = lastX - downX;
+                    float dy = lastY - downY;
+                    if (!moved && (Math.abs(dx) > slop || Math.abs(dy) > slop)) {
                         moved = true;
                         forgetTouch();
                     }
+                    // Android's edge-back gesture is a horizontal swipe beginning within a
+                    // narrow strip at either side. Some Android versions deliver it to the
+                    // app before the system claims it; when delivered, start the dissolve before
+                    // forwarding ACTION_UP to Messenger.
+                    float edge = Math.max(24f * activity.getResources().getDisplayMetrics().density,
+                            slop * 2f);
+                    if (chatOpen && Math.abs(dx) > slop * 2f
+                            && Math.abs(dx) > Math.abs(dy) * 1.35f
+                            && (downX <= edge || downX >= activity.getResources()
+                                    .getDisplayMetrics().widthPixels - edge)
+                            && ((downX <= edge && dx > 0f)
+                                    || (downX >= activity.getResources()
+                                            .getDisplayMetrics().widthPixels - edge && dx < 0f))) {
+                        edgeBackGesture = true;
+                    }
                 } else if (action == MotionEvent.ACTION_UP
                         || action == MotionEvent.ACTION_CANCEL) {
-                    if (moved) {
-                        // Keep the snapshot in step with the scrolled position.
-                        startTapCapture(activity, event.getX(), event.getY());
-                    } else if (action == MotionEvent.ACTION_UP
-                            && exitModeOnTap(activity)
-                            && inBackZone(activity, downX, downY)) {
-                        // Optional trigger: dissolve on the tap itself, before the fragment pops.
+                    if (action == MotionEvent.ACTION_UP && chatOpen
+                            && (edgeBackGesture || (exitModeOnTap(activity)
+                                    && inBackZone(activity, downX, downY)))) {
                         playExitOnTap(activity, downX, downY);
+                    } else if (action == MotionEvent.ACTION_UP && moved && !edgeBackGesture) {
+                        // A plain scroll: refresh the snapshot so a later back animates the
+                        // scrolled position, not the picture from the start of the gesture.
+                        startTapCapture(activity, event.getX(), event.getY());
                     }
+                    moved = false;
+                    edgeBackGesture = false;
                 }
             }
             return delegate.dispatchTouchEvent(event);
@@ -1660,7 +1702,7 @@ public final class CubeDissolve {
         StringBuilder builder = new StringBuilder(512);
         builder.append("installed=").append(installed).append('\n');
         builder.append("process=").append(appProcess).append('\n');
-        builder.append("build=r3 exit-guard\n");
+        builder.append("build=r4 sync-exit nav-preserve\n");
         builder.append("enabled=").append(preferences.getBoolean(KEY_ENABLED, true))
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
                 .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))

@@ -100,9 +100,12 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   fragment transaction cannot swallow the animation (this was the "re-opening the same chat has no
   effect" bug).
 - **Exit**: `onChatPaused` first draws the chat synchronously (`decor.draw()`), which is the screen
-  that is still on display, and plays on the next frame. If the draw hits a hardware bitmap it falls
-  back to `PixelCopy` and plays as soon as the copy finishes. The optional `cube_exit_mode` switch
-  instead plays on the back-arrow `ACTION_UP`, before the fragment is popped. Both paths share an
+  that is still on display, and (since r18) attaches the overlay synchronously in the same callback
+  instead of posting it to the next frame — Messenger's Fragment transaction used to win that race
+  and hide the animation. If the draw hits a hardware bitmap it falls back to `PixelCopy` and plays
+  as soon as the copy finishes. The optional `cube_exit_mode` switch instead plays on the back-arrow
+  `ACTION_UP`, before the fragment is popped, and an edge swipe starting inside the side strip also
+  plays on `ACTION_UP` when Android delivers the gesture to the app. All paths share an
   `exitPlayedAt` guard so the animation never runs twice, and a pause whose window no longer has
   focus (Home, another app, the Studio) is ignored — leaving the app is not a chat dismissal.
   Both hooked fragments pause for the same transition, so a second pause within 80 ms is skipped.
@@ -126,6 +129,17 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   thread fragment callbacks only. A chat exit dissolve also holds the screen for
   `duration + 40 ms` (`chatExitUntil`): incidental activities that Messenger resumes right after the
   thread pops no longer replay a snapshot over it, which is what made the back animation disappear.
+- **Navigation evidence (r18)**: a chat pause no longer clears `pendingEnter` / `lastListCaptureAt`
+  when a list row tap happened less than 1.5 s ago — Messenger pauses the cached thread fragment
+  inside the very transaction that opens the next chat, and clearing it there skipped the dissolve.
+  The tap is only preserved when it is newer than the enter that already played
+  (`lastListCaptureAt > enterPlayedAt`), so a quick back-press cannot replay it as an enter. Old
+  evidence is expired after 1.5 s in `onChatResumed`.
+- **Edge-back gesture (r18)**: `TouchRecorder` detects a horizontal swipe that starts inside the side
+  strip and plays the exit at `ACTION_UP` before forwarding the event to Messenger. If Android
+  consumes the system gesture and delivers no touch events, the synchronous `onChatPaused` path is
+  still the fallback. The snapshot stays the one taken at `ACTION_DOWN`; a plain scroll still
+  refreshes it so the exit animates the scrolled position.
 
 ### Studio hooks (the only smali changes)
 
