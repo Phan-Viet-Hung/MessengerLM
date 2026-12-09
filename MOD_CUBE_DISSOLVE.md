@@ -5,11 +5,33 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r18-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r19-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `54ebcb64ab7fb954c5935060fe8e8ef09864e1ba05e1961fdc6c226df72ac3c9`
+- SHA-256: `2abe9d090ccfe7d46073e004b6ebd484f091442b407908af1997edeeb50bbd21`
+
+## Bản r19 — nhận diện điều hướng thay cho mốc thời gian 600 ms
+
+Áp bản vá `CubeDissolve_r5_fix.zip`, nhãn chẩn đoán đổi thành `r5 nav-aware`.
+
+- **Bỏ ngưỡng 600 ms chặn exit**: diagnostics r4 cho thấy nhiều lần Back thật bị bỏ với
+  `chat exit skipped (chat just opened, 571–585ms)`. Giờ exit chỉ bị bỏ khi có **bằng chứng
+  điều hướng list → chat**: `lastListCaptureAt` còn mới (<1,5 s) và pause chưa phải chat đang mở.
+- **`wasChatOpen`**: pause của fragment chat đã đóng không bị tính là một lần exit mới
+  (`chat exit skipped (chat was not open)`).
+- **Tiêu thụ marker row-tap khi chat resume**: `onChatResumed` xoá `lastListCaptureAt` sau khi đã
+  nhận ra lần mở chat, để cú Back nhanh sau đó không bị nhầm là điều hướng list → chat.
+- **Giữ tap khi MainActivity pause ngay sau row tap**: `snapshot()` thấy `lastListCaptureAt` mới và
+  `!tapFromChat` thì không gọi `discardTap()`, tránh xoá bằng chứng mở chat trước khi fragment
+  resume (`pause preserved recent list-row navigation`).
+- **Exit được ưu tiên hơn enter đang chạy** (bỏ guard chặn exit theo timestamp enter).
+- **Re-host overlay**: khi Messenger resume một helper Activity đè lên MainActivity trong lúc exit
+  đang chạy, effect được copy sang decor của activity mới (`exit overlay re-hosted on …`) thay vì
+  bị bỏ; nếu decor chưa layout (<32 px) thì giữ effect cũ.
+- Sửa lỗi biên dịch của file vá: `boolean list = isList(activity)` bị xoá nhưng vẫn được dùng.
+- Giữ guard nhỏ `lastPlayAt < 160 ms` để pause do transaction settle ngay sau khi enter bắt đầu
+  không chồng thêm exit.
 
 ## Bản r18 — thoát đồng bộ, giữ tín hiệu tap trên list, nhận diện vuốt cạnh
 

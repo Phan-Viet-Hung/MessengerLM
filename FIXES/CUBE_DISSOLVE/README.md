@@ -109,12 +109,13 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   `exitPlayedAt` guard so the animation never runs twice, and a pause whose window no longer has
   focus (Home, another app, the Studio) is ignored — leaving the app is not a chat dismissal.
   Both hooked fragments pause for the same transition, so a second pause within 80 ms is skipped.
-- **Settling pauses (r16)**: Messenger also pauses the thread fragment while the list → chat
-  transaction settles. A pause within 600 ms of the chat becoming visible, or of the enter dissolve
-  starting, is treated as settling and is ignored. `play()` also supersedes any effect still on
-  screen, so two dissolves can never stack (the exit is dropped while an enter is still running,
-  with a `duration + 120 ms` margin since the stray pause in the r15 log landed exactly at the end
-  of the enter animation).
+- **Settling pauses (r16 → r19)**: Messenger also pauses the thread fragment around the list → chat
+  transition. r16 ignored any pause within 600 ms of the chat becoming visible, but the r4
+  diagnostics showed that this window swallowed real Back presses at 571–585 ms. Since r19 the
+  decision is event-based instead: a pause is ignored when a row tap is under 1.5 s old
+  (`chat exit skipped (list navigation)`), when the chat was not actually open, or when any dissolve
+  started less than 160 ms ago. `play()` supersedes whatever is on screen, so two dissolves never
+  stack.
 - **Capture ownership (r16)**: only the owner of the in-flight tap capture clears `tapInFlight`
   (a superseded copy used to leave it stuck and silence every later dissolve), and the PixelCopy
   exit fallback uses its own sequence instead of invalidating the tap token. A snapshot taken on
@@ -129,17 +130,21 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   thread fragment callbacks only. A chat exit dissolve also holds the screen for
   `duration + 40 ms` (`chatExitUntil`): incidental activities that Messenger resumes right after the
   thread pops no longer replay a snapshot over it, which is what made the back animation disappear.
-- **Navigation evidence (r18)**: a chat pause no longer clears `pendingEnter` / `lastListCaptureAt`
+- **Navigation evidence (r18/r19)**: a chat pause no longer clears `pendingEnter` / `lastListCaptureAt`
   when a list row tap happened less than 1.5 s ago — Messenger pauses the cached thread fragment
   inside the very transaction that opens the next chat, and clearing it there skipped the dissolve.
-  The tap is only preserved when it is newer than the enter that already played
-  (`lastListCaptureAt > enterPlayedAt`), so a quick back-press cannot replay it as an enter. Old
-  evidence is expired after 1.5 s in `onChatResumed`.
+  Since r19 `onChatResumed` consumes the marker once it has recognised the new chat, so the next
+  quick Back is not read as another list → chat navigation. `MainActivity` pausing right after a row
+  tap also keeps the tap instead of calling `discardTap()`.
 - **Edge-back gesture (r18)**: `TouchRecorder` detects a horizontal swipe that starts inside the side
   strip and plays the exit at `ACTION_UP` before forwarding the event to Messenger. If Android
   consumes the system gesture and delivers no touch events, the synchronous `onChatPaused` path is
   still the fallback. The snapshot stays the one taken at `ACTION_DOWN`; a plain scroll still
   refreshes it so the exit animates the scrolled position.
+- **Exit re-host (r19)**: when Messenger resumes a helper activity on top of `MainActivity` while a
+  confirmed exit dissolve is still running, the effect is copied onto that window
+  (`exit overlay re-hosted on …`) instead of being dropped; a helper whose decor is not laid out
+  keeps the original effect.
 
 ### Studio hooks (the only smali changes)
 
@@ -192,8 +197,8 @@ APK is untouched.
   underneath and the particles/cubes are 2D slices.
 - On a slow first draw the chat can appear after the cubes are gone (short white flash). Lower the
   duration or disable one direction.
-- Leaving a chat within 600 ms of opening it does not animate: that window is reserved for the
-  settling pause Messenger emits during the list → chat transaction.
+- A pause that arrives while a row tap is still under 1.5 s old is treated as list → chat navigation,
+  so that pause does not animate. A real Back inside that window animates normally.
 - A video chat-list background (`SurfaceView`) is not captured by `PixelCopy(Window)`, so that area
   can be black in the snapshot. The vault base has no video background feature, so this only matters
   if another build adds one.
