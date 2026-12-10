@@ -203,18 +203,48 @@ public final class CubeDissolve {
     /** Last seen state of every visible message row, keyed by the row view itself. */
     private static final java.util.HashMap<View, RecallRow> recallRows =
             new java.util.HashMap<View, RecallRow>();
-    private static int recallScrollTop;
-    private static long recallScrollAt;
     private static long lastRecallPollAt;
     private static long lastRecallAt;
-    /** Tombstone texts Messenger uses for an unsent message (vi + en). */
-    private static final String[] RECALL_TEXTS = {
-            "thu hồi", "thu hoi", "unsent", "recalled", "đã gỡ", "da go"
+    /**
+     * Tombstone vocabulary (vi + en), written without diacritics and padded with spaces: texts
+     * are normalised by {@link #matchForm} and matched as whole words, so "da go" no longer fires
+     * on "da gói". A tombstone needs one verb and one noun ("unsent a message", "đã gỡ một tin
+     * nhắn"). To support another language add its words to both arrays.
+     */
+    private static final String[] RECALL_VERBS = {
+            " thu hoi ", " da go ", " unsent ", " unsend ", " recalled ", " removed "
+    };
+    private static final String[] RECALL_NOUNS = {
+            " tin nhan ", " message ", " messages "
+    };
+    /** Receipts and indicators that come and go next to messages but are not messages. */
+    private static final String[] STATUS_WORDS = {
+            " seen ", " delivered ", " sent ", " typing ", " da xem ", " da gui ", " da nhan ",
+            " dang nhap ", " active now ", " dang hoat dong "
     };
     /** How often the visible rows are compared; cheap enough to run while typing. */
     private static final long RECALL_POLL_MS = 120L;
-    /** A removed row is only animated when the list stood still after a user tap. */
-    private static final long RECALL_DELETE_GAP_MS = 6000L;
+    /**
+     * A row that vanished without a tombstone is only a "delete for me" when the user touched
+     * the screen this recently (long press -> menu -> confirm takes a few seconds).
+     */
+    private static final long RECALL_DELETE_GAP_MS = 10000L;
+    /** The list must have stood still this long before a change is believed. */
+    private static final long RECALL_STILL_MS = 260L;
+    /** A finger drag (and the fling after it) this recent means "scrolling", never "deleted". */
+    private static final long RECALL_DRAG_MS = 700L;
+    /** Rows that move more than this between two polls count as scrolling. */
+    private static final int RECALL_SHIFT_PX = 3;
+    /** Upper bound for the row pictures kept for the shatter phase. */
+    private static final long RECALL_BITMAP_BUDGET = 12L * 1024L * 1024L;
+    /** Longest side of a cached row picture. */
+    private static final float RECALL_BITMAP_MAX_SIDE = 512f;
+    /** A tombstone is a short line; longer rows are ordinary messages that quote the words. */
+    private static final int RECALL_TEXT_MAX = 160;
+    private static long recallTouchAt;
+    private static long recallDragAt;
+    private static long recallMotionAt;
+    private static Rect recallListBounds;
 
     /** A PixelCopy request is still running; the next resumed activity waits for it. */
     private static boolean copyInFlight;
@@ -1312,6 +1342,7 @@ public final class CubeDissolve {
         public boolean dispatchTouchEvent(MotionEvent event) {
             if (event != null) {
                 int action = event.getActionMasked();
+                final boolean movedBefore = moved;
                 if (action == MotionEvent.ACTION_DOWN) {
                     moved = false;
                     edgeBackGesture = false;
@@ -1361,6 +1392,9 @@ public final class CubeDissolve {
                     moved = false;
                     edgeBackGesture = false;
                 }
+                // Feeds the recall detector: any touch = "the user did something", a drag
+                // (including the lift-off that starts a fling) = "the list is scrolling".
+                noteRecallTouch(action, movedBefore || moved);
             }
             return delegate.dispatchTouchEvent(event);
         }
@@ -1503,18 +1537,40 @@ public final class CubeDissolve {
         Rect rect;
         Bitmap bitmap;
         long seenAt;
-        int scrollTop;
         boolean tombstone;
+        /** The whole row was inside the list the last time it was seen (not clipped by an edge). */
+        boolean visible;
 
-        RecallRow(String text, Rect rect, Bitmap bitmap, long seenAt, int scrollTop,
-                  boolean tombstone) {
+        RecallRow(String text, Rect rect, Bitmap bitmap, long seenAt, boolean tombstone,
+                  boolean visible) {
             this.text = text;
             this.rect = rect;
             this.bitmap = bitmap;
             this.seenAt = seenAt;
-            this.scrollTop = scrollTop;
             this.tombstone = tombstone;
+            this.visible = visible;
         }
+    }
+
+    /** Called for every touch of the activity window (see {@link TouchRecorder}). */
+    static void noteRecallTouch(int action, boolean dragging) {
+        long now = SystemClock.uptimeMillis();
+        recallTouchAt = now;
+        if (dragging) {
+            recallDragAt = now;
+        }
+    }
+
+    private static long bytesOf(Bitmap bitmap) {
+        return bitmap == null ? 0L : (long) bitmap.getWidth() * bitmap.getHeight() * 4L;
+    }
+
+    private static long recallBitmapBytes() {
+        long total = 0L;
+        for (RecallRow row : recallRows.values()) {
+            total += bytesOf(row.bitmap);
+        }
+        return total;
     }
 
     /**
@@ -1584,16 +1640,28 @@ public final class CubeDissolve {
         recallList = new java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView>(null);
         detachRowEffect();
         lastRecallPollAt = 0L;
+        recallMotionAt = 0L;
+        recallListBounds = null;
     }
 
     /**
      * Compares the visible rows with the previous pass. The shipped APK obfuscates the adapter
-     * API, so both events are inferred from the row views themselves:
+     * API, so every event is inferred from the row views themselves:
      *
      * <ul>
-     *   <li>the same row now reads as a tombstone -> recall for everyone (two phases);</li>
-     *   <li>a row disappears in place right after a tap -> delete for me (one phase).</li>
+     *   <li>the same row now reads as a tombstone, in the same place -> recall for everyone
+     *       (two phases);</li>
+     *   <li>a row vanishes and a tombstone appears where it was -> the same recall, the host
+     *       rebuilt the row instead of changing it (two phases, no touch needed, so a recall
+     *       made by the other person is animated too);</li>
+     *   <li>a row vanishes in place right after the user touched the screen -> delete for me
+     *       (one phase).</li>
      * </ul>
+     *
+     * Scrolling is told apart from all of this without RecyclerView's own scroll state (its
+     * methods may be obfuscated): a finger drag, rows that shift between polls, or a list that
+     * changed size (keyboard) all mean "the list is not still", and nothing is animated until it
+     * has been still for {@link #RECALL_STILL_MS}.
      */
     private static void pollRecall(Activity activity) {
         if (activity == null || activity.isFinishing() || !chatOpen || !recallEnabled(activity)) {
@@ -1615,8 +1683,8 @@ public final class CubeDissolve {
                 clearRecallRows();
                 recallList = new java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView>(
                         found);
-                recallScrollAt = now;
-                recallScrollTop = childTop(found);
+                recallMotionAt = now;
+                recallListBounds = null;
             }
             list = found;
         }
@@ -1625,57 +1693,85 @@ public final class CubeDissolve {
         if (count <= 0) {
             return;
         }
-        int top = childTop(list);
-        if (top != recallScrollTop) {
-            recallScrollTop = top;
-            recallScrollAt = now;
+        Rect listRect = rectInDecor(activity, list);
+        if (listRect == null) {
+            return;
         }
-        boolean steady = now - recallScrollAt > 260L;
+        Rect previousBounds = recallListBounds;
+        recallListBounds = listRect;
+        if (previousBounds != null && !previousBounds.equals(listRect)) {
+            // Keyboard or composer resized the list: rows move without any scrolling.
+            recallMotionAt = now;
+        }
+        // Decisions use what was known before this poll: a deletion shifts its neighbours in the
+        // very poll that reports it, and that must not cancel the animation.
+        boolean still = now - recallMotionAt > RECALL_STILL_MS
+                && now - recallDragAt > RECALL_DRAG_MS;
+        float density = activity.getResources().getDisplayMetrics().density;
 
         java.util.HashSet<View> present = new java.util.HashSet<View>();
         java.util.ArrayList<View> freshTombstones = new java.util.ArrayList<View>();
         int captured = 0;
+        boolean shifted = false;
+        long bytes = recallBitmapBytes();
         for (int index = 0; index < count && index < 64; index++) {
             View child = list.getChildAt(index);
             if (child == null) {
                 continue;
             }
             present.add(child);
-            String text = rowText(child);
-            boolean tombstone = isTombstoneText(text);
             Rect rect = rectInDecor(activity, child);
             if (rect == null) {
                 continue;
             }
+            String text = rowText(child);
             RecallRow row = recallRows.get(child);
+            boolean sameText = row != null && text.equals(row.text);
+            boolean tombstone = sameText ? row.tombstone : isTombstoneText(text);
+            boolean visible = rect.top >= listRect.top && rect.bottom <= listRect.bottom;
             if (row == null) {
                 // Fill the cache over a few polls so opening a chat never draws every row at
-                // once. Rows without a picture still animate their tombstone phase.
+                // once. Tombstones are tiny and are the "to" picture of a rebuilt row, so they
+                // are always taken. Rows without a picture still animate their tombstone phase.
                 Bitmap bitmap = null;
-                if (captured < 3) {
-                    captured++;
+                if ((tombstone || captured < 3) && bytes < RECALL_BITMAP_BUDGET) {
+                    if (!tombstone) {
+                        captured++;
+                    }
                     bitmap = captureRowQuiet(child);
+                    bytes += bytesOf(bitmap);
                 }
-                recallRows.put(child, new RecallRow(text, rect, bitmap, now, top, tombstone));
+                recallRows.put(child, new RecallRow(text, rect, bitmap, now, tombstone, visible));
                 if (tombstone) {
                     freshTombstones.add(child);
                 }
                 continue;
             }
+            Rect oldRect = row.rect;
+            if (sameText && Math.abs(rect.top - oldRect.top) > RECALL_SHIFT_PX) {
+                shifted = true;
+            }
             row.seenAt = now;
-            row.scrollTop = top;
-            if (!text.equals(row.text)) {
-                Bitmap fresh = captureRowQuiet(child);
+            row.visible = visible;
+            if (!sameText) {
+                // Only pay for a picture when it can be used: while scrolling, rows are rebound
+                // all the time and no animation is allowed anyway.
+                Bitmap fresh = null;
+                if (still && bytes < RECALL_BITMAP_BUDGET) {
+                    fresh = captureRowQuiet(child);
+                }
                 Bitmap old = row.bitmap;
-                Rect oldRect = row.rect;
                 boolean wasTombstone = row.tombstone;
+                bytes += bytesOf(fresh) - bytesOf(old);
                 row.text = text;
                 row.rect = rect;
                 row.tombstone = tombstone;
                 row.bitmap = fresh;
-                if (tombstone && !wasTombstone && steady) {
+                if (tombstone && !wasTombstone && still && sameSlot(oldRect, rect)) {
                     // The old bubble becomes the tombstone in place: scatter it, then let the
                     // tombstone reassemble. Without an old picture only the reassembly runs.
+                    // A recycled view that was rebound to another, already recalled, message
+                    // would sit somewhere else, which sameSlot() rejects.
                     row.bitmap = null;
                     playRecall(activity, old, oldRect, fresh, rect, "recall change");
                     log("recall change detected");
@@ -1684,18 +1780,20 @@ public final class CubeDissolve {
                 }
             } else {
                 row.rect = rect;
-                row.tombstone = tombstone;
                 // Fill rows that were skipped by the per-poll capture budget.
-                if (row.bitmap == null && !tombstone && captured < 3) {
+                if (row.bitmap == null && !tombstone && captured < 3 && still
+                        && bytes < RECALL_BITMAP_BUDGET) {
                     captured++;
                     row.bitmap = captureRowQuiet(child);
+                    bytes += bytesOf(row.bitmap);
                 }
             }
         }
 
-        // A row that leaves the list without the list scrolling, right after a tap, was deleted
-        // for me. Scroll-aware guards keep normal paging from shattering rows.
-        long tapAge = tapAt == 0L ? Long.MAX_VALUE : now - tapAt;
+        // Rows that left the list. Rows that scrolled away were clipped by an edge when last
+        // seen (visible == false) or left while the list was moving (still == false).
+        boolean touched = recallTouchAt != 0L && now - recallTouchAt < RECALL_DELETE_GAP_MS;
+        boolean animated = false;
         java.util.Iterator<java.util.Map.Entry<View, RecallRow>> iterator =
                 recallRows.entrySet().iterator();
         while (iterator.hasNext()) {
@@ -1705,19 +1803,17 @@ public final class CubeDissolve {
                 continue;
             }
             RecallRow row = entry.getValue();
-            boolean animate = steady && !row.tombstone && row.bitmap != null
-                    && row.scrollTop == top
-                    && tapAge >= 0L && tapAge < RECALL_DELETE_GAP_MS
-                    && now - row.seenAt < 1800L;
             iterator.remove();
-            if (!animate) {
-                recycle(row.bitmap);
-                continue;
-            }
+            boolean eligible = still && row.visible && !row.tombstone && row.bitmap != null
+                    && now - row.seenAt < 1800L && looksLikeMessageRow(row, density);
             // Messenger sometimes rebuilds the row instead of changing it in place: the old
             // view disappears and a tombstone view appears in the same place. Reuse that
             // tombstone as the second phase so both kinds of recall look the same.
-            View target = takeTombstoneAt(freshTombstones, row.rect);
+            View target = eligible ? takeTombstoneAt(freshTombstones, row.rect) : null;
+            if (!eligible || (target == null && !touched)) {
+                recycle(row.bitmap);
+                continue;
+            }
             Rect toRect = null;
             Bitmap to = null;
             if (target != null) {
@@ -1730,6 +1826,7 @@ public final class CubeDissolve {
             }
             Bitmap bitmap = row.bitmap;
             row.bitmap = null;
+            animated = true;
             if (to != null) {
                 playRecall(activity, bitmap, row.rect, to, toRect, "recall replace");
                 log("recall replace detected");
@@ -1738,6 +1835,39 @@ public final class CubeDissolve {
                 log("recall delete detected");
             }
         }
+        if (shifted && !animated) {
+            recallMotionAt = now;
+        }
+    }
+
+    /** Two row rectangles describe the same place in the list (they overlap by half or more). */
+    private static boolean sameSlot(Rect first, Rect second) {
+        if (first == null || second == null) {
+            return false;
+        }
+        int overlap = Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top);
+        int smaller = Math.min(first.height(), second.height());
+        return smaller > 0 && overlap * 2 >= smaller;
+    }
+
+    /**
+     * Typing bubbles, "Seen" lines and similar indicators appear and disappear all the time and
+     * must not shatter. Rows with text are messages unless they read like a receipt; rows
+     * without text are messages only when they are media-sized (photo, sticker, GIF).
+     */
+    private static boolean looksLikeMessageRow(RecallRow row, float density) {
+        String text = row.text == null ? "" : row.text.trim();
+        if (text.length() == 0) {
+            return row.rect != null && row.rect.width() >= 110f * density
+                    && row.rect.height() >= 90f * density;
+        }
+        if (text.length() <= 32) {
+            String form = matchForm(text);
+            if (containsAny(form, STATUS_WORDS)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Finds a freshly appeared tombstone row close to the row that just vanished. */
@@ -1762,15 +1892,6 @@ public final class CubeDissolve {
             }
         }
         return bestIndex < 0 ? null : candidates.remove(bestIndex);
-    }
-
-    private static int childTop(ViewGroup list) {
-        try {
-            View first = list.getChildAt(0);
-            return first == null ? 0 : first.getTop();
-        } catch (Throwable error) {
-            return 0;
-        }
     }
 
     private static androidx.recyclerview.widget.RecyclerView findMessageList(Activity activity) {
@@ -1816,12 +1937,51 @@ public final class CubeDissolve {
     }
 
     private static boolean isTombstoneText(String text) {
-        if (text == null || text.length() == 0) {
+        if (text == null || text.length() == 0 || text.length() > RECALL_TEXT_MAX) {
             return false;
         }
-        String lower = text.toLowerCase(java.util.Locale.US);
-        for (int index = 0; index < RECALL_TEXTS.length; index++) {
-            if (lower.contains(RECALL_TEXTS[index])) {
+        String form = matchForm(text);
+        if (!containsAny(form, RECALL_VERBS)) {
+            return false;
+        }
+        // "You unsent a message" names the noun; a bare "Đã thu hồi" is accepted when short.
+        return containsAny(form, RECALL_NOUNS) || form.length() <= 26;
+    }
+
+    /**
+     * Lower-case, diacritics stripped (đ -> d), every run of non-alphanumerics collapsed into one
+     * space, with a space at both ends, so keywords can be matched as whole words.
+     */
+    private static String matchForm(String text) {
+        String decomposed = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD);
+        StringBuilder builder = new StringBuilder(decomposed.length() + 2);
+        builder.append(' ');
+        boolean space = true;
+        for (int index = 0; index < decomposed.length(); index++) {
+            char c = decomposed.charAt(index);
+            if (c >= 0x0300 && c <= 0x036F) {
+                continue;
+            }
+            if (c == '\u0111' || c == '\u0110') {
+                c = 'd';
+            }
+            if (Character.isLetterOrDigit(c)) {
+                builder.append(Character.toLowerCase(c));
+                space = false;
+            } else if (!space) {
+                builder.append(' ');
+                space = true;
+            }
+        }
+        if (!space) {
+            builder.append(' ');
+        }
+        return builder.toString();
+    }
+
+    private static boolean containsAny(String form, String[] words) {
+        for (int index = 0; index < words.length; index++) {
+            if (form.contains(words[index])) {
                 return true;
             }
         }
@@ -1897,7 +2057,7 @@ public final class CubeDissolve {
         try {
             // Downscale so a screen full of tall photo rows stays cheap: the shatter only needs
             // enough pixels to look like the bubble, and the bytes live for the whole chat.
-            float scale = Math.min(1f, 640f / Math.max(width, height));
+            float scale = Math.min(1f, RECALL_BITMAP_MAX_SIDE / Math.max(width, height));
             int bitmapWidth = Math.max(1, Math.round(width * scale));
             int bitmapHeight = Math.max(1, Math.round(height * scale));
             Bitmap bitmap = Bitmap.createBitmap(bitmapWidth, bitmapHeight, Bitmap.Config.ARGB_8888);
@@ -1911,8 +2071,34 @@ public final class CubeDissolve {
         }
     }
 
+    /**
+     * Posts the effect instead of attaching it from inside the pre-draw callback: adding a view
+     * while the tree is being prepared for drawing forces an extra layout in the same frame.
+     */
     private static void playRecall(final Activity activity, final Bitmap from, final Rect fromRect,
                                    final Bitmap to, final Rect toRect, final String kind) {
+        try {
+            activity.getWindow().getDecorView().post(new Runnable() {
+                @Override
+                public void run() {
+                    if (activity.isFinishing() || !chatOpen) {
+                        recycle(from);
+                        recycle(to);
+                        return;
+                    }
+                    playRecallNow(activity, from, fromRect, to, toRect, kind);
+                }
+            });
+        } catch (Throwable error) {
+            recycle(from);
+            recycle(to);
+            log("recall post fail " + describe(error));
+        }
+    }
+
+    private static void playRecallNow(final Activity activity, final Bitmap from,
+                                      final Rect fromRect, final Bitmap to, final Rect toRect,
+                                      final String kind) {
         try {
             Rect union = union(fromRect, toRect);
             if (union == null || union.width() < 8 || union.height() < 8) {
@@ -2246,7 +2432,7 @@ public final class CubeDissolve {
         StringBuilder builder = new StringBuilder(512);
         builder.append("installed=").append(installed).append('\n');
         builder.append("process=").append(appProcess).append('\n');
-        builder.append("build=r20 recall\n");
+        builder.append("build=r21 recall\n");
         builder.append("enabled=").append(preferences.getBoolean(KEY_ENABLED, true))
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
                 .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))
@@ -2279,6 +2465,9 @@ public final class CubeDissolve {
         builder.append("recall: on=").append(recallEnabled(context))
                 .append(" list=").append(recallList.get() != null)
                 .append(" rows=").append(recallRows.size())
+                .append(" pics=").append(recallBitmapBytes() / 1024L).append("KB")
+                .append(" still=").append(SystemClock.uptimeMillis() - recallMotionAt > RECALL_STILL_MS
+                        && SystemClock.uptimeMillis() - recallDragAt > RECALL_DRAG_MS)
                 .append(" last=").append(lastRecallAt == 0L ? "-"
                         : (SystemClock.uptimeMillis() - lastRecallAt) + "ms").append('\n');
         builder.append("copy: ").append(copyInFlight ? "in-flight" : "idle")

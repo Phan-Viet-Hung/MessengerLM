@@ -5,11 +5,30 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r20-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r21-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `b8cf24097b2b2af2cd7fcfb120df3dbe0d3daf55fdda1022f84a8722a75aedee`
+- SHA-256: `5212cf5f5a85ffdb8b2df724c4b2f737f6c6d9db29037cac364e98330f5d335b`
+
+## Bản r21 — nhận diện thu hồi chắc tay hơn (dựa trên r20)
+
+Áp bản `CubeDissolve (1).java` của người dùng lên nền r20 (vẫn giữ mã mở/thoát chat của r18).
+Nhãn chẩn đoán: `build=r21 recall`.
+
+- **Từ khoá thu hồi khớp theo từ nguyên vẹn**, bỏ dấu tiếng Việt (`matchForm`): cần một động từ
+  (`thu hoi`, `da go`, `unsent`, `recalled`, `removed`) + một danh từ (`tin nhan`, `message`), nên
+  tin nhắn bình thường chứa "đã gói" hay "recall" không còn bị nhận nhầm.
+- **Chỉ tin dòng đang nằm trọn trong list** (`visible`), và **không animate khi list đang động**:
+  có cử chỉ kéo trong 700 ms, row dịch >3 px giữa hai lần lấy mẫu, hoặc list đổi kích thước
+  (bàn phím) đều bị coi là đang cuộn/đang đổi layout (`still`).
+- **Phân biệt dòng chỉ báo**: "Seen", "Delivered", "typing", "đã xem"… không bị vỡ; row không chữ
+  chỉ được coi là tin nhắn khi đủ lớn (ảnh/sticker/GIF).
+- **Thu hồi do người kia thực hiện cũng chạy**: nếu row cũ biến mất và tombstone xuất hiện đúng chỗ
+  (`sameSlot`), chạy đủ hai pha dù không có cú chạm nào; "xoá cho tôi" vẫn cần chạm trong 10 s.
+- **Giới hạn ảnh row**: tối đa 12 MB và cạnh dài 512 px (`RECALL_BITMAP_BUDGET`), tombstone luôn
+  được chụp; hiệu ứng được `post()` ra sau frame vẽ thay vì chèn view ngay trong `onPreDraw`.
+- Chẩn đoán thêm `pics=…KB` và `still=true/false` trong dòng `recall:`.
 
 ## Bản r20 — hiệu ứng thu hồi tin nhắn (dựng lại từ r18)
 

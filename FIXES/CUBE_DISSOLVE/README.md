@@ -144,26 +144,33 @@ fragments (`X/1oH` = `MsysThreadViewFragment`, `X/1o7` = `ThreadViewFragment`) c
   still the fallback. The snapshot stays the one taken at `ACTION_DOWN`; a plain scroll still
   refreshes it so the exit animates the scrolled position.
 
-### Message recall (r20)
+### Message recall (r20 → r21)
 
 The shipped APK obfuscates `RecyclerView`'s adapter API (`getAdapter`, `registerAdapterDataObserver`
 and the observer class have all been renamed), so the mod cannot subscribe to the adapter. Instead,
 while a chat is open, an `OnPreDrawListener` samples the visible rows of the largest attached
-`RecyclerView` every 120 ms (budgeted to three row captures per pass) and compares them with the
-previous pass:
+`RecyclerView` every 120 ms (three picture captures per pass, 12 MB / 512 px cap) and compares them
+with the previous pass:
 
-- **Recall for everyone**: the same row starts reading as a tombstone (`thu hồi`, `unsent`,
-  `recalled`, …). The cached picture of the old bubble scatters and fades, then the tombstone
-  picture reassembles from the same blocks (`RecallView`, two phases). When Messenger rebuilds the
-  row instead of rebinding it, the vanished row and the fresh tombstone are matched by position and
-  the same two-phase effect runs.
-- **Delete for me**: a row disappears while the list did not scroll and a tap happened less than
-  2.5 s ago. Its cached picture shatters and drifts outward in one phase, like Telegram.
-- Scroll-aware guards (`recallScrollTop`, `recallScrollAt`, 1800 ms seen window) keep normal paging
-  and incoming messages from triggering the effect, and `chatOpen` scopes it to the conversation.
+- **Recall for everyone**: the same row starts reading as a tombstone and still sits in the same
+  place. The cached picture of the old bubble scatters and fades, then the tombstone picture
+  reassembles from the same blocks (`RecallView`, two phases).
+- **Rebuilt row**: Messenger sometimes replaces the view instead of rebinding it. A vanished row and
+  a fresh tombstone that overlap by half or more (`sameSlot`) are treated as the same recall, so a
+  recall made by the other person animates too, with no touch needed.
+- **Delete for me**: a row disappears while the list was still, the row was fully inside the list,
+  and the user touched the screen less than 10 s ago. Its cached picture shatters and drifts outward
+  in one phase, like Telegram. Short receipt rows ("Seen", "typing", "đã xem") are excluded.
+- **Stillness** is inferred without `RecyclerView` scroll state: a drag within 700 ms, a row shifting
+  more than 3 px between polls, or a list whose bounds changed (keyboard) all postpone animation by
+  260 ms. Rows clipped by an edge (`visible == false`) are never animated as deletions.
+- Tombstone matching normalises case and Vietnamese diacritics and matches whole words
+  (a recall verb plus `tin nhắn`/`message`), so ordinary messages that merely contain the words do
+  not fire.
 - Rows drawn with hardware bitmaps cannot be copied with `View.draw()`; they keep the tombstone
   (assemble) phase and lose the old-bubble shatter. The sample is skipped instead of falling back to
-  a full-window screenshot.
+  a full-window screenshot. The effect is posted after the current pre-draw pass so adding the
+  overlay never forces an extra layout in that frame.
 
 ### Studio hooks (the only smali changes)
 
