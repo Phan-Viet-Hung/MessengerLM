@@ -47,8 +47,8 @@ import java.util.List;
  *
  * <p>The snapshot is taken with {@link PixelCopy} (which can read hardware bitmaps) either when the
  * host activity leaves (Settings / Studio / notification deep links) or when the chat fragment
- * pauses after a tap on the row / back button. Confirmed exit effects are re-hosted on a newly
- * resumed helper Activity if Messenger covers the original MainActivity window.</p>
+ * pauses after a tap on the row / back button, and it is replayed in {@code onActivityResumed} of
+ * the next activity or from the fragment lifecycle hooks.</p>
  */
 public final class CubeDissolve {
 
@@ -68,7 +68,7 @@ public final class CubeDissolve {
     public static final String KEY_SUCK = "cube_suck";
     /** Suction shape: 0 = spiral (xoáy), 1 = square (vuông / thẳng vào đích). */
     public static final String KEY_SUCK_SHAPE = "cube_suck_shape";
-    /** Recovery dissolve: blocks scatter outward then reassemble into the target. */
+    /** Message recall animation: recall for everyone reassembles, delete for me shatters. */
     public static final String KEY_RECOVER = "cube_recover";
     /**
      * Exit trigger: 0 = animate from {@code onPause} with a synchronous screenshot (default),
@@ -134,6 +134,14 @@ public final class CubeDissolve {
 
     /** When the chat currently on screen became visible. */
     private static long chatVisibleAt;
+    /**
+     * A chat has to stay visible this long before its pause counts as a real exit. Messenger
+     * pauses the thread fragment while the list -> chat transaction is still settling, and that
+     * pause used to replay the snapshot as an exit dissolve straight on top of the enter one.
+     */
+    private static final long MIN_CHAT_VISIBLE_MS = 600L;
+    /** No exit dissolve while the enter dissolve is still on screen. */
+    private static final long MIN_EXIT_AFTER_ENTER_MS = 600L;
     /** When the enter dissolve last started. */
     private static long enterPlayedAt;
     /** The pending tap snapshot was captured with a chat on screen (so it is an exit snapshot). */
@@ -151,7 +159,6 @@ public final class CubeDissolve {
             new java.lang.ref.WeakReference<View>(null);
     private static Bitmap activeEffectBitmap;
     private static String activeEffectKind = "";
-    private static Target activeEffectTarget;
 
     /** A chat fragment resumed while the tap snapshot was still being copied. */
     private static java.lang.ref.WeakReference<Activity> waitingChat =
@@ -176,6 +183,38 @@ public final class CubeDissolve {
      * why leaving a chat looked like it had no back animation at all.
      */
     private static long chatExitUntil;
+
+    // ---------------------------------------------------------------- message recall
+    /**
+     * The thread's message list is watched from the outside: the shipped APK obfuscates
+     * {@code RecyclerView}'s adapter API, so the mod cannot register an adapter observer. Instead
+     * the visible rows are sampled while a chat is open. A row whose text turns into a tombstone
+     * ("recall for everyone") is animated twice, a row that disappears right after a tap
+     * ("delete for me") shatters like Telegram.
+     */
+    private static java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView> recallList =
+            new java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView>(null);
+    private static java.lang.ref.WeakReference<Activity> recallActivity =
+            new java.lang.ref.WeakReference<Activity>(null);
+    private static android.view.ViewTreeObserver.OnPreDrawListener recallPoller;
+    /** Row effect currently on screen (shatter / reassemble). */
+    private static java.lang.ref.WeakReference<View> activeRowEffect =
+            new java.lang.ref.WeakReference<View>(null);
+    /** Last seen state of every visible message row, keyed by the row view itself. */
+    private static final java.util.HashMap<View, RecallRow> recallRows =
+            new java.util.HashMap<View, RecallRow>();
+    private static int recallScrollTop;
+    private static long recallScrollAt;
+    private static long lastRecallPollAt;
+    private static long lastRecallAt;
+    /** Tombstone texts Messenger uses for an unsent message (vi + en). */
+    private static final String[] RECALL_TEXTS = {
+            "thu hồi", "thu hoi", "unsent", "recalled", "đã gỡ", "da go"
+    };
+    /** How often the visible rows are compared; cheap enough to run while typing. */
+    private static final long RECALL_POLL_MS = 120L;
+    /** A removed row is only animated when the list stood still after a user tap. */
+    private static final long RECALL_DELETE_GAP_MS = 6000L;
 
     /** A PixelCopy request is still running; the next resumed activity waits for it. */
     private static boolean copyInFlight;
@@ -311,27 +350,12 @@ public final class CubeDissolve {
         if (activity == null) {
             return;
         }
-        long now = SystemClock.uptimeMillis();
-        boolean preserveRowNavigation = !tapFromChat
-                && lastListCaptureAt != 0L && now >= lastListCaptureAt
-                && now - lastListCaptureAt < 1500L;
         if (SystemClock.uptimeMillis() < chatExitUntil) {
             // The chat exit dissolve is already animating this transition. Storing the chat
             // screenshot here made the next resume replay a stale chat picture on top of the
             // list, which reads as "it jumped back to the chat and left again on its own".
             log("pause " + simple(activity) + " (chat exit playing)");
-            if (!preserveRowNavigation) {
-                discardTap();
-            } else {
-                log("pause preserved recent list-row navigation");
-            }
-            stopObserving(activity);
-            return;
-        }
-        // MainActivity may pause between a row tap and the cached chat fragment's onResume.
-        // Preserve that tap and its PixelCopy instead of discardTap() clearing the enter signal.
-        if (preserveRowNavigation) {
-            log("pause preserved recent list-row navigation");
+            discardTap();
             stopObserving(activity);
             return;
         }
@@ -442,9 +466,9 @@ public final class CubeDissolve {
             return;
         }
         if (SystemClock.uptimeMillis() < chatExitUntil) {
-            // Messenger may put a helper Activity above MainActivity immediately after the
-            // thread fragment pauses. Re-host the running exit effect on that visible window.
-            boolean moved = moveExitEffectToActivity(activity);
+            // A dissolve from the chat is still running and it is the right animation for this
+            // transition. Playing the stored snapshot here removed it from the screen ("no back
+            // effect when the thread closes") and replaced it with an unrelated burst.
             Bitmap pending = lastBitmap;
             lastBitmap = null;
             lastTarget = null;
@@ -452,9 +476,8 @@ public final class CubeDissolve {
             lastThread = false;
             lastAt = 0L;
             recycle(pending);
-            lastDecision = moved ? "exit overlay moved" : "chat exit playing";
-            log("resume " + simple(activity) + (moved
-                    ? " -> moved exit overlay" : " -> skipped (chat exit playing)"));
+            lastDecision = "chat exit playing";
+            log("resume " + simple(activity) + " -> skipped (chat exit playing)");
             return;
         }
         boolean thread = isThread(activity);
@@ -512,55 +535,6 @@ public final class CubeDissolve {
             return;
         }
         play(activity, bitmap, target);
-    }
-
-    /**
-     * Re-hosts a running exit dissolve when a helper Activity covers the MainActivity window.
-     * Copy the bitmap before detaching: CubeView releases its bitmap when its view is detached.
-     */
-    private static boolean moveExitEffectToActivity(Activity activity) {
-        if (activity == null || activity.isFinishing() || !"exit".equals(activeEffectKind)) {
-            return false;
-        }
-        View oldEffect = activeEffect.get();
-        if (oldEffect == null || oldEffect.getParent() == null
-                || oldEffect.getRootView() == activity.getWindow().getDecorView()
-                || activeEffectBitmap == null || activeEffectBitmap.isRecycled()) {
-            return false;
-        }
-        try {
-            View decor = activity.getWindow().getDecorView();
-            if (decor.getWidth() < 32 || decor.getHeight() < 32) {
-                // Not laid out yet (or a zero-size helper window): keep the original effect on
-                // MainActivity instead of replacing it with an invisible one.
-                log("exit overlay keep (helper not laid out)");
-                return false;
-            }
-        } catch (Throwable ignored) {
-        }
-        Bitmap copy;
-        try {
-            copy = activeEffectBitmap.copy(Bitmap.Config.ARGB_8888, false);
-        } catch (Throwable error) {
-            log("exit overlay move copy failed " + describe(error));
-            return false;
-        }
-        if (copy == null) {
-            return false;
-        }
-        Target target = activeEffectTarget;
-        ViewGroup oldParent = oldEffect.getParent() instanceof ViewGroup
-                ? (ViewGroup) oldEffect.getParent() : null;
-        if (oldParent != null) {
-            oldParent.removeView(oldEffect);
-        }
-        activeEffect = new java.lang.ref.WeakReference<View>(null);
-        activeEffectBitmap = null;
-        activeEffectKind = "";
-        activeEffectTarget = null;
-        log("exit overlay re-hosted on " + simple(activity));
-        play(activity, copy, target, "exit");
-        return true;
     }
 
     private static String shortName(String className) {
@@ -877,6 +851,14 @@ public final class CubeDissolve {
                 && resumedAt - activityResumedAt < 350L
                 && name(activity).equals(activityResumedName);
         chatResumedAt = resumedAt;
+        // The message list may not be attached yet: bind its adapter observer once it is laid out.
+        if (recallEnabled(activity)) {
+            detachRowEffect();
+            clearRecallRows();
+            startRecallBinding(activity);
+        } else {
+            unbindRecall();
+        }
         // A fresh enter cancels any exit bookkeeping from the previous screen.
         exitPlayedAt = 0L;
         lastPauseAt = 0L;
@@ -893,11 +875,6 @@ public final class CubeDissolve {
                 && tapAge >= 0L && tapAge < 1500L;
         final boolean openingChat = pendingEnter || recentListTap || recentTapSnapshot;
         pendingEnter = false;
-        // Consume the list-row marker only after the new chat has resumed. Keeping it after this
-        // point made a genuine quick Back look like another list -> chat transaction.
-        if (openingChat) {
-            lastListCaptureAt = 0L;
-        }
         if (!enabled(activity) || !enterEnabled(activity)) {
             // A chat is on screen even when the dissolve is disabled: the exit path relies on this
             // flag to know that a tap inside the thread could be the back arrow.
@@ -959,7 +936,6 @@ public final class CubeDissolve {
             return;
         }
         lastPauseAt = pausedAt;
-        final boolean wasChatOpen = chatOpen;
         chatOpen = false;
         // Do not erase a list-row tap here. Messenger can pause the cached thread fragment
         // as part of the same Fragment transaction that opens the next chat. If this callback
@@ -967,28 +943,34 @@ public final class CubeDissolve {
         // of the row tap and the second visit to the same thread is silently skipped.
         final boolean recentListNavigation = lastListCaptureAt != 0L
                 && pausedAt >= lastListCaptureAt
-                && pausedAt - lastListCaptureAt < 1500L;
+                && pausedAt - lastListCaptureAt < 1500L
+                // Only preserve a row tap that the still-running enter animation has not
+                // already consumed: a tap made before the current chat opened belongs to that
+                // visit, keeping it would replay the row dissolve after a quick back-press.
+                && (enterPlayedAt == 0L || lastListCaptureAt > enterPlayedAt);
         if (!recentListNavigation) {
             pendingEnter = false;
             lastListCaptureAt = 0L;
         }
         lastTapCaptureAt = 0L;
-        if (!wasChatOpen) {
-            log("chat exit skipped (chat was not open)");
-            return;
-        }
-        if (recentListNavigation) {
-            // A row tap means this pause belongs to list -> chat navigation, not a user exit.
-            // This event-based test replaces the old 600 ms timer that suppressed real fast backs.
-            log("chat exit skipped (list navigation)");
-            return;
-        }
         if (!enabled(activity) || !exitEnabled(activity)) {
             log("chat exit skipped (disabled)");
             return;
         }
         if (exitPlayedAt != 0L && pausedAt - exitPlayedAt < 900L) {
             log("chat exit skipped (already played on back tap)");
+            return;
+        }
+        // Messenger also pauses the thread fragment while the list -> chat transaction is still
+        // settling. Replaying the snapshot there put an exit dissolve straight on top of the
+        // enter one, which read as "the app jumped back to the chat list on its own".
+        if (chatVisibleAt != 0L && pausedAt - chatVisibleAt < MIN_CHAT_VISIBLE_MS) {
+            log("chat exit skipped (chat just opened, " + (pausedAt - chatVisibleAt) + "ms)");
+            return;
+        }
+        if (enterPlayedAt != 0L && pausedAt - enterPlayedAt < MIN_EXIT_AFTER_ENTER_MS) {
+            log("chat exit skipped (enter still fresh, "
+                    + (pausedAt - enterPlayedAt) + "ms)");
             return;
         }
         if (waitingChat.get() != null) {
@@ -1034,13 +1016,13 @@ public final class CubeDissolve {
             recycle(bitmap);
             return;
         }
-        // A pause this close to any dissolve that just started is the fragment transaction
-        // settling, not a back press: never stack an exit on the enter that just began.
         if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
-            log("chat exit abandoned (effect just started)");
+            log("chat exit abandoned (already playing)");
             recycle(bitmap);
             return;
         }
+        detachRowEffect();
+        unbindRecall();
         log("chat exit (" + source + ") " + simple(activity)
                 + (target == null ? "" : " target=" + target));
         exitPlayedAt = SystemClock.uptimeMillis();
@@ -1136,7 +1118,7 @@ public final class CubeDissolve {
                         }
                         if (SystemClock.uptimeMillis() - lastPlayAt < 160L) {
                             recycle(bitmap);
-                            log("chat exit copy abandoned (effect just started)");
+                            log("chat exit copy abandoned (already playing)");
                             return;
                         }
                         exitPlayedAt = SystemClock.uptimeMillis();
@@ -1302,6 +1284,7 @@ public final class CubeDissolve {
         lastTapCaptureAt = 0L;
         exitPlayedAt = 0L;
         lastPauseAt = 0L;
+        unbindRecall();
     }
 
     /** Window callback wrapper: records ACTION_DOWN, forwards everything unchanged. */
@@ -1370,6 +1353,10 @@ public final class CubeDissolve {
                             && (edgeBackGesture || (exitModeOnTap(activity)
                                     && inBackZone(activity, downX, downY)))) {
                         playExitOnTap(activity, downX, downY);
+                    } else if (action == MotionEvent.ACTION_UP && moved && !edgeBackGesture) {
+                        // A plain scroll: refresh the snapshot so a later back animates the
+                        // scrolled position, not the picture from the start of the gesture.
+                        startTapCapture(activity, event.getX(), event.getY());
                     }
                     moved = false;
                     edgeBackGesture = false;
@@ -1500,6 +1487,507 @@ public final class CubeDissolve {
         }
     }
 
+    // ------------------------------------------------------------------ message recall
+
+    /** The recall animation is part of the Cube dissolve feature and on by default. */
+    static boolean recallEnabled(Context context) {
+        if (context == null) {
+            return false;
+        }
+        return enabled(context) && prefs(context).getBoolean(KEY_RECOVER, true);
+    }
+
+    /** What the last poll saw for one visible message row. */
+    private static final class RecallRow {
+        String text;
+        Rect rect;
+        Bitmap bitmap;
+        long seenAt;
+        int scrollTop;
+        boolean tombstone;
+
+        RecallRow(String text, Rect rect, Bitmap bitmap, long seenAt, int scrollTop,
+                  boolean tombstone) {
+            this.text = text;
+            this.rect = rect;
+            this.bitmap = bitmap;
+            this.seenAt = seenAt;
+            this.scrollTop = scrollTop;
+            this.tombstone = tombstone;
+        }
+    }
+
+    /**
+     * Starts sampling the chat's visible rows. The list itself may not be attached yet, so the
+     * poll looks for it on every frame until it appears.
+     */
+    private static void startRecallBinding(final Activity activity) {
+        if (activity == null || activity.getWindow() == null) {
+            return;
+        }
+        recallActivity = new java.lang.ref.WeakReference<Activity>(activity);
+        removeRecallPoller();
+        final View decor;
+        try {
+            decor = activity.getWindow().getDecorView();
+        } catch (Throwable error) {
+            return;
+        }
+        recallPoller = new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                try {
+                    pollRecall(activity);
+                } catch (Throwable error) {
+                    log("recall poll fail " + describe(error));
+                }
+                return true;
+            }
+        };
+        try {
+            decor.getViewTreeObserver().addOnPreDrawListener(recallPoller);
+        } catch (Throwable error) {
+            recallPoller = null;
+            log("recall observe fail " + describe(error));
+        }
+    }
+
+    private static void removeRecallPoller() {
+        android.view.ViewTreeObserver.OnPreDrawListener listener = recallPoller;
+        recallPoller = null;
+        if (listener == null) {
+            return;
+        }
+        try {
+            Activity activity = recallActivity.get();
+            if (activity != null) {
+                View decor = activity.getWindow().getDecorView();
+                android.view.ViewTreeObserver observer = decor.getViewTreeObserver();
+                if (observer.isAlive()) {
+                    observer.removeOnPreDrawListener(listener);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void clearRecallRows() {
+        for (RecallRow row : recallRows.values()) {
+            recycle(row.bitmap);
+        }
+        recallRows.clear();
+    }
+
+    private static void unbindRecall() {
+        removeRecallPoller();
+        clearRecallRows();
+        recallList = new java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView>(null);
+        detachRowEffect();
+        lastRecallPollAt = 0L;
+    }
+
+    /**
+     * Compares the visible rows with the previous pass. The shipped APK obfuscates the adapter
+     * API, so both events are inferred from the row views themselves:
+     *
+     * <ul>
+     *   <li>the same row now reads as a tombstone -> recall for everyone (two phases);</li>
+     *   <li>a row disappears in place right after a tap -> delete for me (one phase).</li>
+     * </ul>
+     */
+    private static void pollRecall(Activity activity) {
+        if (activity == null || activity.isFinishing() || !chatOpen || !recallEnabled(activity)) {
+            return;
+        }
+        long now = SystemClock.uptimeMillis();
+        if (now - lastRecallPollAt < RECALL_POLL_MS) {
+            return;
+        }
+        lastRecallPollAt = now;
+
+        androidx.recyclerview.widget.RecyclerView list = recallList.get();
+        if (list == null || !list.isAttachedToWindow() || list.getChildCount() == 0) {
+            androidx.recyclerview.widget.RecyclerView found = findMessageList(activity);
+            if (found == null) {
+                return;
+            }
+            if (found != list) {
+                clearRecallRows();
+                recallList = new java.lang.ref.WeakReference<androidx.recyclerview.widget.RecyclerView>(
+                        found);
+                recallScrollAt = now;
+                recallScrollTop = childTop(found);
+            }
+            list = found;
+        }
+
+        int count = list.getChildCount();
+        if (count <= 0) {
+            return;
+        }
+        int top = childTop(list);
+        if (top != recallScrollTop) {
+            recallScrollTop = top;
+            recallScrollAt = now;
+        }
+        boolean steady = now - recallScrollAt > 260L;
+
+        java.util.HashSet<View> present = new java.util.HashSet<View>();
+        java.util.ArrayList<View> freshTombstones = new java.util.ArrayList<View>();
+        int captured = 0;
+        for (int index = 0; index < count && index < 64; index++) {
+            View child = list.getChildAt(index);
+            if (child == null) {
+                continue;
+            }
+            present.add(child);
+            String text = rowText(child);
+            boolean tombstone = isTombstoneText(text);
+            Rect rect = rectInDecor(activity, child);
+            if (rect == null) {
+                continue;
+            }
+            RecallRow row = recallRows.get(child);
+            if (row == null) {
+                // Fill the cache over a few polls so opening a chat never draws every row at
+                // once. Rows without a picture still animate their tombstone phase.
+                Bitmap bitmap = null;
+                if (captured < 3) {
+                    captured++;
+                    bitmap = captureRowQuiet(child);
+                }
+                recallRows.put(child, new RecallRow(text, rect, bitmap, now, top, tombstone));
+                if (tombstone) {
+                    freshTombstones.add(child);
+                }
+                continue;
+            }
+            row.seenAt = now;
+            row.scrollTop = top;
+            if (!text.equals(row.text)) {
+                Bitmap fresh = captureRowQuiet(child);
+                Bitmap old = row.bitmap;
+                Rect oldRect = row.rect;
+                boolean wasTombstone = row.tombstone;
+                row.text = text;
+                row.rect = rect;
+                row.tombstone = tombstone;
+                row.bitmap = fresh;
+                if (tombstone && !wasTombstone && steady) {
+                    // The old bubble becomes the tombstone in place: scatter it, then let the
+                    // tombstone reassemble. Without an old picture only the reassembly runs.
+                    row.bitmap = null;
+                    playRecall(activity, old, oldRect, fresh, rect, "recall change");
+                    log("recall change detected");
+                } else {
+                    recycle(old);
+                }
+            } else {
+                row.rect = rect;
+                row.tombstone = tombstone;
+                // Fill rows that were skipped by the per-poll capture budget.
+                if (row.bitmap == null && !tombstone && captured < 3) {
+                    captured++;
+                    row.bitmap = captureRowQuiet(child);
+                }
+            }
+        }
+
+        // A row that leaves the list without the list scrolling, right after a tap, was deleted
+        // for me. Scroll-aware guards keep normal paging from shattering rows.
+        long tapAge = tapAt == 0L ? Long.MAX_VALUE : now - tapAt;
+        java.util.Iterator<java.util.Map.Entry<View, RecallRow>> iterator =
+                recallRows.entrySet().iterator();
+        while (iterator.hasNext()) {
+            java.util.Map.Entry<View, RecallRow> entry = iterator.next();
+            View view = entry.getKey();
+            if (present.contains(view)) {
+                continue;
+            }
+            RecallRow row = entry.getValue();
+            boolean animate = steady && !row.tombstone && row.bitmap != null
+                    && row.scrollTop == top
+                    && tapAge >= 0L && tapAge < RECALL_DELETE_GAP_MS
+                    && now - row.seenAt < 1800L;
+            iterator.remove();
+            if (!animate) {
+                recycle(row.bitmap);
+                continue;
+            }
+            // Messenger sometimes rebuilds the row instead of changing it in place: the old
+            // view disappears and a tombstone view appears in the same place. Reuse that
+            // tombstone as the second phase so both kinds of recall look the same.
+            View target = takeTombstoneAt(freshTombstones, row.rect);
+            Rect toRect = null;
+            Bitmap to = null;
+            if (target != null) {
+                RecallRow targetRow = recallRows.get(target);
+                if (targetRow != null) {
+                    to = targetRow.bitmap;
+                    toRect = targetRow.rect;
+                    targetRow.bitmap = null;
+                }
+            }
+            Bitmap bitmap = row.bitmap;
+            row.bitmap = null;
+            if (to != null) {
+                playRecall(activity, bitmap, row.rect, to, toRect, "recall replace");
+                log("recall replace detected");
+            } else {
+                playRecall(activity, bitmap, row.rect, null, null, "recall delete");
+                log("recall delete detected");
+            }
+        }
+    }
+
+    /** Finds a freshly appeared tombstone row close to the row that just vanished. */
+    private static View takeTombstoneAt(java.util.List<View> candidates, Rect gone) {
+        if (gone == null) {
+            return null;
+        }
+        int bestIndex = -1;
+        int bestDistance = Integer.MAX_VALUE;
+        for (int index = 0; index < candidates.size(); index++) {
+            View candidate = candidates.get(index);
+            RecallRow row = recallRows.get(candidate);
+            if (row == null || row.rect == null) {
+                continue;
+            }
+            int dx = row.rect.centerX() - gone.centerX();
+            int dy = row.rect.centerY() - gone.centerY();
+            int distance = dx * dx + dy * dy;
+            if (distance < bestDistance && distance < 240 * 240) {
+                bestDistance = distance;
+                bestIndex = index;
+            }
+        }
+        return bestIndex < 0 ? null : candidates.remove(bestIndex);
+    }
+
+    private static int childTop(ViewGroup list) {
+        try {
+            View first = list.getChildAt(0);
+            return first == null ? 0 : first.getTop();
+        } catch (Throwable error) {
+            return 0;
+        }
+    }
+
+    private static androidx.recyclerview.widget.RecyclerView findMessageList(Activity activity) {
+        try {
+            View decor = activity.getWindow().getDecorView();
+            final androidx.recyclerview.widget.RecyclerView[] best =
+                    new androidx.recyclerview.widget.RecyclerView[1];
+            final int[] bestArea = new int[]{0};
+            collectMessageLists(decor, best, bestArea, 0);
+            return best[0];
+        } catch (Throwable error) {
+            return null;
+        }
+    }
+
+    /** The message list is the largest attached RecyclerView on screen. */
+    private static void collectMessageLists(View view,
+            androidx.recyclerview.widget.RecyclerView[] best, int[] bestArea, int depth) {
+        if (view == null || depth > 48) {
+            return;
+        }
+        try {
+            if (view instanceof androidx.recyclerview.widget.RecyclerView) {
+                androidx.recyclerview.widget.RecyclerView candidate =
+                        (androidx.recyclerview.widget.RecyclerView) view;
+                int width = candidate.getWidth();
+                int height = candidate.getHeight();
+                if (candidate.isAttachedToWindow() && candidate.getChildCount() > 0
+                        && width > 0 && height > 0
+                        && width * (long) height > bestArea[0]) {
+                    bestArea[0] = width * height;
+                    best[0] = candidate;
+                }
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    collectMessageLists(group.getChildAt(index), best, bestArea, depth + 1);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean isTombstoneText(String text) {
+        if (text == null || text.length() == 0) {
+            return false;
+        }
+        String lower = text.toLowerCase(java.util.Locale.US);
+        for (int index = 0; index < RECALL_TEXTS.length; index++) {
+            if (lower.contains(RECALL_TEXTS[index])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String rowText(View row) {
+        StringBuilder builder = new StringBuilder(96);
+        collectText(row, builder, 0);
+        return builder.toString();
+    }
+
+    private static void collectText(View view, StringBuilder builder, int depth) {
+        if (view == null || depth > 24 || builder.length() > 400) {
+            return;
+        }
+        try {
+            if (view instanceof android.widget.TextView) {
+                CharSequence text = ((android.widget.TextView) view).getText();
+                if (text != null) {
+                    builder.append(text).append('\n');
+                }
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                for (int index = 0; index < group.getChildCount(); index++) {
+                    collectText(group.getChildAt(index), builder, depth + 1);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static Rect rectInDecor(Activity activity, View view) {
+        try {
+            int[] point = new int[2];
+            int[] origin = new int[2];
+            view.getLocationOnScreen(point);
+            activity.getWindow().getDecorView().getLocationOnScreen(origin);
+            int width = view.getWidth();
+            int height = view.getHeight();
+            if (width < 2 || height < 2) {
+                return null;
+            }
+            int left = point[0] - origin[0];
+            int top = point[1] - origin[1];
+            return new Rect(left, top, left + width, top + height);
+        } catch (Throwable error) {
+            return null;
+        }
+    }
+
+    /**
+     * Copies one row without the window fallback: this runs on every poll, so a row that cannot
+     * be drawn (a hardware bitmap) simply loses its shatter phase instead of costing a full
+     * screenshot.
+     */
+    private static Bitmap captureRowQuiet(View row) {
+        if (row == null) {
+            return null;
+        }
+        int width;
+        int height;
+        try {
+            width = row.getWidth();
+            height = row.getHeight();
+        } catch (Throwable error) {
+            return null;
+        }
+        if (width < 2 || height < 2) {
+            return null;
+        }
+        try {
+            // Downscale so a screen full of tall photo rows stays cheap: the shatter only needs
+            // enough pixels to look like the bubble, and the bytes live for the whole chat.
+            float scale = Math.min(1f, 640f / Math.max(width, height));
+            int bitmapWidth = Math.max(1, Math.round(width * scale));
+            int bitmapHeight = Math.max(1, Math.round(height * scale));
+            Bitmap bitmap = Bitmap.createBitmap(bitmapWidth, bitmapHeight, Bitmap.Config.ARGB_8888);
+            bitmap.eraseColor(Color.TRANSPARENT);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(bitmapWidth / (float) width, bitmapHeight / (float) height);
+            row.draw(canvas);
+            return bitmap;
+        } catch (Throwable error) {
+            return null;
+        }
+    }
+
+    private static void playRecall(final Activity activity, final Bitmap from, final Rect fromRect,
+                                   final Bitmap to, final Rect toRect, final String kind) {
+        try {
+            Rect union = union(fromRect, toRect);
+            if (union == null || union.width() < 8 || union.height() < 8) {
+                recycle(from);
+                recycle(to);
+                return;
+            }
+            ViewGroup root = (ViewGroup) activity.getWindow().getDecorView();
+            detachRowEffect();
+            SharedPreferences preferences = prefs(activity);
+            int duration = clamp(preferences.getInt(KEY_DURATION, DEFAULT_DURATION), 200, 900);
+            int sizeDp = clamp(preferences.getInt(KEY_SIZE, DEFAULT_SIZE), 10, 56);
+            int spread = clamp(preferences.getInt(KEY_SPREAD, DEFAULT_SPREAD), 0, 100);
+            float density = activity.getResources().getDisplayMetrics().density;
+            float cell = Math.max(8f * density, sizeDp * density * 0.45f);
+            Rect localFrom = local(fromRect, union);
+            Rect localTo = local(toRect, union);
+            FrameLayout.LayoutParams params =
+                    new FrameLayout.LayoutParams(union.width(), union.height());
+            params.leftMargin = union.left;
+            params.topMargin = union.top;
+            RecallView view = new RecallView(activity, from, localFrom, to, localTo,
+                    union.width(), union.height(), duration, cell, spread / 100f);
+            root.addView(view, params);
+            activeRowEffect = new java.lang.ref.WeakReference<View>(view);
+            lastRecallAt = SystemClock.uptimeMillis();
+            log("recall " + kind + " " + union.width() + "x" + union.height()
+                    + (from == null ? " from=-" : " from=" + from.getWidth() + "x" + from.getHeight())
+                    + (to == null ? " to=-" : " to=" + to.getWidth() + "x" + to.getHeight()));
+            view.start();
+        } catch (Throwable error) {
+            recycle(from);
+            recycle(to);
+            log("recall play fail " + describe(error));
+        }
+    }
+
+    private static Rect union(Rect first, Rect second) {
+        if (first == null && second == null) {
+            return null;
+        }
+        if (first == null) {
+            return new Rect(second);
+        }
+        if (second == null) {
+            return new Rect(first);
+        }
+        return new Rect(Math.min(first.left, second.left), Math.min(first.top, second.top),
+                Math.max(first.right, second.right), Math.max(first.bottom, second.bottom));
+    }
+
+    private static Rect local(Rect rect, Rect union) {
+        if (rect == null) {
+            return null;
+        }
+        return new Rect(rect.left - union.left, rect.top - union.top,
+                rect.right - union.left, rect.bottom - union.top);
+    }
+
+    private static void detachRowEffect() {
+        View view = activeRowEffect.get();
+        activeRowEffect = new java.lang.ref.WeakReference<View>(null);
+        if (view == null) {
+            return;
+        }
+        try {
+            ViewGroup parent = view.getParent() instanceof ViewGroup
+                    ? (ViewGroup) view.getParent() : null;
+            if (parent != null) {
+                parent.removeView(view);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     // ------------------------------------------------------------------ capture / play
 
     /**
@@ -1571,14 +2059,23 @@ public final class CubeDissolve {
             int suckShape = preferences.getInt(KEY_SUCK_SHAPE, 0);
             boolean squareSuck = suckShape != 0;
             // Recovery dissolve: blocks scatter outward then reassemble into the target.
-            boolean recover = preferences.getBoolean(KEY_RECOVER, false);
+            boolean recover = false;
             float targetX = target == null ? width * 0.5f : target.x * width;
             float targetY = target == null ? height * 0.5f : target.y * height;
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             long now = SystemClock.uptimeMillis();
-            // A confirmed user exit takes priority over an enter animation. The old 600 ms
-            // guard dropped legitimate Back actions immediately after opening.
+            // Never let an exit dissolve ride on top of the enter dissolve that is still playing:
+            // that is exactly the "it goes into the chat and immediately slides back" report.
+            // The stray pause observed in the r15 log landed at 606 ms, i.e. exactly when the
+            // enter animation ended, so keep a small margin above the duration.
+            if ("exit".equals(kind) && "enter".equals(lastPlayKind)
+                    && now - lastPlayAt < Math.max(MIN_EXIT_AFTER_ENTER_MS, duration + 120L)) {
+                lastPlayInfo = "dropped exit on top of enter";
+                recycle(bitmap);
+                log("play dropped (exit during enter)");
+                return;
+            }
             // Only one dissolve on screen at a time; a stacked pair looked like two animations.
             View previous = activeEffect.get();
             if (previous != null) {
@@ -1597,7 +2094,6 @@ public final class CubeDissolve {
                 activeEffect = new java.lang.ref.WeakReference<View>(null);
                 activeEffectBitmap = null;
                 activeEffectKind = "";
-                activeEffectTarget = null;
             }
             View effect;
             String info;
@@ -1627,7 +2123,6 @@ public final class CubeDissolve {
             activeEffect = new java.lang.ref.WeakReference<View>(effect);
             activeEffectBitmap = bitmap;
             activeEffectKind = kind;
-            activeEffectTarget = target;
             lastPlayInfo = "added " + info;
             lastPlayKind = kind;
             lastPlayAt = now;
@@ -1751,7 +2246,7 @@ public final class CubeDissolve {
         StringBuilder builder = new StringBuilder(512);
         builder.append("installed=").append(installed).append('\n');
         builder.append("process=").append(appProcess).append('\n');
-        builder.append("build=r5 nav-aware\n");
+        builder.append("build=r20 recall\n");
         builder.append("enabled=").append(preferences.getBoolean(KEY_ENABLED, true))
                 .append(" enter=").append(preferences.getBoolean(KEY_ENTER, true))
                 .append(" exit=").append(preferences.getBoolean(KEY_EXIT, true))
@@ -1781,6 +2276,11 @@ public final class CubeDissolve {
                 .append(chatExitUntil <= SystemClock.uptimeMillis() ? "-"
                         : (chatExitUntil - SystemClock.uptimeMillis()) + "ms")
                 .append("\n");
+        builder.append("recall: on=").append(recallEnabled(context))
+                .append(" list=").append(recallList.get() != null)
+                .append(" rows=").append(recallRows.size())
+                .append(" last=").append(lastRecallAt == 0L ? "-"
+                        : (SystemClock.uptimeMillis() - lastRecallAt) + "ms").append('\n');
         builder.append("copy: ").append(copyInFlight ? "in-flight" : "idle")
                 .append(" error=").append(copyError.length() == 0 ? "-" : copyError).append('\n');
         builder.append("play: ").append(lastPlayInfo.length() == 0 ? "-" : lastPlayInfo)
@@ -1796,6 +2296,252 @@ public final class CubeDissolve {
     }
 
     // ------------------------------------------------------------------ view
+
+    /**
+     * Row-level recall animation. "Recall for everyone" runs two phases: the old row scatters and
+     * fades, then the tombstone row flies back together. "Delete for me" passes only the old row
+     * and runs one phase, so the message shatters and drifts away like Telegram.
+     */
+    static final class RecallView extends View {
+
+        private final Bitmap from;
+        private final Bitmap to;
+        private final boolean replace;
+        private final boolean assembleOnly;
+        private final int width;
+        private final int height;
+        private final long duration;
+        private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+        private final Rect src = new Rect();
+        private final RectF dst = new RectF();
+        private final int count;
+        private final float[] px;
+        private final float[] py;
+        private final float[] vx;
+        private final float[] vy;
+        private final float[] sizes;
+        private final Rect[] fromCells;
+        private final Rect[] toCells;
+        private long start;
+        private boolean finished;
+
+        RecallView(Context context, Bitmap from, Rect fromRect, Bitmap to, Rect toRect,
+                   int width, int height, long duration, float cellPx, float spread) {
+            super(context);
+            this.from = from;
+            this.to = to;
+            this.replace = from != null && to != null;
+            this.assembleOnly = from == null && to != null;
+            this.width = Math.max(1, width);
+            this.height = Math.max(1, height);
+            this.duration = Math.max(120L, duration);
+            spread = Math.max(0f, Math.min(1f, spread));
+
+            float cell = Math.max(6f, cellPx);
+            int cols = Math.max(2, Math.min(90, Math.round(this.width / cell)));
+            int rows = Math.max(2, Math.min(160, Math.round(this.height / cell)));
+            int total = cols * rows;
+            int step = Math.max(1, total / 760);
+            int capacity = total / step + 4;
+            float[] cx = new float[capacity];
+            float[] cy = new float[capacity];
+            float[] ox = new float[capacity];
+            float[] oy = new float[capacity];
+            float[] size = new float[capacity];
+            Rect[] cellFrom = new Rect[capacity];
+            Rect[] cellTo = new Rect[capacity];
+            int found = 0;
+            float cellWidth = (float) this.width / cols;
+            float cellHeight = (float) this.height / rows;
+            float minDim = Math.min(this.width, this.height);
+            float centerOfFromX = fromRect == null ? this.width * 0.5f : fromRect.exactCenterX();
+            float centerOfFromY = fromRect == null ? this.height * 0.5f : fromRect.exactCenterY();
+
+            for (int index = 0; index < total && found < capacity; index += step) {
+                int col = index % cols;
+                int row = index / cols;
+                float centerX = (col + 0.5f) * cellWidth;
+                float centerY = (row + 0.5f) * cellHeight;
+                Rect fromCell = sample(from, fromRect, centerX, centerY, cellWidth, cellHeight);
+                Rect toCell = sample(to, toRect, centerX, centerY, cellWidth, cellHeight);
+                if (fromCell == null && toCell == null) {
+                    continue;
+                }
+                int seed = hash(col, row);
+                float r1 = (seed & 0xFFFF) / 65535f;
+                float r2 = ((seed >>> 16) & 0xFFFF) / 65535f;
+                float angle = (float) Math.atan2(centerY - centerOfFromY, centerX - centerOfFromX)
+                        + (r1 - 0.5f) * 1.6f;
+                float distance = spread * minDim * (0.25f + 0.55f * r2);
+                cx[found] = centerX;
+                cy[found] = centerY;
+                ox[found] = (float) Math.cos(angle) * distance;
+                oy[found] = (float) Math.sin(angle) * distance - minDim * 0.06f * r2;
+                size[found] = 0.55f + 0.45f * r1;
+                cellFrom[found] = fromCell;
+                cellTo[found] = toCell;
+                found++;
+            }
+            this.count = found;
+            this.px = cx;
+            this.py = cy;
+            this.vx = ox;
+            this.vy = oy;
+            this.sizes = size;
+            this.fromCells = cellFrom;
+            this.toCells = cellTo;
+            setWillNotDraw(false);
+            setClickable(false);
+            setFocusable(false);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            paint.setDither(true);
+        }
+
+        void start() {
+            start = SystemClock.uptimeMillis();
+            postInvalidateOnAnimation();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if (start == 0L) {
+                start = SystemClock.uptimeMillis();
+            }
+            float progress = Math.min(1f, (SystemClock.uptimeMillis() - start)
+                    / (float) duration);
+            float scatterPhase;
+            float assemblePhase;
+            if (replace) {
+                scatterPhase = clamp01(progress / 0.45f);
+                assemblePhase = clamp01((progress - 0.45f) / 0.55f);
+            } else if (assembleOnly) {
+                scatterPhase = 0f;
+                assemblePhase = progress;
+            } else {
+                scatterPhase = progress;
+                assemblePhase = 0f;
+            }
+            float scatter = smooth(scatterPhase);
+            float assemble = smooth(assemblePhase);
+
+            for (int index = 0; index < count; index++) {
+                if (scatter > 0f && scatter < 1f && fromCells[index] != null) {
+                    int alpha = (int) (255f * (1f - scatter));
+                    if (alpha > 2) {
+                        float scale = 1f - 0.32f * scatter;
+                        drawCell(canvas, from, fromCells[index], px[index] + vx[index] * scatter,
+                                py[index] + vy[index] * scatter, scale, alpha, index);
+                    }
+                }
+                if (assemble > 0.01f && toCells[index] != null) {
+                    int alpha = (int) (255f * assemble);
+                    if (alpha > 2) {
+                        float scale = 0.55f + 0.45f * assemble;
+                        drawCell(canvas, to, toCells[index],
+                                px[index] + vx[index] * (1f - assemble),
+                                py[index] + vy[index] * (1f - assemble), scale, alpha, index);
+                    }
+                }
+            }
+
+            if (progress < 1f) {
+                postInvalidateOnAnimation();
+            } else if (!finished) {
+                finished = true;
+                post(new Runnable() {
+                    @Override
+                    public void run() {
+                        detach();
+                    }
+                });
+            }
+        }
+
+        private void drawCell(Canvas canvas, Bitmap bitmap, Rect source, float centerX,
+                              float centerY, float scale, int alpha, int index) {
+            if (bitmap == null || bitmap.isRecycled() || source == null) {
+                return;
+            }
+            float halfWidth = Math.max(1f, width / 48f) * sizes[index] * scale;
+            float halfHeight = Math.max(1f, height / 24f) * sizes[index] * scale;
+            src.set(source);
+            dst.set(centerX - halfWidth, centerY - halfHeight,
+                    centerX + halfWidth, centerY + halfHeight);
+            paint.setAlpha(alpha);
+            canvas.drawBitmap(bitmap, src, dst, paint);
+        }
+
+        private void detach() {
+            ViewGroup parent = getParent() instanceof ViewGroup ? (ViewGroup) getParent() : null;
+            if (parent != null) {
+                parent.removeView(this);
+            }
+            if (from != null && !from.isRecycled()) {
+                from.recycle();
+            }
+            if (to != null && !to.isRecycled()) {
+                to.recycle();
+            }
+            log("effect done (recall)");
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (from != null && !from.isRecycled()) {
+                from.recycle();
+            }
+            if (to != null && !to.isRecycled()) {
+                to.recycle();
+            }
+        }
+
+        private static Rect sample(Bitmap bitmap, Rect rect, float centerX, float centerY,
+                                   float cellWidth, float cellHeight) {
+            if (bitmap == null || rect == null || rect.width() < 2 || rect.height() < 2) {
+                return null;
+            }
+            float left = centerX - cellWidth * 0.5f;
+            float top = centerY - cellHeight * 0.5f;
+            float right = left + cellWidth;
+            float bottom = top + cellHeight;
+            float clipLeft = Math.max(left, rect.left);
+            float clipTop = Math.max(top, rect.top);
+            float clipRight = Math.min(right, rect.right);
+            float clipBottom = Math.min(bottom, rect.bottom);
+            if (clipRight - clipLeft < 1f || clipBottom - clipTop < 1f) {
+                return null;
+            }
+            int bitmapWidth = bitmap.getWidth();
+            int bitmapHeight = bitmap.getHeight();
+            int x0 = (int) ((clipLeft - rect.left) * bitmapWidth / rect.width());
+            int y0 = (int) ((clipTop - rect.top) * bitmapHeight / rect.height());
+            int x1 = (int) ((clipRight - rect.left) * bitmapWidth / rect.width());
+            int y1 = (int) ((clipBottom - rect.top) * bitmapHeight / rect.height());
+            x0 = Math.max(0, Math.min(bitmapWidth - 1, x0));
+            y0 = Math.max(0, Math.min(bitmapHeight - 1, y0));
+            x1 = Math.max(x0 + 1, Math.min(bitmapWidth, x1));
+            y1 = Math.max(y0 + 1, Math.min(bitmapHeight, y1));
+            return new Rect(x0, y0, x1, y1);
+        }
+
+        private static float clamp01(float value) {
+            return value < 0f ? 0f : (value > 1f ? 1f : value);
+        }
+
+        private static float smooth(float value) {
+            return value * value * (3f - 2f * value);
+        }
+
+        private static int hash(int x, int y) {
+            int h = x * 73856093 ^ y * 19349663;
+            h ^= h >>> 13;
+            h *= 0x5bd1e995;
+            h ^= h >>> 15;
+            return h;
+        }
+    }
 
     /**
      * Telegram-style "dust" dissolve: the snapshot blurs and fades while it breaks into small

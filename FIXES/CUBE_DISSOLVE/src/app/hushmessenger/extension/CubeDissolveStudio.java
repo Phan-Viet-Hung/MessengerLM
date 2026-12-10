@@ -234,17 +234,17 @@ public final class CubeDissolveStudio {
         LinearLayout recoverRow = ui.row();
         recoverRow.setGravity(16);
         LinearLayout recoverLabels = ui.column();
-        recoverLabels.addView(ui.text(vietnamese ? "Hiệu ứng thu hồi" : "Recovery dissolve", 15, ui.text, false));
+        recoverLabels.addView(ui.text(vietnamese ? "Hiệu ứng thu hồi tin nhắn" : "Message recall", 15, ui.text, false));
         recoverLabels.addView(ui.text(vietnamese
-                        ? "Tan khối ra rồi ghép lại thành chữ đã thu hồi (kiểu undo của Messenger)."
-                        : "Blocks scatter outward and reassemble into the recovered text (Messenger undo).",
+                        ? "Thu hồi cho mọi người: khối vỡ ra rồi ghép lại thành dòng \"đã thu hồi\". Thu hồi cho tôi: tin nhắn vỡ tan như Telegram."
+                        : "Recall for everyone: the bubble shatters, then the tombstone reassembles. Delete for me: the bubble shatters and drifts away like Telegram.",
                 12, ui.muted, false));
         recoverRow.addView(recoverLabels, new LinearLayout.LayoutParams(0, -2, 1.0f));
         final Switch recoverSwitch = ui.toggle(CubeDissolve.KEY_RECOVER,
-                vietnamese ? "Thu hồi / Recovery" : "Recover / undo",
-                vietnamese ? "Bật: khối tan ra rồi tụ lại thành màn hình đã thu hồi."
-                        : "On: blocks fly apart and reassemble into the recovered screen.",
-                prefs.getBoolean(CubeDissolve.KEY_RECOVER, false));
+                vietnamese ? "Thu hồi / Recall" : "Recall / unsend",
+                vietnamese ? "Bật: chạy hiệu ứng khi tin nhắn bị thu hồi hoặc xoá."
+                        : "On: animate a recalled or deleted message.",
+                prefs.getBoolean(CubeDissolve.KEY_RECOVER, true));
         recoverRow.addView(recoverSwitch);
         recoverSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override

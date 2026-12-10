@@ -5,33 +5,28 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 ## Cài đặt
 
-`MessengerLM-1.0.0-vault-cube-r19-arm64-v8a.apk`
+`MessengerLM-1.0.0-vault-cube-r20-arm64-v8a.apk`
 
 - `package=com.facebook.orca`, `versionCode=347617610`, `versionName=1.0.0`
 - Cùng chữ ký với bản vault đang cài → cài đè được, giữ nguyên đăng nhập và thông báo.
-- SHA-256: `2abe9d090ccfe7d46073e004b6ebd484f091442b407908af1997edeeb50bbd21`
+- SHA-256: `b8cf24097b2b2af2cd7fcfb120df3dbe0d3daf55fdda1022f84a8722a75aedee`
 
-## Bản r19 — nhận diện điều hướng thay cho mốc thời gian 600 ms
+## Bản r20 — hiệu ứng thu hồi tin nhắn (dựng lại từ r18)
 
-Áp bản vá `CubeDissolve_r5_fix.zip`, nhãn chẩn đoán đổi thành `r5 nav-aware`.
+Bản này **quay về đúng mã r18** cho phần mở/thoát chat (bỏ phần nav-aware của r19) và thêm hiệu ứng
+thu hồi tin nhắn. Nhãn chẩn đoán: `build=r20 recall`.
 
-- **Bỏ ngưỡng 600 ms chặn exit**: diagnostics r4 cho thấy nhiều lần Back thật bị bỏ với
-  `chat exit skipped (chat just opened, 571–585ms)`. Giờ exit chỉ bị bỏ khi có **bằng chứng
-  điều hướng list → chat**: `lastListCaptureAt` còn mới (<1,5 s) và pause chưa phải chat đang mở.
-- **`wasChatOpen`**: pause của fragment chat đã đóng không bị tính là một lần exit mới
-  (`chat exit skipped (chat was not open)`).
-- **Tiêu thụ marker row-tap khi chat resume**: `onChatResumed` xoá `lastListCaptureAt` sau khi đã
-  nhận ra lần mở chat, để cú Back nhanh sau đó không bị nhầm là điều hướng list → chat.
-- **Giữ tap khi MainActivity pause ngay sau row tap**: `snapshot()` thấy `lastListCaptureAt` mới và
-  `!tapFromChat` thì không gọi `discardTap()`, tránh xoá bằng chứng mở chat trước khi fragment
-  resume (`pause preserved recent list-row navigation`).
-- **Exit được ưu tiên hơn enter đang chạy** (bỏ guard chặn exit theo timestamp enter).
-- **Re-host overlay**: khi Messenger resume một helper Activity đè lên MainActivity trong lúc exit
-  đang chạy, effect được copy sang decor của activity mới (`exit overlay re-hosted on …`) thay vì
-  bị bỏ; nếu decor chưa layout (<32 px) thì giữ effect cũ.
-- Sửa lỗi biên dịch của file vá: `boolean list = isList(activity)` bị xoá nhưng vẫn được dùng.
-- Giữ guard nhỏ `lastPlayAt < 160 ms` để pause do transaction settle ngay sau khi enter bắt đầu
-  không chồng thêm exit.
+- **Thu hồi cho mọi người**: bong bóng cũ vỡ thành khối, tan ra rồi các khối ghép lại thành dòng
+  "đã thu hồi" (`recall change` / `recall replace`).
+- **Thu hồi cho tôi / xoá cho tôi**: bong bóng vỡ và bay đi như Telegram (`recall delete`).
+- Vì APK đã obfuscate API adapter của `RecyclerView` (`getAdapter`, `registerAdapterDataObserver`
+  và cả lớp observer đều bị đổi tên), hiệu ứng **không** đăng ký adapter observer. Thay vào đó một
+  `OnPreDrawListener` lấy mẫu các dòng đang hiển thị mỗi 120 ms, so với lần trước để phát hiện dòng
+  đổi thành tombstone hoặc biến mất khi list không cuộn ngay sau một cú chạm.
+- Toggle **Thu hồi / Recall** (`cube_recover`, mặc định **bật**) đọc trực tiếp, không cần khởi động
+  lại; nhãn và mô tả trong Studio đã đổi sang nghĩa thu hồi tin nhắn.
+- Giới hạn: chỉ dòng đang nằm trên màn hình mới được animate; dòng có ảnh/video (hardware bitmap)
+  chỉ còn pha ghép lại; xoá cho tôi khi đang cuộn có thể không chạy.
 
 ## Bản r18 — thoát đồng bộ, giữ tín hiệu tap trên list, nhận diện vuốt cạnh
 
@@ -129,7 +124,8 @@ Bản này dựng lại từ đúng release **`v1.0.0-vault` (Chat vault + Panic
 
 - Thêm toggle **Thu hồi / Recovery** trong Studio (`cube_recover`): blocks/hạt bay **ra ngoài** rồi **tụ lại
   vào đích** (ghép lại thành màn hình đã thu hồi), thay cho motion "suck vào đích" — kiểu undo của Messenger.
-- Giữ nguyên hiệu ứng hiện tại (suck/vũ trụ) cho người dùng bật **Hút vào điểm chạm**.
+- Từ **r20**, cùng key `cube_recover` được dùng cho **hiệu ứng thu hồi tin nhắn** thật (xem mục r20);
+  hiệu ứng recover cho màn hình hình như cũ không còn chạy.
 
 ## Bản r12 — capture thoát chat không còn giới hạn vùng top-left
 
@@ -270,6 +266,9 @@ Ba thanh trượt thời gian / kích thước / độ tản áp dụng ngay.
 - Không có điểm đích (mở chat từ thông báo/deep link, hoặc chuyển màn hình không rõ điểm chạm):
   giữ kiểu vỡ ra bay toả như cũ.
 - Ảnh chụp được giải phóng khi hiệu ứng kết thúc.
+- **Thu hồi tin nhắn (r20)**: một `OnPreDrawListener` lấy mẫu các dòng đang hiện trong đoạn chat mỗi
+  120 ms. Dòng đổi thành tombstone → khối cũ vỡ ra rồi ghép lại thành dòng "đã thu hồi"; dòng biến
+  mất khi list không cuộn ngay sau một cú chạm → vỡ bay đi như Telegram.
 
 Không sửa file Activity nào của Messenger; chỉ thêm 3 hook trong `SettingsActivity` của Studio (thẻ
 tính năng, nút Back, thanh "Cần khởi động lại") và đăng ký lifecycle callback từ `ChatVault.init`.
@@ -297,13 +296,18 @@ Bản dựng dùng đúng `ChatVault` của `v1.0.0-vault` (commit `553d8721`), 
 - Trang **Cube dissolve** có mục **Chẩn đoán** kèm **nhật ký sự kiện** (create/start/pause/resume/
   stop/destroy của từng Activity, kết quả `PixelCopy`, quyết định chạy, số hạt) và tên process. Mở chat → quay lại →
   mở Studio → **Làm mới** để kiểm tra mà không cần `adb`.
+- Hiệu ứng thu hồi chỉ thấy dòng đang nằm trên màn hình; dòng có ảnh/video (hardware bitmap) chỉ
+  còn pha ghép lại thành tombstone; "xoá cho tôi" khi list vẫn đang cuộn có thể không chạy.
 
 ## Đã kiểm tra
 
 - `javac` + `d8 --min-api 28`
 - `DexTool asm` classes17, `check_dex` OK (`classes=136 methods=1820 fields=686`)
 - `classes18.dex` có `CubeDissolve`, `CubeDissolve$DustView`, `CubeDissolve$CubeView`,
-  `CubeDissolve$TouchRecorder`, `CubeDissolve$Scan`, `CubeDissolve$Target`, `CubeDissolveStudio`
+  `CubeDissolve$RecallView`, `CubeDissolve$RecallRow`, `CubeDissolve$TouchRecorder`,
+  `CubeDissolve$Scan`, `CubeDissolve$Target`, `CubeDissolveStudio`
+- `classes18.dex` không đóng gói lớp stub `androidx.recyclerview.widget.RecyclerView` (chỉ dùng để
+  biên dịch `instanceof`); mọi lời gọi trên list đều là hàm `ViewGroup` không bị obfuscate
 - `apksigner verify` → `Verifies`, v3, `CN=MessengerLM Non-Clone`
 - `aapt2` → `com.facebook.orca`, `versionCode=347617610`
 - `unzip -t` OK
